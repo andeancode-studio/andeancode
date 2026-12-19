@@ -1,0 +1,4 @@
+{
+  "extends": "@andeancode/config/tsconfig/base.json",
+  "include": ["src", "tests"]
+}

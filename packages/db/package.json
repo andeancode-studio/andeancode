@@ -1,0 +1,20 @@
+{
+  "name": "@andeancode/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "tsc"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4",
+    "ulid": "3.0.2"
+  },
+  "devDependencies": {
+    "@andeancode/config": "workspace:*",
+    "typescript": "6.0.3"
+  }
+}
