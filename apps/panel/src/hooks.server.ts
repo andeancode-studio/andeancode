@@ -1,0 +1,29 @@
+import { dev } from "$app/env";
+import { ACCESS_AUD, ACCESS_EQUIPO, ACCESS_MODO_DESARROLLO } from "$app/env/private";
+import { error } from "@sveltejs/kit";
+import type { Handle } from "@sveltejs/kit/hooks";
+import { CABECERA_ACCESS, crearVerificador, type Socio } from "#lib/server/acceso.ts";
+
+// `dev` es false en todo lo que se construye: esta puerta no existe en producción.
+const modoDesarrollo = dev && ACCESS_MODO_DESARROLLO === "true";
+
+let verificar: ReturnType<typeof crearVerificador> | undefined;
+
+async function identificar(peticion: Request): Promise<Socio | null> {
+  if (modoDesarrollo) return { correo: "desarrollo@localhost" };
+  verificar ??= crearVerificador({ equipo: ACCESS_EQUIPO, audiencia: ACCESS_AUD });
+  return verificar(peticion.headers.get(CABECERA_ACCESS));
+}
+
+export const handle: Handle = async ({ event, resolve }) => {
+  const socio = await identificar(event.request);
+  if (!socio) error(403, "No tiene acceso al panel.");
+  event.locals.socio = socio;
+
+  const respuesta = await resolve(event);
+  respuesta.headers.set("Cache-Control", "private, no-store");
+  respuesta.headers.set("X-Content-Type-Options", "nosniff");
+  respuesta.headers.set("X-Robots-Tag", "noindex, nofollow");
+  respuesta.headers.set("Referrer-Policy", "same-origin");
+  return respuesta;
+};

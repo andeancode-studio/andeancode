@@ -1,0 +1,35 @@
+{
+  "name": "@andeancode/panel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
+  },
+  "dependencies": {
+    "@andeancode/dominio": "workspace:*",
+    "@andeancode/tokens": "workspace:*",
+    "@andeancode/ui": "workspace:*",
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "@andeancode/config": "workspace:*",
+    "@sveltejs/adapter-cloudflare": "10.0.1",
+    "@sveltejs/kit": "3.5.3",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.12",
+    "cf": "1.2.0",
+    "svelte": "5.61.1",
+    "svelte-check": "4.8.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.4.4"
+  }
+}

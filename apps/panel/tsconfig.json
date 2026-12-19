@@ -1,0 +1,5 @@
+{
+  "extends": ["@andeancode/config/tsconfig/base.json", "$app/tsconfig"],
+  "compilerOptions": { "types": ["$app/types", "node"] },
+  "include": ["src", "tests", "*.ts", ".svelte-kit/types/**/*.d.ts"]
+}
