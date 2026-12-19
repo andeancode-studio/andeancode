@@ -1,6 +1,9 @@
 // Presupuesto de rendimiento (D-013): perfil de celular, mediana de 3 corridas.
-// Sin CHROME_PATH usa el Chromium de Playwright, para no depender del Chrome instalado.
-process.env.CHROME_PATH ||= require("@playwright/test").chromium.executablePath();
+// En local usa el Chromium de Playwright, para no depender del Chrome instalado. En GitHub usa el
+// Chrome del servidor: allí el de Playwright no puede arrancar con su aislamiento (sandbox).
+if (!process.env.CI) {
+  process.env.CHROME_PATH ||= require("@playwright/test").chromium.executablePath();
+}
 
 module.exports = {
   ci: {
