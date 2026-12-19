@@ -1,0 +1,27 @@
+# Dependencias y salidas
+node_modules/
+dist/
+.astro/
+.svelte-kit/
+.wrangler/
+.cloudflare/
+worker-configuration.d.ts
+
+# Entorno: nunca subir valores reales (D-006)
+.env
+.env.*
+!.env.example
+.dev.vars*
+
+# Pruebas y auditorías
+test-results/
+playwright-report/
+.lighthouseci/
+coverage/
+
+# Claude Code: configuración personal
+.claude/settings.local.json
+
+.DS_Store
+Thumbs.db
+*.log
