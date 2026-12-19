@@ -1,0 +1,32 @@
+# Versiones
+
+Fijadas el 18 de diciembre de 2026, sin rangos. Dependabot propone las actualizaciones cada lunes.
+
+| Pieza | Versión |
+| --- | --- |
+| Node | 26 LTS en el CI; desde 24.16 en local |
+| pnpm | 12.23.0 |
+| TypeScript | 6.0.3 |
+| Astro / @astrojs/svelte | 7.5.2 / 9.1.7 |
+| Svelte | 5.61.1 |
+| SvelteKit / adapter-cloudflare | 3.5.3 / 10.0.1 |
+| Vite | 8.4.4 |
+| Tailwind CSS | 4.3.5 |
+| Drizzle ORM | 0.45.4 |
+| Zod | 4.6.7 |
+| jose (tokens de Access) | 6.3.1 |
+| Wrangler / cf | 4.176.0 / 1.2.0 |
+| Vitest | 5.1.2 |
+| Playwright / axe | 1.66.0 / 4.14.1 |
+| Lighthouse CI | 0.18.0 |
+| ESLint / Prettier | 10.17.0 / 3.10.3 |
+
+## Notas
+
+- **TypeScript 6, no 7:** `@astrojs/check` y `typescript-eslint` todavía no aceptan la 7.
+- **Drizzle 0.45, no la 1.0:** sigue en versión candidata.
+- **SvelteKit 3:** la configuración va en `vite.config.ts` y el alias es `#lib`, declarado en
+  `package.json`. El adaptador lee `cloudflare.config.ts` y ya no usa `wrangler.jsonc`.
+- **Worker de captura:** usa Wrangler y `wrangler.jsonc`.
+- **Worker con Vitest normal:** `@cloudflare/vitest-pool-workers` todavía pide Vitest 4. El Worker se
+  prueba llamando a su función `fetch`.

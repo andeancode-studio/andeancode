@@ -1,0 +1,116 @@
+# Decisiones
+
+Una entrada por decisión. Si algo cambia, se agrega una decisión nueva que nombra la anterior; no se
+borra la vieja. Salvo donde se indica, vienen del plan final acordado el 18 de diciembre de 2026.
+
+## D-001. Un repositorio, con dueño por carpeta
+
+Monorepo de pnpm con la página, el panel y los Workers. Cada aplicación se publica por separado.
+Cada carpeta tiene un responsable (ver [README](../README.md)); `contracts`, `tokens`, `ui`,
+`config` y `.github` son compartidas y necesitan la aprobación del otro socio.
+
+## D-002. Página con Astro, Svelte y Tailwind
+
+Astro 7 estático, islas de Svelte 5 y Tailwind 4. Estilo topográfico con el trazo en SVG, sin 3D en
+el MVP. El relieve 3D queda para después.
+
+## D-003. Panel con SvelteKit, por capas
+
+Pantallas, servidor, servicios, repositorios y dominio puro. Cada capa solo llama a la siguiente y
+cada cambio de datos queda en la auditoría.
+
+## D-004. Base de datos D1
+
+Es gratis, vive en la misma cuenta de Cloudflare y permite restaurar hasta 7 días. Se descartó
+Neon: en el plan gratuito se duerme a los 5 minutos y solo restaura 6 horas. La experiencia con
+PostgreSQL se gana en la demo de la veterinaria.
+
+Convenciones: ids ULID, pesos en enteros y fechas en UTC que se muestran en hora de Bogotá.
+
+## D-005. Entrada al panel con Cloudflare Access
+
+Cada socio entra con su cuenta de Google. El panel valida además el token en cada petición, como
+segunda cerradura. El modo de desarrollo solo existe en el servidor local.
+
+## D-006. Repositorio público y sin secretos
+
+Da Actions gratis, ramas protegidas y portafolio. Nunca lleva secretos ni datos de personas. GitHub
+escanea los secretos y bloquea el push que traiga uno.
+
+## D-007. La página solo escribe, nunca lee
+
+La página y las demos envían datos a la API de captura, que no tiene rutas de lectura. Solo el panel
+lee la base. Así, vulnerar la página no expone datos de clientes. ESLint impide importar la base
+desde `apps/web`.
+
+## D-008. Contrato compartido y simulación
+
+El formulario y el Worker usan los mismos esquemas de `packages/contracts`. La simulación y el
+Worker comparten también el manejador HTTP, para que no puedan responder distinto. Detalle en
+[CONTRATO.md](CONTRATO.md).
+
+## D-009. Condiciones para los clientes
+
+Sin permanencia mínima. Mantenimiento opcional, que se cancela con 15 días de aviso. Garantía de 30
+días después de publicar, pagos 50/30/20 y 2 rondas de ajustes.
+
+## D-010. Planes de mantenimiento
+
+**Esencial:** responde al siguiente día hábil. **Prioritario:** responde el mismo día.
+
+## D-011. Precios base
+
+Definidos y aprobados por los socios; se guardan en un documento privado de los socios, fuera del
+repositorio.
+
+## D-012. WhatsApp en una variable de configuración
+
+El número va en `PUBLIC_WHATSAPP`. El número y el dominio se definen a más tardar el 6 de enero.
+
+## D-013. Pruebas del MVP
+
+Vitest, Playwright con axe y Lighthouse en cada PR, más la lista de chequeo de [PLAN.md](PLAN.md)
+antes de publicar. El plan formal llega cuando el panel esté completo.
+
+## D-014. Protección de `main`
+
+Solo se entra a `main` por PR y con el chequeo «Resultado» en verde. Las carpetas compartidas
+necesitan la aprobación del otro socio (CODEOWNERS); el resto no exige aprobación, para no frenar a
+quien trabaja en su propia carpeta.
+
+## D-015. W6 lo hace Juan Camilo dentro de `apps/web`
+
+Es la única excepción al dueño de la carpeta, para descargar a Samuel.
+
+## D-016. Reglas de las etapas de una empresa
+
+Recorrido: nuevo, contactado, demo vista, reunión, propuesta y cliente. Desde cualquiera se puede
+pasar a en pausa o descartada.
+
+**Por confirmar en P1** (detalle agregado en el bloque 0): en el recorrido solo se avanza y se
+pueden saltar etapas; desde en pausa o descartada se vuelve a cualquier etapa.
+
+## D-017. Ventas desde el 12 de enero y horario de contacto
+
+El 11 de enero de 2027 es festivo. Por la Ley 2300 solo se contacta a prospectos de lunes a viernes
+de 7 a. m. a 7 p. m. y los sábados de 8 a. m. a 3 p. m., nunca en domingos ni festivos.
+
+## D-018. Formón y la veterinaria
+
+Formón termina a más tardar el 21 de diciembre. La demo de la veterinaria empieza el 12 de enero, en
+paralelo con las ventas.
+
+## D-019. El primer cliente va antes que P6 y P7
+
+Su proyecto tiene prioridad sobre la operación del panel. Mientras tanto, los proyectos y cobros se
+llevan en la hoja de cálculo.
+
+## D-020. Hoja de prospectos privada
+
+Hasta que exista el CRM, los prospectos se anotan en una hoja compartida solo entre los dos socios,
+porque tiene datos personales (Ley 1581). Después se pasan al panel.
+
+## D-021. La captura no confirma lo que no guarda
+
+Decidido en el bloque 0. Hasta que P2 conecte la base de datos, el Worker responde 500 a las
+solicitudes fuera del modo simulado. Así, publicarlo por error no pierde mensajes de prospectos.
