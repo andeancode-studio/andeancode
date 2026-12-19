@@ -1,0 +1,12 @@
+docs/
+dist/
+.astro/
+.svelte-kit/
+.wrangler/
+.cloudflare/
+worker-configuration.d.ts
+pnpm-lock.yaml
+.lighthouseci/
+playwright-report/
+test-results/
+coverage/
