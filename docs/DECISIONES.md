@@ -114,3 +114,26 @@ porque tiene datos personales (Ley 1581). Después se pasan al panel.
 
 Decidido en el bloque 0. Hasta que P2 conecte la base de datos, el Worker responde 500 a las
 solicitudes fuera del modo simulado. Así, publicarlo por error no pierde mensajes de prospectos.
+
+## D-022. D-016 confirmada
+
+Confirmada por Juan Camilo el 19 de diciembre de 2026, en el bloque P1. En el recorrido solo se
+avanza y se pueden saltar etapas. Para retroceder se pasa por en pausa, y desde en pausa o
+descartada se vuelve a cualquier etapa. La regla vive en `packages/dominio`.
+
+## D-023. Esquema del MVP
+
+Decidido en el bloque P1.
+
+- **La base también valida.** SQLite no tiene enums: cada lista cerrada (etapa, servicio, tipo de
+  evento, demo) lleva un `CHECK` con los valores de `packages/contracts` y `packages/dominio`, y
+  una solicitud sin correo ni WhatsApp o sin autorización de datos no entra.
+- **Borrar una empresa borra a sus personas.** Contactos, actividades y enlaces `?r=` se borran en
+  cascada, para atender una solicitud de supresión (Ley 1581) con un solo cambio. Sus solicitudes
+  se conservan sin empresa. Al borrar, la auditoría guarda solo los ids.
+- **Los eventos no se enlazan con la empresa al guardarse.** Guardan el código `?r=` y se cruzan
+  con `enlaces_demo` al leer: la captura hace una sola escritura y no gasta CPU en consultas.
+- **El próximo paso vive en la empresa.** `proximo_paso` y `proximo_paso_en` alimentan la pantalla
+  Hoy, sin una tabla de tareas en el MVP.
+- **Migraciones con drizzle-kit.** El SQL se genera en `packages/db/migraciones` y Wrangler lo
+  aplica a D1. Una prueba falla si el esquema cambia sin su migración.

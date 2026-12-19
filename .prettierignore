@@ -10,3 +10,6 @@ pnpm-lock.yaml
 playwright-report/
 test-results/
 coverage/
+
+# Las genera drizzle-kit; no se editan a mano.
+packages/db/migraciones/

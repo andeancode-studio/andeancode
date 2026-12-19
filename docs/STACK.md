@@ -12,7 +12,7 @@ Fijadas el 18 de diciembre de 2026, sin rangos. Dependabot propone las actualiza
 | SvelteKit / adapter-cloudflare | 3.5.3 / 10.0.1 |
 | Vite | 8.4.4 |
 | Tailwind CSS | 4.3.5 |
-| Drizzle ORM | 0.45.4 |
+| Drizzle ORM / drizzle-kit | 0.45.4 / 0.31.11 |
 | Zod | 4.6.7 |
 | jose (tokens de Access) | 6.3.1 |
 | Wrangler / cf | 4.176.0 / 1.2.0 |
@@ -23,7 +23,9 @@ Fijadas el 18 de diciembre de 2026, sin rangos. Dependabot propone las actualiza
 
 ## Notas
 
-- **TypeScript 6, no 7:** `@astrojs/check` y `typescript-eslint` todavía no aceptan la 7.
+- **TypeScript 6, no 7:** la 7.1 ya es estable, pero `@astrojs/check` 0.9.12 solo acepta hasta la 6
+  y `typescript-eslint` 8.76 pide menos de 6.1 (revisado el 20 de diciembre de 2026). Se sube cuando
+  los dos la acepten; `svelte-check` ya lo hace.
 - **Drizzle 0.45, no la 1.0:** sigue en versión candidata.
 - **SvelteKit 3:** la configuración va en `vite.config.ts` y el alias es `#lib`, declarado en
   `package.json`. El adaptador lee `cloudflare.config.ts` y ya no usa `wrangler.jsonc`.
