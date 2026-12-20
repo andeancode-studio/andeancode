@@ -151,3 +151,10 @@ Decidido en el bloque P2.
   responde 500 a las solicitudes, como en D-021.
 - **Pruebas contra las migraciones reales.** `@andeancode/db/pruebas` ofrece una D1 en memoria
   sobre SQLite de Node, porque el entorno de pruebas de Workers todavía no acepta Vitest 5.
+
+## D-025. Revisión cruzada en todos los PR
+
+Decidido por Juan Camilo el 20 de diciembre de 2026. Cambia D-014: todo PR a `main` necesita la
+aprobación del otro socio, no solo los que tocan carpetas compartidas. Samuel revisa los de Juan
+Camilo y Juan Camilo los de Samuel. La regla de `main` exige 1 aprobación y sigue pidiendo la de
+CODEOWNERS en lo compartido.

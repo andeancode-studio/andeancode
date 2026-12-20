@@ -9,7 +9,8 @@
 3. Antes de subir: `pnpm format && pnpm lint && pnpm check && pnpm test && pnpm build`. Si tocó la
    página, también `pnpm test:e2e` y `pnpm lhci`.
 4. Abra el PR y complete la plantilla, que trae la definición de terminado.
-5. Fusione solo con el CI en verde. Si toca una carpeta compartida, el otro socio debe aprobarlo.
+5. Pida la revisión del otro socio: Samuel revisa los PR de Juan Camilo y Juan Camilo los de
+   Samuel (D-025). Se fusiona con el CI en verde y su aprobación.
 
 ## Reglas
 
