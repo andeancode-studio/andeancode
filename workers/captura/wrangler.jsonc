@@ -6,10 +6,31 @@
   "preview_urls": false,
   "dev": { "port": 8788 },
   "vars": {
-    // "pendiente" responde 500 a las solicitudes: sin base de datos (P2) nunca se confirma un
-    // mensaje que no quedó guardado. `pnpm dev:captura` usa "simulado".
-    "MODO": "pendiente",
-    // Orígenes que pueden llamar la API, separados por comas. El dominio real se agrega en P2.
+    // "real" guarda en D1. Sin la base, el secreto de Turnstile o los límites responde 500 a las
+    // solicitudes (D-021). `pnpm dev:captura` usa "simulado".
+    "MODO": "real",
+    // Orígenes que pueden leer las respuestas, separados por comas. El dominio se agrega en la
+    // unión (7 a 9 de enero), cuando esté definido. Las demos no hacen falta: sendBeacon no lee.
     "ORIGENES": "http://localhost:4321,http://127.0.0.1:4321",
   },
+  // La misma base que leerá el panel. El id no es secreto: solo sirve dentro de nuestra cuenta.
+  "d1_databases": [
+    {
+      "binding": "BASE",
+      "database_name": "andeancode",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../packages/db/migraciones",
+    },
+  ],
+  // Límite por dirección IP y por ubicación de Cloudflare, aproximado. 5 envíos del formulario y
+  // 60 eventos por minuto.
+  "ratelimits": [
+    {
+      "name": "LIMITE_SOLICITUDES",
+      "namespace_id": "1001",
+      "simple": { "limit": 5, "period": 60 },
+    },
+    { "name": "LIMITE_EVENTOS", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } },
+  ],
+  // TURNSTILE_SECRETO se carga con `wrangler secret put`: el repositorio es público (D-006).
 }

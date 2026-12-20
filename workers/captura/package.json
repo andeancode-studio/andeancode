@@ -9,10 +9,12 @@
     "check": "tsc"
   },
   "dependencies": {
-    "@andeancode/contracts": "workspace:*"
+    "@andeancode/contracts": "workspace:*",
+    "@andeancode/db": "workspace:*"
   },
   "devDependencies": {
     "@andeancode/config": "workspace:*",
+    "@types/node": "26.6.12",
     "typescript": "6.0.3",
     "wrangler": "4.176.0"
   }
