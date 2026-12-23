@@ -11,6 +11,12 @@ Para verlo en su computador copie `.env.example` como `.env` y, desde la raíz, 
 
 - **Hoy** (`/`, P3): solicitudes sin revisar, próximos pasos que vencen hoy o antes y visitas a las
   demos de los últimos 7 días. Las tres listas salen de un solo `batch` a D1.
+- **Solicitudes** (`/solicitudes`, P4): bandeja con filtro por estado. Cada solicitud se marca
+  revisada, se descarta o se convierte en empresa con su contacto.
+- **Empresas** (`/empresas`, P4): directorio con filtro por etapa y ficha con etapa, próximo paso,
+  datos, contactos, actividades, enlaces `?r=` y la supresión de datos (Ley 1581).
+
+Los formularios son de HTML nativo con las acciones de SvelteKit: funcionan sin JavaScript.
 
 ## Capas (D-003)
 

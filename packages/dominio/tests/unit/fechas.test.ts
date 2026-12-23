@@ -20,3 +20,19 @@ describe("días en hora de Bogotá", () => {
     );
   });
 });
+
+describe("hora de Bogotá en formularios", async () => {
+  const { aHoraBogota, desdeHoraBogota } = await import("../../src/index.ts");
+
+  it("convierte ida y vuelta", () => {
+    const fecha = desdeHoraBogota("2027-01-12T10:30");
+    expect(fecha?.toISOString()).toBe("2027-01-12T15:30:00.000Z");
+    expect(aHoraBogota(fecha!)).toBe("2027-01-12T10:30");
+  });
+
+  it("rechaza textos que no son fechas", () => {
+    expect(desdeHoraBogota("")).toBeNull();
+    expect(desdeHoraBogota("mañana")).toBeNull();
+    expect(desdeHoraBogota("2027-13-45T99:99")).toBeNull();
+  });
+});

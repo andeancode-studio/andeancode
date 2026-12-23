@@ -185,3 +185,18 @@ Decidido en el bloque P3.
   prueban en Node con la D1 en memoria.
 - **D1 local compartida.** El panel y la captura usan el mismo `database_id` de relleno hasta la
   unión, para que `pnpm db:local` prepare la base que usa `pnpm dev:panel`.
+
+## D-028. CRM mínimo
+
+Decidido en el bloque P4.
+
+- **Formularios nativos con Zod.** Acciones de SvelteKit y esquemas de Zod en los servicios, sin
+  superforms por ahora: funcionan sin JavaScript, pesan menos y no suman dependencias. Si un
+  formulario llega a necesitar validación en vivo, se evalúa superforms.
+- **La etapa solo avanza desde la ficha** (D-022): el formulario ofrece solo las etapas posibles y
+  el servicio rechaza las demás. Cada cambio deja una actividad «cambio de etapa».
+- **Convertir una solicitud** crea la empresa y su contacto, con la fecha en que la persona
+  autorizó sus datos, y la marca convertida, en un solo `batch`.
+- **Suprimir se confirma escribiendo el nombre de la empresa**, sin diálogos de JavaScript. Borra
+  la empresa, sus personas, actividades, enlaces y solicitudes, y deja la auditoría solo con ids
+  (D-026). Usa subconsultas, porque D1 acepta máximo 100 parámetros por sentencia.

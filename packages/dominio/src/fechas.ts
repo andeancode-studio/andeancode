@@ -14,3 +14,14 @@ export const inicioDelDiaBogota = (ahora: Date) =>
   new Date(finDelDiaBogota(ahora).getTime() - DIA_MS);
 
 export const haceDias = (ahora: Date, dias: number) => new Date(ahora.getTime() - dias * DIA_MS);
+
+/** "2027-01-12T10:30" (hora de Bogotá, como la da un `<input type="datetime-local">`) a instante. */
+export function desdeHoraBogota(valor: string): Date | null {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(valor)) return null;
+  const fecha = new Date(`${valor}:00-05:00`);
+  return Number.isNaN(fecha.getTime()) ? null : fecha;
+}
+
+/** Lo contrario de `desdeHoraBogota`, para llenar un `<input type="datetime-local">`. */
+export const aHoraBogota = (fecha: Date) =>
+  new Date(fecha.getTime() - DESFASE_BOGOTA_MS).toISOString().slice(0, 16);
