@@ -171,3 +171,17 @@ Decidido en la revisión de Samuel del 23 de diciembre de 2026. Cambia dos punto
 - **La supresión (Ley 1581) limpia todo en el mismo `batch`.** Al borrar una empresa por solicitud
   de su titular, el servicio de P4 borra también sus `solicitudes` y deja en `auditoria` solo ids,
   sin los valores de antes. El borrado en cascada por sí solo no basta.
+
+## D-027. Base del panel
+
+Decidido en el bloque P3.
+
+- **Los socios se dan de alta al primer ingreso.** Access ya filtra los dos correos; el panel busca
+  el correo en `socios` y, si no está, lo crea con su auditoría. Así ningún correo personal va al
+  repositorio público. `activo = false` cierra el panel a un socio aunque Access lo deje pasar.
+- **Hoy en un solo viaje a D1.** Solicitudes nuevas, próximos pasos que vencen hoy o antes en hora
+  de Bogotá (sin en pausa ni descartadas) y visitas a demos de los últimos 7 días, en un `batch`.
+- **`cloudflare:workers` en un solo archivo.** Los servicios reciben la base como parámetro y se
+  prueban en Node con la D1 en memoria.
+- **D1 local compartida.** El panel y la captura usan el mismo `database_id` de relleno hasta la
+  unión, para que `pnpm db:local` prepare la base que usa `pnpm dev:panel`.

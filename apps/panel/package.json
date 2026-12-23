@@ -13,6 +13,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"
   },
   "dependencies": {
+    "@andeancode/db": "workspace:*",
     "@andeancode/dominio": "workspace:*",
     "@andeancode/tokens": "workspace:*",
     "@andeancode/ui": "workspace:*",
