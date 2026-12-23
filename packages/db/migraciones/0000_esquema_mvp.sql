@@ -74,8 +74,7 @@ CREATE TABLE `empresas` (
 	`notas` text,
 	`creada_en` integer NOT NULL,
 	`actualizada_en` integer NOT NULL,
-	FOREIGN KEY (`responsable_id`) REFERENCES `socios`(`id`) ON UPDATE no action ON DELETE no action,
-	CONSTRAINT "empresas_etapa" CHECK("empresas"."etapa" in ('nuevo', 'contactado', 'demo_vista', 'reunion', 'propuesta', 'cliente', 'en_pausa', 'descartada'))
+	FOREIGN KEY (`responsable_id`) REFERENCES `socios`(`id`) ON UPDATE no action ON DELETE no action
 );
 --> statement-breakpoint
 CREATE INDEX `empresas_etapa_idx` ON `empresas` (`etapa`);--> statement-breakpoint

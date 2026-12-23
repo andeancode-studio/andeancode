@@ -91,8 +91,19 @@ describe("esquema del MVP (P1)", () => {
     expect(await generateSQLiteMigration(instantanea, actual)).toEqual([]);
   });
 
-  it("la base rechaza etapas, servicios y tipos que no existen", () => {
-    expect(() => empresa("E1", "ganada")).toThrow(/CHECK/);
+  it("ninguna migración recrea o borra una tabla con hijas en cascada (D-026)", () => {
+    // D1 no respeta PRAGMA foreign_keys=OFF: recrear `empresas` borra sus contactos,
+    // actividades y enlaces. drizzle-kit recrea con `__new_<tabla>` y luego DROP TABLE.
+    const peligrosa = /(drop\s+table|__new_)\W*(empresas|contactos|socios)\b/i;
+    expect(peligrosa.test("CREATE TABLE `__new_empresas` (")).toBe(true);
+    expect(peligrosa.test("DROP TABLE `contactos`;")).toBe(true);
+    for (const archivo of migraciones) {
+      const sql = readFileSync(new URL(archivo, carpeta), "utf8");
+      expect(peligrosa.test(sql), `${archivo} recrea una tabla con hijas`).toBe(false);
+    }
+  });
+
+  it("la base rechaza servicios y tipos que no existen", () => {
     expect(() => solicitud({ servicio: "logo" })).toThrow(/CHECK/);
     expect(() =>
       insertar("eventos", { id: "V1", tipo: "clic", ruta: "/", ocurrido_en: ahora }),

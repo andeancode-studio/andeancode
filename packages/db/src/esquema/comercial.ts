@@ -7,8 +7,9 @@ import { columnaCreacion, enLista } from "./comun.ts";
 import { socios } from "./sistema.ts";
 
 /**
- * Un negocio, de prospecto a cliente. La regla de cambio de etapa está en packages/dominio
- * (D-016); la base solo garantiza que la etapa exista.
+ * Un negocio, de prospecto a cliente. La etapa y su regla de cambio viven en packages/dominio
+ * (D-016). Sin CHECK a propósito (D-026): agregar una etapa cambiaría el CHECK, drizzle-kit
+ * recrearía la tabla y D1 borraría en cascada contactos, actividades y enlaces.
  */
 export const empresas = sqliteTable(
   "empresas",
@@ -30,7 +31,6 @@ export const empresas = sqliteTable(
       .$onUpdateFn(() => new Date()),
   },
   (tabla) => [
-    check("empresas_etapa", enLista(tabla.etapa, ETAPAS)),
     index("empresas_etapa_idx").on(tabla.etapa),
     index("empresas_proximo_paso").on(tabla.proximoPasoEn),
   ],
