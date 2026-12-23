@@ -3,7 +3,20 @@
 Acceso a D1 con Drizzle. **Dueño: Juan Camilo.** Solo lo usan `apps/panel` y `workers/`; ESLint
 impide importarlo desde `apps/web` (D-007).
 
-Hoy solo tiene las convenciones (`src/convenciones.ts`). El esquema del MVP llega en el bloque P1.
+Tiene las convenciones (`src/convenciones.ts`) y las 8 tablas del MVP (`src/esquema/`, D-023).
+Se importan desde `@andeancode/db/esquema`.
+
+## Migraciones
+
+Después de cambiar una tabla:
+
+```sh
+pnpm --filter @andeancode/db migraciones --name que-cambia
+```
+
+drizzle-kit escribe el SQL en `migraciones/`. Nunca se edita una migración ya aplicada: se genera
+otra. Una prueba falla si el esquema y las migraciones no coinciden. Wrangler las aplica a D1
+desde P2.
 
 - **Ids:** ULID en texto (`columnaId`).
 - **Dinero:** pesos colombianos en enteros, sin centavos (`columnaPesos`).

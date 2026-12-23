@@ -4,17 +4,23 @@
   "private": true,
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./esquema": "./src/esquema/index.ts"
   },
   "scripts": {
-    "check": "tsc"
+    "check": "tsc",
+    "migraciones": "drizzle-kit generate"
   },
   "dependencies": {
+    "@andeancode/contracts": "workspace:*",
+    "@andeancode/dominio": "workspace:*",
     "drizzle-orm": "0.45.4",
     "ulid": "3.0.2"
   },
   "devDependencies": {
     "@andeancode/config": "workspace:*",
+    "@types/node": "26.6.12",
+    "drizzle-kit": "0.31.11",
     "typescript": "6.0.3"
   }
 }
