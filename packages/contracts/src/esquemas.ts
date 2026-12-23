@@ -17,11 +17,18 @@ const opcional = <T extends z.ZodType>(esquema: T) =>
 const texto = (minimo: number, maximo: number, vacio: string) =>
   z.string(vacio).trim().min(minimo, vacio).max(maximo, `Use máximo ${maximo} caracteres.`);
 
-/** Acepta "300 123 4567", "+57 300..." o un número extranjero con "+". Sale en formato E.164. */
+/**
+ * Acepta "300 123 4567", "+57 300..." o un número extranjero con "+". Sale en formato E.164. Con
+ * +57 solo vale un celular: 10 dígitos que empiezan por 3.
+ */
 const whatsapp = z
   .string("Escriba un número de WhatsApp válido.")
   .transform((valor) => valor.replace(/[\s().-]/g, "").replace(/^(57)?(3\d{9})$/, "+57$2"))
-  .pipe(z.string().regex(/^\+[1-9]\d{7,14}$/, "Escriba un número de WhatsApp válido."));
+  .pipe(
+    z
+      .string()
+      .regex(/^(\+573\d{9}|\+(?!57)[1-9]\d{7,14})$/, "Escriba un número de WhatsApp válido."),
+  );
 
 /** Ruta interna, sin dominio ni parámetros: así no se guardan datos personales por accidente. */
 const ruta = z
@@ -36,20 +43,36 @@ export const esquemaRef = z
   .toLowerCase()
   .regex(/^[a-z0-9][a-z0-9-]{2,39}$/, "El código del enlace no es válido.");
 
+/**
+ * Un `?r=` dañado (copiado a medias, con un punto al final) cuenta como ausente: la persona no lo
+ * ve ni lo puede corregir, y no debe perderse su solicitud ni su visita.
+ */
+const refTolerante = z
+  .preprocess((valor) => {
+    const ref = esquemaRef.safeParse(valor);
+    return ref.success ? ref.data : undefined;
+  }, esquemaRef.optional())
+  .optional();
+
 /** POST /v1/solicitud: el formulario de contacto. */
 export const esquemaSolicitud = z
   .object({
     nombre: texto(2, 100, "Escriba su nombre."),
     negocio: texto(2, 120, "Escriba el nombre de su negocio."),
     correo: opcional(
-      z.string().trim().toLowerCase().max(254).pipe(z.email("Escriba un correo válido.")),
+      z
+        .string()
+        .trim()
+        .toLowerCase()
+        .max(254, "Use máximo 254 caracteres.")
+        .pipe(z.email("Escriba un correo válido.")),
     ),
     whatsapp: opcional(whatsapp),
     municipio: texto(2, 80, "Escriba su municipio."),
     servicio: z.enum(SERVICIOS, "Elija un servicio."),
     mensaje: texto(10, 2000, "Cuéntenos un poco más (mínimo 10 caracteres)."),
     pagina_origen: ruta,
-    ref: opcional(esquemaRef),
+    ref: refTolerante,
     autoriza_datos: z.literal(true, "Debe autorizar el tratamiento de sus datos."),
     turnstile: z.string("Falta la verificación.").min(1, "Falta la verificación.").max(2048),
   })
@@ -67,7 +90,7 @@ export const esquemaSolicitud = z
 export const esquemaEvento = z
   .object({
     tipo: z.enum(TIPOS_EVENTO),
-    ref: opcional(esquemaRef),
+    ref: refTolerante,
     demo: opcional(z.enum(DEMOS)),
     ruta,
   })

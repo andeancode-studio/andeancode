@@ -14,6 +14,7 @@ Fijadas el 18 de diciembre de 2026, sin rangos. Dependabot propone las actualiza
 | Tailwind CSS | 4.3.5 |
 | Drizzle ORM / drizzle-kit | 0.45.4 / 0.31.11 |
 | Zod | 4.6.7 |
+| ulid (ids de la base) | 3.0.2 |
 | jose (tokens de Access) | 6.3.1 |
 | Wrangler / cf | 4.176.0 / 1.2.0 |
 | Vitest | 5.1.2 |

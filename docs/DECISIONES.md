@@ -185,3 +185,13 @@ Decidido en el bloque P3.
   prueban en Node con la D1 en memoria.
 - **D1 local compartida.** El panel y la captura usan el mismo `database_id` de relleno hasta la
   unión, para que `pnpm db:local` prepare la base que usa `pnpm dev:panel`.
+
+## D-030. Ajustes del contrato de captura
+
+Decidido en la revisión del bloque 0 (Samuel).
+
+- **Un `ref` dañado se ignora.** En `/v1/solicitud` y `/v1/evento`, un código `?r=` inválido cuenta
+  como ausente: la persona no lo ve ni lo puede corregir, y se perdería el prospecto.
+- **Un WhatsApp con +57 debe ser un celular**: 10 dígitos que empiezan por 3, igual que en el panel
+  (D-029). Los números extranjeros con `+` se siguen aceptando.
+- El error de un correo de más de 254 caracteres sale en español.
