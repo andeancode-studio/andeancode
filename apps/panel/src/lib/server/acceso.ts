@@ -3,7 +3,7 @@ import { createRemoteJWKSet, jwtVerify, type JWTVerifyGetKey } from "jose";
 /** Cabecera que Cloudflare Access agrega a cada petición que deja pasar. */
 export const CABECERA_ACCESS = "Cf-Access-Jwt-Assertion";
 
-export interface Socio {
+export interface Identidad {
   correo: string;
 }
 
@@ -27,7 +27,7 @@ export function crearVerificador(
   const emisor = `https://${equipo}.cloudflareaccess.com`;
   const obtenerLlave = llaves ?? createRemoteJWKSet(new URL(`${emisor}/cdn-cgi/access/certs`));
 
-  return async (token: string | null): Promise<Socio | null> => {
+  return async (token: string | null): Promise<Identidad | null> => {
     if (!token) return null;
     try {
       const { payload } = await jwtVerify(token, obtenerLlave, {

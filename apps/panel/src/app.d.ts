@@ -1,9 +1,9 @@
-import type { Socio } from "#lib/server/acceso.ts";
+import type { Socio } from "@andeancode/db";
 
 declare global {
   namespace App {
     interface Locals {
-      /** Siempre existe: hooks.server.ts rechaza la petición antes si no hay sesión válida. */
+      /** Siempre existe: hooks.server.ts rechaza la petición antes si no hay un socio activo. */
       socio: Socio;
     }
   }

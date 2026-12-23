@@ -215,6 +215,9 @@ importers:
 
   apps/panel:
     dependencies:
+      '@andeancode/db':
+        specifier: workspace:*
+        version: link:../../packages/db
       '@andeancode/dominio':
         specifier: workspace:*
         version: link:../../packages/dominio

@@ -12,6 +12,7 @@
     "dev:web": "pnpm --filter @andeancode/web dev",
     "dev:panel": "pnpm --filter @andeancode/panel dev",
     "dev:captura": "pnpm --filter @andeancode/captura dev",
+    "db:local": "pnpm --filter @andeancode/captura migrar:local",
     "simulacion": "pnpm --filter @andeancode/contracts simulacion",
     "build": "pnpm -r build",
     "check": "pnpm -r check",

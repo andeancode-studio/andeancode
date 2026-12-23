@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "wrangler dev --var MODO:simulado",
     "build": "wrangler deploy --dry-run --outdir dist",
-    "check": "tsc"
+    "check": "tsc",
+    "migrar:local": "wrangler d1 migrations apply andeancode --local --persist-to ../../apps/panel/.cloudflare/state"
   },
   "dependencies": {
     "@andeancode/contracts": "workspace:*",
