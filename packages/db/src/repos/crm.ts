@@ -72,7 +72,12 @@ export async function convertirSolicitud(
 ) {
   const empresaId = nuevoId(ahora);
   const contactoId = nuevoId(new Date(ahora.getTime() + 1));
-  const empresa = { id: empresaId, nombre: solicitud.negocio, municipio: solicitud.municipio };
+  const empresa = {
+    id: empresaId,
+    nombre: solicitud.negocio,
+    municipio: solicitud.municipio,
+    solicitudOrigenId: solicitud.id,
+  };
   const contacto = {
     id: contactoId,
     empresaId,
@@ -81,7 +86,7 @@ export async function convertirSolicitud(
     whatsapp: solicitud.whatsapp,
     autorizaDatosEn: solicitud.autorizaDatosEn,
   };
-  await loteConAuditoria(
+  const lote = loteConAuditoria(
     base,
     [
       base.insert(empresas).values({ ...empresa, creadaEn: ahora, actualizadaEn: ahora }),
@@ -104,7 +109,19 @@ export async function convertirSolicitud(
     ],
     ahora,
   );
-  return empresaId;
+  try {
+    await lote;
+    return empresaId;
+  } catch (error) {
+    // Otra conversión de la misma solicitud ganó: el batch entero se deshizo y se usa la suya.
+    const ganadora = await base
+      .select({ id: empresas.id })
+      .from(empresas)
+      .where(eq(empresas.solicitudOrigenId, solicitud.id))
+      .get();
+    if (ganadora) return ganadora.id;
+    throw error;
+  }
 }
 
 // --- Empresas ------------------------------------------------------------------------------

@@ -85,6 +85,30 @@ describe("servicios del CRM", () => {
     expect(mal).toMatchObject({ ok: false, errores: { correo: [expect.any(String)] } });
   });
 
+  it("exige 10 dígitos que empiecen por 3 a un WhatsApp de Colombia", async () => {
+    const corto = await nuevoContacto(
+      base,
+      socio,
+      id,
+      formulario({ nombre: "Cuarta", whatsapp: "+57 300 123 456" }),
+    );
+    expect(corto).toMatchObject({ ok: false, errores: { whatsapp: [expect.any(String)] } });
+    const fijo = await nuevoContacto(
+      base,
+      socio,
+      id,
+      formulario({ nombre: "Quinta", whatsapp: "+57 604 123 4567" }),
+    );
+    expect(fijo).toMatchObject({ ok: false, errores: { whatsapp: [expect.any(String)] } });
+    const extranjero = await nuevoContacto(
+      base,
+      socio,
+      id,
+      formulario({ nombre: "Sexta", whatsapp: "+1 415 555 0100" }),
+    );
+    expect(extranjero).toEqual({ ok: true });
+  });
+
   it("no deja registrar a mano un cambio de etapa", async () => {
     const resultado = await nuevaActividad(
       base,

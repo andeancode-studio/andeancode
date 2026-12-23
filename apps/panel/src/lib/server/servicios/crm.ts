@@ -75,7 +75,12 @@ const esquemaContacto = z.object({
     z
       .string()
       .transform((valor) => valor.replace(/^(57)?(3\d{9})$/, "+57$2"))
-      .pipe(z.string().regex(/^\+[1-9]\d{7,14}$/, "Escriba un número de WhatsApp válido."))
+      // Un número de Colombia (+57) solo vale como celular: 10 dígitos que empiezan por 3.
+      .pipe(
+        z
+          .string()
+          .regex(/^(\+573\d{9}|\+(?!57)[1-9]\d{7,14})$/, "Escriba un número de WhatsApp válido."),
+      )
       .nullable(),
   ),
   autoriza: z.preprocess((valor) => valor === "on", z.boolean()),

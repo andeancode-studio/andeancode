@@ -24,6 +24,11 @@ export const empresas = sqliteTable(
     proximoPaso: text("proximo_paso"),
     proximoPasoEn: columnaFecha("proximo_paso_en"),
     notas: text("notas"),
+    /**
+     * La solicitud de la que nació, si nació de una. Única: dos conversiones a la vez (un doble
+     * clic) no pueden crear dos empresas con los datos de la misma persona (D-029).
+     */
+    solicitudOrigenId: text("solicitud_origen_id").unique(),
     creadaEn: columnaCreacion("creada_en"),
     actualizadaEn: columnaFecha("actualizada_en")
       .notNull()

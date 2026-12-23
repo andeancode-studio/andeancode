@@ -66,6 +66,21 @@ describe("bandeja de solicitudes", () => {
   });
 });
 
+describe("doble clic al convertir (D-029)", () => {
+  it("dos conversiones a la vez crean una sola empresa y un solo contacto", async () => {
+    const [a, b] = await Promise.all([
+      convertirSolicitud(base, socioId, await solicitud(), ahora),
+      convertirSolicitud(base, socioId, await solicitud(), ahora),
+    ]);
+    expect(a).toBe(b);
+    expect(await listarEmpresas(base)).toHaveLength(1);
+    expect((await obtenerEmpresa(base, a))?.contactos).toHaveLength(1);
+    const creadas = (await base.select().from(auditoria)).filter((r) => r.accion === "crear");
+    // El socio, la empresa y el contacto: el batch que perdió no dejó auditoría.
+    expect(creadas.map((r) => r.tabla).sort()).toEqual(["contactos", "empresas", "socios"]);
+  });
+});
+
 describe("empresas", () => {
   it("un cambio de etapa queda en la bitácora y en la auditoría", async () => {
     const id = await crearEmpresa(base, socioId, { nombre: "Café de prueba" }, ahora);

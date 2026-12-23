@@ -29,13 +29,14 @@ type Servicio = (
 const accion =
   (formulario: string, servicio: Servicio, mensaje: string): Actions[string] =>
   async ({ request, params, locals }) => {
-    const resultado = await servicio(
-      obtenerBase(),
-      locals.socio,
-      params.id,
-      await request.formData(),
-    );
-    if (!resultado.ok) return fail(400, { formulario, ...resultado });
+    const datos = await request.formData();
+    const resultado = await servicio(obtenerBase(), locals.socio, params.id, datos);
+    if (!resultado.ok) {
+      // Se devuelve lo escrito para que no se pierda cuando hay un error.
+      const valores: Record<string, string> = {};
+      for (const [campo, valor] of datos) if (typeof valor === "string") valores[campo] = valor;
+      return fail(400, { formulario, ...resultado, valores });
+    }
     return { formulario, ok: true as const, mensaje };
   };
 

@@ -200,3 +200,16 @@ Decidido en el bloque P4.
 - **Suprimir se confirma escribiendo el nombre de la empresa**, sin diálogos de JavaScript. Borra
   la empresa, sus personas, actividades, enlaces y solicitudes, y deja la auditoría solo con ids
   (D-026). Usa subconsultas, porque D1 acepta máximo 100 parámetros por sentencia.
+
+## D-029. Una solicitud se convierte una sola vez
+
+Decidido en la revisión de P4 (Samuel).
+
+- **La base impide la doble conversión.** `empresas.solicitud_origen_id` es única: si dos envíos
+  (un doble clic) convierten la misma solicitud a la vez, el `batch` que llega segundo falla
+  entero, sin empresa, contacto ni auditoría, y el panel lleva a la empresa que sí se creó. La
+  columna se agrega con `ALTER TABLE`, sin recrear `empresas` (D-026).
+- **Un formulario con error vuelve abierto y con lo escrito**, para que el error se vea.
+- **Un WhatsApp con +57 debe ser un celular**: 10 dígitos que empiezan por 3. El contrato de
+  captura (`packages/contracts`) acepta todavía números cortos; se ajusta aparte, por ser carpeta
+  compartida.

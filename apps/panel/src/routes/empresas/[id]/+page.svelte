@@ -13,6 +13,9 @@
   const empresa = $derived(data.empresa);
   const errores = (formulario: string): Record<string, string[]> =>
     form && form.formulario === formulario && !form.ok ? form.errores : {};
+  /** Lo que se había escrito en un formulario que volvió con error. */
+  const escrito = (formulario: string, campo: string): string =>
+    form && form.formulario === formulario && !form.ok ? (form.valores?.[campo] ?? "") : "";
   const tipos = Object.entries(ACTIVIDADES_TEXTO).filter(([tipo]) => tipo !== "cambio_etapa");
 </script>
 
@@ -132,30 +135,47 @@
         {/each}
       </ul>
     {/if}
-    <details class="mt-4 max-w-xl">
+    <details class="mt-4 max-w-xl" open={form?.formulario === "contacto" && !form.ok}>
       <summary class="cursor-pointer font-semibold text-monte">Agregar contacto</summary>
       <form method="POST" action="?/contacto" class="mt-4 grid gap-4">
         <label class="block">
           <span class="font-semibold">Nombre</span>
-          <input class={CAMPO} name="nombre" required maxlength="100" />
+          <input
+            class={CAMPO}
+            name="nombre"
+            required
+            maxlength="100"
+            value={escrito("contacto", "nombre")}
+          />
           {@render error("contacto", "nombre")}
         </label>
         <label class="block">
           <span class="font-semibold">Cargo</span>
-          <input class={CAMPO} name="cargo" maxlength="80" />
+          <input class={CAMPO} name="cargo" maxlength="80" value={escrito("contacto", "cargo")} />
         </label>
         <label class="block">
           <span class="font-semibold">Correo</span>
-          <input class={CAMPO} type="email" name="correo" maxlength="254" />
+          <input
+            class={CAMPO}
+            type="email"
+            name="correo"
+            maxlength="254"
+            value={escrito("contacto", "correo")}
+          />
           {@render error("contacto", "correo")}
         </label>
         <label class="block">
           <span class="font-semibold">WhatsApp</span>
-          <input class={CAMPO} type="tel" name="whatsapp" />
+          <input class={CAMPO} type="tel" name="whatsapp" value={escrito("contacto", "whatsapp")} />
           {@render error("contacto", "whatsapp")}
         </label>
         <label class="flex items-start gap-2">
-          <input type="checkbox" name="autoriza" class="mt-1 size-5" />
+          <input
+            type="checkbox"
+            name="autoriza"
+            class="mt-1 size-5"
+            checked={escrito("contacto", "autoriza") === "on"}
+          />
           <span>La persona autorizó el tratamiento de sus datos (Ley 1581)</span>
         </label>
         <div><button class={BOTON}>Agregar contacto</button></div>
@@ -176,7 +196,13 @@
       </label>
       <label class="block">
         <span class="font-semibold">Qué pasó</span>
-        <textarea class={CAMPO} name="resumen" rows="3" required maxlength="1000"></textarea>
+        <textarea
+          class={CAMPO}
+          name="resumen"
+          rows="3"
+          required
+          maxlength="1000"
+          value={escrito("actividad", "resumen")}></textarea>
         {@render error("actividad", "resumen")}
       </label>
       <label class="block">
