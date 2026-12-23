@@ -1,0 +1,25 @@
+/* Tema «topográfico» de AndeanCode para Tailwind 4 (D-002). Valores provisionales: el sistema de
+   diseño definitivo, con modo oscuro, es el bloque W1. Cambiar un valor aquí cambia la página y
+   el panel. */
+@theme static {
+  --color-papel: #f6f1e7;
+  --color-papel-alto: #fffdf8;
+  --color-tinta: #22281f;
+  --color-tinta-suave: #4f5747;
+  --color-monte: #2f5d43;
+  --color-monte-oscuro: #1f4230;
+  --color-arcilla: #9a4826;
+  /* Solo decoración (curvas de nivel y bordes): no tiene contraste para texto. */
+  --color-curva: #c9bfa6;
+
+  --font-titulo: Georgia, "Times New Roman", serif;
+  --font-texto: system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --text-portada: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  --text-portada--line-height: 1.08;
+
+  --spacing: 0.25rem;
+  --spacing-seccion: clamp(3rem, 2rem + 5vw, 6rem);
+  --container-pagina: 72rem;
+  --radius-boton: 0.375rem;
+}

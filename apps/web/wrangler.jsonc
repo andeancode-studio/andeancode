@@ -1,0 +1,10 @@
+{
+  // Solo archivos estáticos. La publicación se configura antes del 10 de enero (docs/PLAN.md).
+  "name": "andeancode-web",
+  "compatibility_date": "2026-12-15",
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+}

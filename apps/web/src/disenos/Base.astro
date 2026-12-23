@@ -1,0 +1,27 @@
+---
+import "../estilos/global.css";
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+}
+
+const { titulo, descripcion } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#f6f1e7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* Hasta la publicación del 10 de enero la página no se indexa. Se quita en W6. */}
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

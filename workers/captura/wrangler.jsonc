@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "andeancode-captura",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+  "preview_urls": false,
+  "dev": { "port": 8788 },
+  "vars": {
+    // "pendiente" responde 500 a las solicitudes: sin base de datos (P2) nunca se confirma un
+    // mensaje que no quedó guardado. `pnpm dev:captura` usa "simulado".
+    "MODO": "pendiente",
+    // Orígenes que pueden llamar la API, separados por comas. El dominio real se agrega en P2.
+    "ORIGENES": "http://localhost:4321,http://127.0.0.1:4321",
+  },
+}

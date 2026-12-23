@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "@andeancode/tokens/tema.css";
+@source "../../../../packages/ui/src";
+
+@layer base {
+  body {
+    @apply bg-papel font-texto text-tinta;
+  }
+
+  h1,
+  h2 {
+    @apply font-titulo text-balance;
+  }
+}

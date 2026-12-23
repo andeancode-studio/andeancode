@@ -1,0 +1,8 @@
+# Solo las carpetas compartidas exigen la aprobación del otro socio (D-014).
+# GitHub no deja aprobar un PR propio, así que siempre revisa quien no lo abrió.
+# apps/, workers/, packages/db y packages/dominio no llevan dueño aquí a propósito.
+/packages/contracts/ @CamiloUrrea @SGV13
+/packages/tokens/    @CamiloUrrea @SGV13
+/packages/ui/        @CamiloUrrea @SGV13
+/packages/config/    @CamiloUrrea @SGV13
+/.github/            @CamiloUrrea @SGV13

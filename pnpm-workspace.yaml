@@ -1,0 +1,14 @@
+# D-001: un repositorio, varias aplicaciones que se publican por separado.
+# workers/vigia es solo un README hasta P8: pnpm lo ignora porque no tiene package.json.
+packages:
+  - apps/*
+  - packages/*
+  - workers/*
+
+# pnpm bloquea los scripts de instalación. Solo estas herramientas nativas los necesitan.
+allowBuilds:
+  esbuild: true
+  workerd: true
+
+minimumReleaseAgeExclude:
+  - cf@1.2.0

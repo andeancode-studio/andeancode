@@ -1,0 +1,16 @@
+{
+  "name": "@andeancode/dominio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check": "tsc"
+  },
+  "devDependencies": {
+    "@andeancode/config": "workspace:*",
+    "typescript": "6.0.3"
+  }
+}

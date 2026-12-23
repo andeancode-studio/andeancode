@@ -1,0 +1,51 @@
+---
+import Boton from "@andeancode/ui/Boton.svelte";
+import CurvasDeNivel from "../componentes/CurvasDeNivel.astro";
+import Base from "../disenos/Base.astro";
+
+// Contenido provisional: los textos definitivos son de los bloques W2 a W4.
+const servicios = [
+  { nombre: "Páginas web", detalle: "Su negocio en internet, con su información clara." },
+  { nombre: "Aplicaciones", detalle: "Reservas, catálogos y paneles hechos a la medida." },
+  { nombre: "Mantenimiento", detalle: "Cuidamos su página después de publicarla." },
+];
+---
+
+<Base
+  titulo="AndeanCode | Páginas web en el Oriente antioqueño"
+  descripcion="AndeanCode hace páginas web y aplicaciones para negocios del Oriente antioqueño."
+>
+  <header class="max-w-pagina mx-auto px-5 py-6">
+    <p class="font-titulo text-xl font-bold">AndeanCode</p>
+  </header>
+  <main>
+    <section class="relative isolate overflow-hidden">
+      <CurvasDeNivel />
+      <div class="max-w-pagina py-seccion mx-auto px-5">
+        <h1 class="text-portada max-w-3xl font-bold">
+          Páginas web para negocios del Oriente antioqueño
+        </h1>
+        <p class="text-tinta-suave mt-5 mb-8 max-w-xl text-lg">
+          Somos dos desarrolladores de la región. Estamos preparando nuestra página.
+        </p>
+        <Boton href="#servicios">Ver servicios</Boton>
+      </div>
+    </section>
+    <section id="servicios" class="bg-papel-alto py-seccion">
+      <div class="max-w-pagina mx-auto px-5">
+        <h2 class="text-3xl font-bold">Qué hacemos</h2>
+        <ul class="mt-8 grid gap-8 sm:grid-cols-3">
+          {servicios.map(({ nombre, detalle }) => (
+            <li class="border-curva border-t pt-4">
+              <strong class="text-monte text-lg">{nombre}</strong>
+              <p class="text-tinta-suave mt-1">{detalle}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="max-w-pagina text-tinta-suave mx-auto px-5 py-8">
+    <p>AndeanCode, Antioquia, Colombia</p>
+  </footer>
+</Base>
