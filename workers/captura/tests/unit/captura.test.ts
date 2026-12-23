@@ -109,6 +109,17 @@ describe("Worker de captura", () => {
     expect(filas("solicitudes")).toHaveLength(0);
   });
 
+  it("deja en el registro los códigos de Turnstile, sin datos de la persona", async () => {
+    turnstile.mockResolvedValueOnce(
+      Response.json({ success: false, "error-codes": ["invalid-input-secret"] }),
+    );
+    expect((await llamar(RUTA_SOLICITUD, solicitud)).status).toBe(403);
+    const registro = vi.mocked(console.error).mock.calls.flat().join(" ");
+    expect(registro).toContain("invalid-input-secret");
+    expect(registro).not.toContain(solicitud.nombre);
+    expect(registro).not.toContain(IP);
+  });
+
   it("responde 429 al sexto envío en el mismo minuto, sin llamar a Turnstile", async () => {
     for (let envio = 0; envio < 5; envio++) {
       expect((await llamar(RUTA_SOLICITUD, solicitud)).status).toBe(201);

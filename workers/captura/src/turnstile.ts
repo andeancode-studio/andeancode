@@ -19,10 +19,23 @@ export async function verificarTurnstile(
       body: cuerpo,
       signal: AbortSignal.timeout(5000),
     });
-    if (!respuesta.ok) return false;
-    const resultado: { success?: unknown } = await respuesta.json();
-    return resultado.success === true;
+    if (!respuesta.ok) {
+      console.error(`turnstile: Cloudflare respondió ${respuesta.status}`);
+      return false;
+    }
+    const resultado: { success?: unknown; "error-codes"?: unknown } = await respuesta.json();
+    if (resultado.success === true) return true;
+    // Solo los códigos de Cloudflare, nunca datos de la persona. Un `invalid-input-secret` aquí
+    // quiere decir que TURNSTILE_SECRETO está mal y todos los envíos están recibiendo 403.
+    const codigos = Array.isArray(resultado["error-codes"])
+      ? resultado["error-codes"].filter(
+          (codigo) => typeof codigo === "string" && /^[a-z-]{1,40}$/.test(codigo),
+        )
+      : [];
+    console.error(`turnstile: rechazado (${codigos.join(", ") || "sin código"})`);
+    return false;
   } catch {
+    console.error("turnstile: no se pudo consultar a Cloudflare");
     return false;
   }
 }

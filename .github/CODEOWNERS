@@ -1,5 +1,5 @@
-# Solo las carpetas compartidas exigen la aprobación del otro socio (D-014).
-# GitHub no deja aprobar un PR propio, así que siempre revisa quien no lo abrió.
+# Todo PR a main necesita la aprobación del otro socio (D-025, regla de main). Aquí además se
+# pide a los dos en las carpetas compartidas; GitHub no deja aprobar un PR propio.
 # apps/, workers/, packages/db y packages/dominio no llevan dueño aquí a propósito.
 /packages/contracts/ @CamiloUrrea @SGV13
 /packages/tokens/    @CamiloUrrea @SGV13

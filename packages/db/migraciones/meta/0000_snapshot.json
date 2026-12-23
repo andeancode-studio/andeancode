@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "2bc04893-524b-45d2-955c-7b8c54776d85",
+  "id": "954fde1e-5b3b-453a-896f-2cab46bd47e9",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "tables": {
     "eventos": {
@@ -546,12 +546,7 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
-      "checkConstraints": {
-        "empresas_etapa": {
-          "name": "empresas_etapa",
-          "value": "\"empresas\".\"etapa\" in ('nuevo', 'contactado', 'demo_vista', 'reunion', 'propuesta', 'cliente', 'en_pausa', 'descartada')"
-        }
-      }
+      "checkConstraints": {}
     },
     "enlaces_demo": {
       "name": "enlaces_demo",

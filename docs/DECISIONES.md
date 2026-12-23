@@ -158,3 +158,16 @@ Decidido por Juan Camilo el 20 de diciembre de 2026. Cambia D-014: todo PR a `ma
 aprobación del otro socio, no solo los que tocan carpetas compartidas. Samuel revisa los de Juan
 Camilo y Juan Camilo los de Samuel. La regla de `main` exige 1 aprobación y sigue pidiendo la de
 CODEOWNERS en lo compartido.
+
+## D-026. Ajustes al esquema tras la revisión de P1
+
+Decidido en la revisión de Samuel del 23 de diciembre de 2026. Cambia dos puntos de D-023.
+
+- **`empresas.etapa` sin CHECK.** Agregar una etapa cambiaría el CHECK y drizzle-kit recrearía la
+  tabla. D1 no respeta `PRAGMA foreign_keys=OFF`, así que la recreación borra en cascada contactos,
+  actividades y enlaces. La regla ya vive en `packages/dominio`. Una prueba rechaza cualquier
+  migración que recree o borre `empresas`, `contactos` o `socios`. Como la migración inicial no se
+  había aplicado en ninguna base, se volvió a generar.
+- **La supresión (Ley 1581) limpia todo en el mismo `batch`.** Al borrar una empresa por solicitud
+  de su titular, el servicio de P4 borra también sus `solicitudes` y deja en `auditoria` solo ids,
+  sin los valores de antes. El borrado en cascada por sí solo no basta.
