@@ -137,3 +137,24 @@ Decidido en el bloque P1.
   Hoy, sin una tabla de tareas en el MVP.
 - **Migraciones con drizzle-kit.** El SQL se genera en `packages/db/migraciones` y Wrangler lo
   aplica a D1. Una prueba falla si el esquema cambia sin su migración.
+
+## D-024. Captura real
+
+Decidido en el bloque P2.
+
+- **Límite de envíos con el enlace de Workers.** 5 solicitudes y 60 eventos por minuto por
+  dirección IP, cada ruta con su contador, para que las visitas a las demos no gasten los envíos
+  del formulario. No agrega tablas ni escrituras. Es aproximado, y basta contra el abuso.
+- **Turnstile que no responde cuenta como rechazo.** La persona ve el error 403 y vuelve a intentar.
+  Así nunca se guarda una solicitud sin verificar.
+- **El modo real exige todo.** Sin la base, el secreto de Turnstile o los dos límites, el Worker
+  responde 500 a las solicitudes, como en D-021.
+- **Pruebas contra las migraciones reales.** `@andeancode/db/pruebas` ofrece una D1 en memoria
+  sobre SQLite de Node, porque el entorno de pruebas de Workers todavía no acepta Vitest 5.
+
+## D-025. Revisión cruzada en todos los PR
+
+Decidido por Juan Camilo el 20 de diciembre de 2026. Cambia D-014: todo PR a `main` necesita la
+aprobación del otro socio, no solo los que tocan carpetas compartidas. Samuel revisa los de Juan
+Camilo y Juan Camilo los de Samuel. La regla de `main` exige 1 aprobación y sigue pidiendo la de
+CODEOWNERS en lo compartido.

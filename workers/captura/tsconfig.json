@@ -1,4 +1,6 @@
 {
   "extends": "@andeancode/config/tsconfig/base.json",
+  // Las pruebas usan la base en memoria de @andeancode/db/pruebas, que corre en Node.
+  "compilerOptions": { "types": ["node"] },
   "include": ["src", "tests"]
 }

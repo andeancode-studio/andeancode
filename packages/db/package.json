@@ -5,7 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./esquema": "./src/esquema/index.ts"
+    "./esquema": "./src/esquema/index.ts",
+    "./pruebas": "./src/pruebas/d1-memoria.ts"
   },
   "scripts": {
     "check": "tsc",

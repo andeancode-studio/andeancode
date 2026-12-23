@@ -67,7 +67,13 @@ navegador no hace una consulta CORS previa.
 ## Orígenes
 
 El navegador solo puede leer las respuestas desde los orígenes de la variable `ORIGENES` del Worker.
-En P2 se agregan el dominio real y los de las demos.
+El dominio se agrega en la unión, cuando esté definido. Las demos no hacen falta: `sendBeacon`
+envía sin leer la respuesta.
+
+## Límite de envíos
+
+Por dirección IP: 5 solicitudes y 60 eventos por minuto. Es aproximado, porque cada ubicación de
+Cloudflare cuenta por su lado (D-024).
 
 ## Simulación
 
