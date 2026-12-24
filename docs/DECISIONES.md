@@ -213,3 +213,13 @@ Decidido en la revisión de P4 (Samuel).
 - **Un WhatsApp con +57 debe ser un celular**: 10 dígitos que empiezan por 3. El contrato de
   captura (`packages/contracts`) acepta todavía números cortos; se ajusta aparte, por ser carpeta
   compartida.
+
+## D-030. Ajustes del contrato de captura
+
+Decidido en la revisión del bloque 0 (Samuel).
+
+- **Un `ref` dañado se ignora.** En `/v1/solicitud` y `/v1/evento`, un código `?r=` inválido cuenta
+  como ausente: la persona no lo ve ni lo puede corregir, y se perdería el prospecto.
+- **Un WhatsApp con +57 debe ser un celular**: 10 dígitos que empiezan por 3, igual que en el panel
+  (D-029). Los números extranjeros con `+` se siguen aceptando.
+- El error de un correo de más de 254 caracteres sale en español.

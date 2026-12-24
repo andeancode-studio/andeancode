@@ -13,12 +13,12 @@ El formulario de contacto. Cuerpo en JSON, máximo 16 KB.
 | `nombre` | Sí | 2 a 100 caracteres |
 | `negocio` | Sí | 2 a 120 caracteres |
 | `correo` | Uno de los dos | Correo válido; se guarda en minúsculas |
-| `whatsapp` | Uno de los dos | Celular colombiano, o número extranjero con `+`; se guarda como `+573001234567` |
+| `whatsapp` | Uno de los dos | Celular colombiano (10 dígitos que empiezan por 3), o número extranjero con `+`; se guarda como `+573001234567` |
 | `municipio` | Sí | 2 a 80 caracteres |
 | `servicio` | Sí | `pagina_web`, `aplicacion`, `mantenimiento` u `otro` |
 | `mensaje` | Sí | 10 a 2.000 caracteres |
 | `pagina_origen` | Sí | Ruta interna como `/contacto/`, sin dominio ni parámetros |
-| `ref` | No | Código del enlace `?r=`: 3 a 40 letras, números o guiones |
+| `ref` | No | Código del enlace `?r=`: 3 a 40 letras, números o guiones. Si llega dañado, se ignora |
 | `autoriza_datos` | Sí | Debe ser `true` (Ley 1581) |
 | `turnstile` | Sí | Token de Cloudflare Turnstile |
 
@@ -51,7 +51,7 @@ Visitas a las demos y clics en WhatsApp. Se envía con `navigator.sendBeacon`.
 | --- | --- | --- |
 | `tipo` | Sí | `visita_demo` o `clic_whatsapp` |
 | `demo` | En `visita_demo` | `musgo`, `nacar` o `formon` |
-| `ref` | No | Código del enlace `?r=` |
+| `ref` | No | Código del enlace `?r=`. Si llega dañado, se ignora |
 | `ruta` | Sí | Ruta interna, sin parámetros |
 
 **Siempre responde 204.** Un evento inválido se descarta sin avisar, porque `sendBeacon` no lee la
