@@ -64,6 +64,28 @@ navigator.sendBeacon(`${API}/v1/evento`, JSON.stringify({ tipo: "clic_whatsapp",
 Envíe el texto directamente, como en el ejemplo, y no un `Blob` de tipo `application/json`: así el
 navegador no hace una consulta CORS previa.
 
+### Señal de visita en las demos (P5)
+
+El panel crea, en la ficha de cada empresa, un enlace como `https://demo-nacar…/?r=cafe-x7k2`. La
+demo envía una sola visita por sesión, con el código, después de cargar:
+
+```js
+const ref = new URLSearchParams(location.search).get("r");
+if (ref && !sessionStorage.getItem("visita")) {
+  sessionStorage.setItem("visita", "1");
+  addEventListener("load", () =>
+    navigator.sendBeacon(
+      `${API}/v1/evento`,
+      JSON.stringify({ tipo: "visita_demo", demo: "nacar", ref, ruta: location.pathname }),
+    ),
+  );
+}
+```
+
+El código puede llegar en mayúsculas: el contrato lo pasa a minúsculas. Si llega dañado, la visita
+se guarda sin código (D-030). Las visitas llegan a la ficha y a Hoy; las de un enlace desactivado
+dejan de contar desde ese momento.
+
 ## Orígenes
 
 El navegador solo puede leer las respuestas desde los orígenes de la variable `ORIGENES` del Worker.
