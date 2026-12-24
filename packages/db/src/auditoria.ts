@@ -12,29 +12,43 @@ export interface EntradaAuditoria {
   despues?: Record<string, unknown> | null;
 }
 
+const registro = (base: Base, entrada: EntradaAuditoria, ahora: Date) =>
+  base.insert(auditoria).values({
+    socioId: entrada.socioId,
+    accion: entrada.accion,
+    tabla: entrada.tabla,
+    registroId: entrada.registroId,
+    antes: entrada.antes ?? null,
+    despues: entrada.despues ?? null,
+    ocurridaEn: ahora,
+  });
+
 /**
- * Aplica un cambio y su registro de auditoría en el mismo `batch` de D1 (D-003): si uno falla,
+ * Aplica cambios y sus registros de auditoría en el mismo `batch` de D1 (D-003): si uno falla,
  * no queda ninguno. Todo cambio desde el panel pasa por aquí.
  */
-export async function conAuditoria(
+export async function loteConAuditoria(
+  base: Base,
+  cambios: BatchItem<"sqlite">[],
+  entradas: EntradaAuditoria[],
+  ahora = new Date(),
+) {
+  const [primero, ...resto] = cambios;
+  if (!primero) throw new Error("Un lote necesita al menos un cambio.");
+  await base.batch([
+    primero,
+    ...resto,
+    ...entradas.map((entrada) => registro(base, entrada, ahora)),
+  ]);
+}
+
+/** Un cambio con su registro, en el mismo `batch`. */
+export const conAuditoria = (
   base: Base,
   cambio: BatchItem<"sqlite">,
   entrada: EntradaAuditoria,
   ahora = new Date(),
-) {
-  await base.batch([
-    cambio,
-    base.insert(auditoria).values({
-      socioId: entrada.socioId,
-      accion: entrada.accion,
-      tabla: entrada.tabla,
-      registroId: entrada.registroId,
-      antes: entrada.antes ?? null,
-      despues: entrada.despues ?? null,
-      ocurridaEn: ahora,
-    }),
-  ]);
-}
+) => loteConAuditoria(base, [cambio], [entrada], ahora);
 
 /** Solo los campos que cambiaron, para no copiar a la auditoría datos que no se tocaron. */
 export function diferencias<T extends Record<string, unknown>>(antes: T, despues: Partial<T>) {

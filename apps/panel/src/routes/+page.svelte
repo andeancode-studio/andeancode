@@ -1,25 +1,8 @@
 <script lang="ts">
-  import type { Etapa } from "@andeancode/dominio";
+  import { resolve } from "$app/paths";
+  import { ENLACE, ETAPAS_TEXTO, SERVICIOS_TEXTO } from "#lib/etiquetas.ts";
 
   let { data } = $props();
-
-  const etapas: Record<Etapa, string> = {
-    nuevo: "Nuevo",
-    contactado: "Contactado",
-    demo_vista: "Demo vista",
-    reunion: "Reunión",
-    propuesta: "Propuesta",
-    cliente: "Cliente",
-    en_pausa: "En pausa",
-    descartada: "Descartada",
-  };
-
-  const servicios: Record<string, string> = {
-    pagina_web: "Página web",
-    aplicacion: "Aplicación",
-    mantenimiento: "Mantenimiento",
-    otro: "Otro",
-  };
 </script>
 
 <svelte:head>
@@ -40,10 +23,11 @@
       <ul class="mt-3 divide-y divide-curva border-y border-curva">
         {#each data.solicitudes as solicitud (solicitud.id)}
           <li class="py-3">
-            <p class="font-semibold">{solicitud.negocio}</p>
+            <a class={ENLACE} href={resolve("/solicitudes/[id]", { id: solicitud.id })}>
+              {solicitud.negocio}
+            </a>
             <p class="text-tinta-suave">
-              {solicitud.nombre} · {solicitud.municipio} · {servicios[solicitud.servicio] ??
-                solicitud.servicio} · {solicitud.recibida}
+              {solicitud.nombre} · {solicitud.municipio} · {SERVICIOS_TEXTO[solicitud.servicio]} · {solicitud.recibida}
             </p>
           </li>
         {/each}
@@ -61,9 +45,11 @@
       <ul class="mt-3 divide-y divide-curva border-y border-curva">
         {#each data.pendientes as empresa (empresa.id)}
           <li class="py-3">
-            <p class="font-semibold">
-              {empresa.nombre}
-              <span class="font-normal text-tinta-suave">· {etapas[empresa.etapa]}</span>
+            <p>
+              <a class={ENLACE} href={resolve("/empresas/[id]", { id: empresa.id })}>
+                {empresa.nombre}
+              </a>
+              <span class="font-normal text-tinta-suave">· {ETAPAS_TEXTO[empresa.etapa]}</span>
             </p>
             <p>
               {empresa.proximoPaso}
@@ -88,7 +74,9 @@
       <ul class="mt-3 divide-y divide-curva border-y border-curva">
         {#each data.visitas as visita (visita.empresaId)}
           <li class="py-3">
-            <p class="font-semibold">{visita.nombre}</p>
+            <a class={ENLACE} href={resolve("/empresas/[id]", { id: visita.empresaId })}>
+              {visita.nombre}
+            </a>
             <p class="text-tinta-suave">
               {visita.visitas}
               {visita.visitas === 1 ? "visita" : "visitas"} · la última, {visita.ultima}
