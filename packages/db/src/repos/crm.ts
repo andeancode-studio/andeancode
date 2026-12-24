@@ -1,0 +1,347 @@
+import { asc, desc, eq, inArray, or } from "drizzle-orm";
+import { ulid } from "ulid";
+import { diferencias, loteConAuditoria, type EntradaAuditoria } from "../auditoria.ts";
+import type { Base } from "../conexion.ts";
+import {
+  actividades,
+  auditoria,
+  contactos,
+  empresas,
+  enlacesDemo,
+  ESTADOS_SOLICITUD,
+  solicitudes,
+  type TIPOS_ACTIVIDAD,
+} from "../esquema/index.ts";
+
+export type Solicitud = typeof solicitudes.$inferSelect;
+export type Empresa = typeof empresas.$inferSelect;
+export type Contacto = typeof contactos.$inferSelect;
+export type EstadoSolicitud = (typeof ESTADOS_SOLICITUD)[number];
+export type TipoActividad = (typeof TIPOS_ACTIVIDAD)[number];
+
+const LIMITE = 100;
+
+const nuevoId = (ahora: Date) => ulid(ahora.getTime());
+
+// --- Solicitudes ---------------------------------------------------------------------------
+
+export function listarSolicitudes(base: Base, estado?: EstadoSolicitud) {
+  return base
+    .select()
+    .from(solicitudes)
+    .where(estado ? eq(solicitudes.estado, estado) : undefined)
+    .orderBy(desc(solicitudes.recibidaEn))
+    .limit(LIMITE);
+}
+
+export const obtenerSolicitud = (base: Base, id: string) =>
+  base.select().from(solicitudes).where(eq(solicitudes.id, id)).get();
+
+export async function cambiarEstadoSolicitud(
+  base: Base,
+  socioId: string,
+  solicitud: Solicitud,
+  estado: EstadoSolicitud,
+  ahora = new Date(),
+) {
+  await loteConAuditoria(
+    base,
+    [base.update(solicitudes).set({ estado }).where(eq(solicitudes.id, solicitud.id))],
+    [
+      {
+        socioId,
+        accion: "actualizar",
+        tabla: "solicitudes",
+        registroId: solicitud.id,
+        ...diferencias(solicitud, { estado }),
+      },
+    ],
+    ahora,
+  );
+}
+
+/**
+ * Crea la empresa y su contacto desde una solicitud, y la marca convertida, en un solo `batch`.
+ * El contacto conserva la fecha en que autorizó sus datos (Ley 1581).
+ */
+export async function convertirSolicitud(
+  base: Base,
+  socioId: string,
+  solicitud: Solicitud,
+  ahora = new Date(),
+) {
+  const empresaId = nuevoId(ahora);
+  const contactoId = nuevoId(new Date(ahora.getTime() + 1));
+  const empresa = {
+    id: empresaId,
+    nombre: solicitud.negocio,
+    municipio: solicitud.municipio,
+    solicitudOrigenId: solicitud.id,
+  };
+  const contacto = {
+    id: contactoId,
+    empresaId,
+    nombre: solicitud.nombre,
+    correo: solicitud.correo,
+    whatsapp: solicitud.whatsapp,
+    autorizaDatosEn: solicitud.autorizaDatosEn,
+  };
+  const lote = loteConAuditoria(
+    base,
+    [
+      base.insert(empresas).values({ ...empresa, creadaEn: ahora, actualizadaEn: ahora }),
+      base.insert(contactos).values({ ...contacto, creadoEn: ahora }),
+      base
+        .update(solicitudes)
+        .set({ estado: "convertida", empresaId })
+        .where(eq(solicitudes.id, solicitud.id)),
+    ],
+    [
+      { socioId, accion: "crear", tabla: "empresas", registroId: empresaId, despues: empresa },
+      { socioId, accion: "crear", tabla: "contactos", registroId: contactoId, despues: contacto },
+      {
+        socioId,
+        accion: "actualizar",
+        tabla: "solicitudes",
+        registroId: solicitud.id,
+        ...diferencias(solicitud, { estado: "convertida", empresaId }),
+      },
+    ],
+    ahora,
+  );
+  try {
+    await lote;
+    return empresaId;
+  } catch (error) {
+    // Otra conversión de la misma solicitud ganó: el batch entero se deshizo y se usa la suya.
+    const ganadora = await base
+      .select({ id: empresas.id })
+      .from(empresas)
+      .where(eq(empresas.solicitudOrigenId, solicitud.id))
+      .get();
+    if (ganadora) return ganadora.id;
+    throw error;
+  }
+}
+
+// --- Empresas ------------------------------------------------------------------------------
+
+export function listarEmpresas(base: Base, etapa?: Empresa["etapa"]) {
+  return base
+    .select()
+    .from(empresas)
+    .where(etapa ? eq(empresas.etapa, etapa) : undefined)
+    .orderBy(desc(empresas.actualizadaEn))
+    .limit(LIMITE);
+}
+
+/** La empresa con sus contactos, actividades y enlaces `?r=`, en un solo viaje a D1. */
+export async function obtenerEmpresa(base: Base, id: string) {
+  const [empresa, suyos, bitacora, enlaces] = await base.batch([
+    base.select().from(empresas).where(eq(empresas.id, id)).limit(1),
+    base
+      .select()
+      .from(contactos)
+      .where(eq(contactos.empresaId, id))
+      .orderBy(asc(contactos.creadoEn)),
+    base
+      .select()
+      .from(actividades)
+      .where(eq(actividades.empresaId, id))
+      .orderBy(desc(actividades.ocurridaEn))
+      .limit(LIMITE),
+    base.select().from(enlacesDemo).where(eq(enlacesDemo.empresaId, id)),
+  ]);
+  const [encontrada] = empresa;
+  return encontrada
+    ? { empresa: encontrada, contactos: suyos, actividades: bitacora, enlaces }
+    : undefined;
+}
+
+export interface DatosEmpresa {
+  nombre: string;
+  municipio?: string | null;
+  sector?: string | null;
+  notas?: string | null;
+}
+
+export async function crearEmpresa(
+  base: Base,
+  socioId: string,
+  datos: DatosEmpresa,
+  ahora = new Date(),
+) {
+  const id = nuevoId(ahora);
+  const fila = { id, ...datos, responsableId: socioId };
+  await loteConAuditoria(
+    base,
+    [base.insert(empresas).values({ ...fila, creadaEn: ahora, actualizadaEn: ahora })],
+    [{ socioId, accion: "crear", tabla: "empresas", registroId: id, despues: fila }],
+    ahora,
+  );
+  return id;
+}
+
+export type CambiosEmpresa = Partial<
+  Pick<
+    Empresa,
+    "nombre" | "municipio" | "sector" | "notas" | "etapa" | "proximoPaso" | "proximoPasoEn"
+  >
+>;
+
+/**
+ * Cambia una empresa con su auditoría. Un cambio de etapa deja además una actividad en la
+ * bitácora; la regla de qué etapa sigue la aplica el servicio con packages/dominio.
+ */
+export async function actualizarEmpresa(
+  base: Base,
+  socioId: string,
+  empresa: Empresa,
+  cambios: CambiosEmpresa,
+  ahora = new Date(),
+) {
+  const { antes, despues } = diferencias(empresa, cambios);
+  if (Object.keys(despues).length === 0) return;
+
+  const lote: Parameters<typeof loteConAuditoria>[1] = [
+    base
+      .update(empresas)
+      .set({ ...despues, actualizadaEn: ahora })
+      .where(eq(empresas.id, empresa.id)),
+  ];
+  const entradas: EntradaAuditoria[] = [
+    { socioId, accion: "actualizar", tabla: "empresas", registroId: empresa.id, antes, despues },
+  ];
+  if (cambios.etapa && cambios.etapa !== empresa.etapa) {
+    const id = nuevoId(ahora);
+    const actividad = {
+      id,
+      empresaId: empresa.id,
+      socioId,
+      tipo: "cambio_etapa" as const,
+      resumen: `De ${empresa.etapa} a ${cambios.etapa}.`,
+      ocurridaEn: ahora,
+    };
+    lote.push(base.insert(actividades).values({ ...actividad, creadaEn: ahora }));
+    entradas.push({ socioId, accion: "crear", tabla: "actividades", registroId: id });
+  }
+  await loteConAuditoria(base, lote, entradas, ahora);
+}
+
+export interface DatosContacto {
+  nombre: string;
+  cargo?: string | null;
+  correo?: string | null;
+  whatsapp?: string | null;
+  autorizaDatosEn?: Date | null;
+}
+
+export async function agregarContacto(
+  base: Base,
+  socioId: string,
+  empresaId: string,
+  datos: DatosContacto,
+  ahora = new Date(),
+) {
+  const id = nuevoId(ahora);
+  await loteConAuditoria(
+    base,
+    [base.insert(contactos).values({ id, empresaId, ...datos, creadoEn: ahora })],
+    [
+      {
+        socioId,
+        accion: "crear",
+        tabla: "contactos",
+        registroId: id,
+        despues: { empresaId, ...datos },
+      },
+    ],
+    ahora,
+  );
+  return id;
+}
+
+export interface DatosActividad {
+  tipo: Exclude<TipoActividad, "cambio_etapa">;
+  resumen: string;
+  ocurridaEn: Date;
+  contactoId?: string | null;
+}
+
+export async function registrarActividad(
+  base: Base,
+  socioId: string,
+  empresaId: string,
+  datos: DatosActividad,
+  ahora = new Date(),
+) {
+  const id = nuevoId(ahora);
+  await loteConAuditoria(
+    base,
+    [base.insert(actividades).values({ id, empresaId, socioId, ...datos, creadaEn: ahora })],
+    [
+      {
+        socioId,
+        accion: "crear",
+        tabla: "actividades",
+        registroId: id,
+        despues: { empresaId, ...datos },
+      },
+    ],
+    ahora,
+  );
+  return id;
+}
+
+/**
+ * Supresión a pedido del titular (Ley 1581, D-026). En un solo `batch`: borra la empresa (y en
+ * cascada sus contactos, actividades y enlaces), borra sus solicitudes y quita los valores de
+ * todos sus registros de auditoría, que quedan solo con ids.
+ */
+export async function suprimirEmpresa(
+  base: Base,
+  socioId: string,
+  empresaId: string,
+  ahora = new Date(),
+) {
+  // Con subconsultas y no con una lista de ids: D1 acepta máximo 100 parámetros por sentencia.
+  const deLaEmpresa = or(
+    eq(auditoria.registroId, empresaId),
+    inArray(
+      auditoria.registroId,
+      base.select({ id: contactos.id }).from(contactos).where(eq(contactos.empresaId, empresaId)),
+    ),
+    inArray(
+      auditoria.registroId,
+      base
+        .select({ id: solicitudes.id })
+        .from(solicitudes)
+        .where(eq(solicitudes.empresaId, empresaId)),
+    ),
+    inArray(
+      auditoria.registroId,
+      base
+        .select({ id: actividades.id })
+        .from(actividades)
+        .where(eq(actividades.empresaId, empresaId)),
+    ),
+    inArray(
+      auditoria.registroId,
+      base
+        .select({ id: enlacesDemo.id })
+        .from(enlacesDemo)
+        .where(eq(enlacesDemo.empresaId, empresaId)),
+    ),
+  );
+
+  await loteConAuditoria(
+    base,
+    [
+      base.update(auditoria).set({ antes: null, despues: null }).where(deLaEmpresa),
+      base.delete(solicitudes).where(eq(solicitudes.empresaId, empresaId)),
+      base.delete(empresas).where(eq(empresas.id, empresaId)),
+    ],
+    [{ socioId, accion: "borrar", tabla: "empresas", registroId: empresaId }],
+    ahora,
+  );
+}

@@ -185,3 +185,31 @@ Decidido en el bloque P3.
   prueban en Node con la D1 en memoria.
 - **D1 local compartida.** El panel y la captura usan el mismo `database_id` de relleno hasta la
   unión, para que `pnpm db:local` prepare la base que usa `pnpm dev:panel`.
+
+## D-028. CRM mínimo
+
+Decidido en el bloque P4.
+
+- **Formularios nativos con Zod.** Acciones de SvelteKit y esquemas de Zod en los servicios, sin
+  superforms por ahora: funcionan sin JavaScript, pesan menos y no suman dependencias. Si un
+  formulario llega a necesitar validación en vivo, se evalúa superforms.
+- **La etapa solo avanza desde la ficha** (D-022): el formulario ofrece solo las etapas posibles y
+  el servicio rechaza las demás. Cada cambio deja una actividad «cambio de etapa».
+- **Convertir una solicitud** crea la empresa y su contacto, con la fecha en que la persona
+  autorizó sus datos, y la marca convertida, en un solo `batch`.
+- **Suprimir se confirma escribiendo el nombre de la empresa**, sin diálogos de JavaScript. Borra
+  la empresa, sus personas, actividades, enlaces y solicitudes, y deja la auditoría solo con ids
+  (D-026). Usa subconsultas, porque D1 acepta máximo 100 parámetros por sentencia.
+
+## D-029. Una solicitud se convierte una sola vez
+
+Decidido en la revisión de P4 (Samuel).
+
+- **La base impide la doble conversión.** `empresas.solicitud_origen_id` es única: si dos envíos
+  (un doble clic) convierten la misma solicitud a la vez, el `batch` que llega segundo falla
+  entero, sin empresa, contacto ni auditoría, y el panel lleva a la empresa que sí se creó. La
+  columna se agrega con `ALTER TABLE`, sin recrear `empresas` (D-026).
+- **Un formulario con error vuelve abierto y con lo escrito**, para que el error se vea.
+- **Un WhatsApp con +57 debe ser un celular**: 10 dígitos que empiezan por 3. El contrato de
+  captura (`packages/contracts`) acepta todavía números cortos; se ajusta aparte, por ser carpeta
+  compartida.
