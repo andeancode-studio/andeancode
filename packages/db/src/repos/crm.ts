@@ -1,4 +1,17 @@
-import { and, asc, count, desc, eq, getTableColumns, inArray, max, or } from "drizzle-orm";
+import {
+  and,
+  asc,
+  count,
+  desc,
+  eq,
+  getTableColumns,
+  inArray,
+  isNotNull,
+  isNull,
+  max,
+  ne,
+  or,
+} from "drizzle-orm";
 import { ulid } from "ulid";
 import { diferencias, loteConAuditoria, type EntradaAuditoria } from "../auditoria.ts";
 import type { Base } from "../conexion.ts";
@@ -358,9 +371,67 @@ export async function suprimirEmpresa(
   );
 }
 
+/** Solicitudes con el mismo correo o WhatsApp del contacto. */
+function mismaPersona(contacto: Contacto) {
+  return or(
+    contacto.correo ? eq(solicitudes.correo, contacto.correo) : undefined,
+    contacto.whatsapp ? eq(solicitudes.whatsapp, contacto.whatsapp) : undefined,
+  );
+}
+
+/** Las que se borran con el contacto: las de su empresa y las que nadie ha convertido. */
+function solicitudesQueSeBorran(contacto: Contacto) {
+  const misma = mismaPersona(contacto);
+  return misma
+    ? and(misma, or(eq(solicitudes.empresaId, contacto.empresaId), isNull(solicitudes.empresaId)))
+    : undefined;
+}
+
+/**
+ * Lo que se borraría al suprimir al contacto, para mostrarlo antes de confirmar, y cuántos
+ * registros de otras empresas tienen su mismo correo o WhatsApp (esos no se tocan).
+ */
+export async function revisarSupresionDeContacto(base: Base, contacto: Contacto) {
+  const misma = mismaPersona(contacto);
+  const seBorran = solicitudesQueSeBorran(contacto);
+  if (!misma || !seBorran) return { solicitudes: [], enOtrasEmpresas: 0 };
+  const otroContacto = and(
+    ne(contactos.empresaId, contacto.empresaId),
+    or(
+      contacto.correo ? eq(contactos.correo, contacto.correo) : undefined,
+      contacto.whatsapp ? eq(contactos.whatsapp, contacto.whatsapp) : undefined,
+    ),
+  );
+  const [suyas, solicitudesAjenas, contactosAjenos] = await base.batch([
+    base
+      .select({
+        id: solicitudes.id,
+        nombre: solicitudes.nombre,
+        negocio: solicitudes.negocio,
+        estado: solicitudes.estado,
+        recibidaEn: solicitudes.recibidaEn,
+      })
+      .from(solicitudes)
+      .where(seBorran)
+      .orderBy(desc(solicitudes.recibidaEn)),
+    base
+      .select({ total: count() })
+      .from(solicitudes)
+      .where(
+        and(misma, isNotNull(solicitudes.empresaId), ne(solicitudes.empresaId, contacto.empresaId)),
+      ),
+    base.select({ total: count() }).from(contactos).where(otroContacto),
+  ]);
+  return {
+    solicitudes: suyas,
+    enOtrasEmpresas: (solicitudesAjenas[0]?.total ?? 0) + (contactosAjenos[0]?.total ?? 0),
+  };
+}
+
 /**
  * Suprime los datos de una persona sin borrar la empresa (Ley 1581): el contacto, las solicitudes
- * de la empresa que traen su mismo correo o WhatsApp, y sus datos en la auditoría. Las actividades
+ * con su mismo correo o WhatsApp que son de esta empresa o que nadie ha convertido, y sus datos en
+ * la auditoría. Lo que tenga en otras empresas no se toca: la ficha lo avisa. Las actividades
  * quedan: son notas del equipo y pueden nombrarla; si el titular lo pide, se suprime la empresa.
  */
 export async function suprimirContacto(
@@ -369,13 +440,7 @@ export async function suprimirContacto(
   contacto: Contacto,
   ahora = new Date(),
 ) {
-  const mismaPersona = or(
-    contacto.correo ? eq(solicitudes.correo, contacto.correo) : undefined,
-    contacto.whatsapp ? eq(solicitudes.whatsapp, contacto.whatsapp) : undefined,
-  );
-  const suyas = mismaPersona
-    ? and(eq(solicitudes.empresaId, contacto.empresaId), mismaPersona)
-    : undefined;
+  const suyas = solicitudesQueSeBorran(contacto);
   const registros = or(
     eq(auditoria.registroId, contacto.id),
     suyas

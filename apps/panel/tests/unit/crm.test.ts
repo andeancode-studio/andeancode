@@ -135,6 +135,7 @@ describe("supresión de una persona o una solicitud", () => {
   it("pide el nombre exacto de la persona y deja la empresa", async () => {
     await nuevoContacto(base, socio, id, formulario({ nombre: "Persona Inventada" }));
     const [contacto] = (await fichaEmpresa(base, id))?.contactos ?? [];
+    expect(contacto?.supresion).toEqual({ solicitudes: [], enOtrasEmpresas: 0 });
     const mal = await suprimirPersona(
       base,
       socio,

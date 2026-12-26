@@ -13,6 +13,7 @@ import {
   obtenerEmpresa,
   obtenerSolicitud,
   registrarActividad,
+  revisarSupresionDeContacto,
   suprimirContacto,
   suprimirEmpresa,
   suprimirSolicitud,
@@ -178,8 +179,25 @@ export async function fichaEmpresa(base: Base, id: string) {
   const ficha = await obtenerEmpresa(base, id);
   if (!ficha) return undefined;
   const { empresa } = ficha;
+  // Lo que se borraría con cada persona, para mostrarlo antes de confirmar (D-034).
+  const contactos = await Promise.all(
+    ficha.contactos.map(async (contacto) => {
+      const { solicitudes, enOtrasEmpresas } = await revisarSupresionDeContacto(base, contacto);
+      return {
+        ...contacto,
+        supresion: {
+          enOtrasEmpresas,
+          solicitudes: solicitudes.map((solicitud) => ({
+            ...solicitud,
+            recibida: formatearFecha(solicitud.recibidaEn),
+          })),
+        },
+      };
+    }),
+  );
   return {
     ...ficha,
+    contactos,
     empresa: {
       ...empresa,
       proximoPasoLocal: empresa.proximoPasoEn ? aHoraBogota(empresa.proximoPasoEn) : "",

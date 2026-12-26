@@ -13,6 +13,7 @@ import {
   obtenerSolicitud,
   registrarActividad,
   obtenerContacto,
+  revisarSupresionDeContacto,
   suprimirContacto,
   suprimirEmpresa,
   suprimirSolicitud,
@@ -156,6 +157,39 @@ describe("supresión de una sola persona o solicitud (Ley 1581)", () => {
     expect(JSON.stringify(registros)).not.toContain('"nombre":"Persona Inventada"');
     expect(JSON.stringify(registros)).not.toContain("+573001234567");
     expect(registros.at(-1)).toMatchObject({ accion: "borrar", tabla: "contactos" });
+  });
+
+  it("borra también sus solicitudes sin convertir y avisa de las de otras empresas", async () => {
+    const empresaId = await convertirSolicitud(base, socioId, await solicitud(), ahora);
+    const otra = (n: string, datos: Partial<typeof solicitudes.$inferInsert>) =>
+      base.insert(solicitudes).values({
+        id: n,
+        nombre: "Persona Inventada",
+        negocio: "Otro negocio inventado",
+        municipio: "La Ceja",
+        servicio: "otro",
+        mensaje: "Otra solicitud inventada.",
+        paginaOrigen: "/contacto/",
+        autorizaDatosEn: ahora,
+        recibidaEn: ahora,
+        ...datos,
+      });
+    await otra("S2", { whatsapp: "+573001234567" });
+    await otra("S3", { correo: "otra@ejemplo.com", whatsapp: "+573009999999" });
+    const ajena = await crearEmpresa(base, socioId, { nombre: "Empresa ajena" }, ahora);
+    await otra("S4", { whatsapp: "+573001234567", empresaId: ajena, estado: "convertida" });
+    await agregarContacto(base, socioId, ajena, { nombre: "Igual", whatsapp: "+573001234567" });
+
+    const persona = (await obtenerEmpresa(base, empresaId))!.contactos[0]!;
+    const revision = await revisarSupresionDeContacto(base, persona);
+    expect(revision.solicitudes.map((s) => s.id).sort()).toEqual(["S1", "S2"]);
+    expect(revision.enOtrasEmpresas).toBe(2);
+
+    await suprimirContacto(base, socioId, persona, ahora);
+    expect(await obtenerSolicitud(base, "S1")).toBeUndefined();
+    expect(await obtenerSolicitud(base, "S2")).toBeUndefined();
+    expect(await obtenerSolicitud(base, "S3")).toBeDefined();
+    expect(await obtenerSolicitud(base, "S4")).toBeDefined();
   });
 
   it("no toca las solicitudes de otras personas de la empresa", async () => {
