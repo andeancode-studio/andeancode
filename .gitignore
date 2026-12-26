@@ -19,6 +19,9 @@ playwright-report/
 .lighthouseci/
 coverage/
 
+# Capturas y notas de trabajo de Playwright MCP
+.playwright-mcp/
+
 # Claude Code: configuración personal
 .claude/settings.local.json
 
