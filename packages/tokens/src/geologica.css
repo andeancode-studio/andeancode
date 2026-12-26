@@ -1,0 +1,39 @@
+/* Geologica, servida desde aquí y recortada a los caracteres del español (OFL, ver fuentes/). */
+@font-face {
+  font-family: Geologica;
+  src: url("./fuentes/geologica-es.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Mientras carga se ve una letra del dispositivo, ajustada a las medidas de Geologica para que el
+   texto no salte. Cómo se calcularon: README.md. */
+@font-face {
+  font-family: "Geologica respaldo";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
+  font-weight: 400;
+  size-adjust: 105.78%;
+  ascent-override: 92.17%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geologica respaldo";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Helvetica Bold");
+  font-weight: 600 700;
+  size-adjust: 102.95%;
+  ascent-override: 94.71%;
+  descent-override: 26.71%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Geologica respaldo Android";
+  src: local("Roboto");
+  font-weight: 400 700;
+  size-adjust: 106.8%;
+  ascent-override: 91.29%;
+  descent-override: 25.75%;
+  line-gap-override: 0%;
+}
