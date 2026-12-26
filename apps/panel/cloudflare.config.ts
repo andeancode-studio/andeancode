@@ -11,7 +11,7 @@ export default defineConfig({
       // Se cargan en Cloudflare al publicar: el repositorio es público (D-006).
       ACCESS_EQUIPO: bindings.secret(),
       ACCESS_AUD: bindings.secret(),
-      // Correos de los socios que pueden entrar, separados por comas (D-033).
+      // Correos de los socios que pueden entrar, separados por comas (D-035).
       ACCESS_CORREOS: bindings.secret(),
     },
   },

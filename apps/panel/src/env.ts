@@ -13,7 +13,7 @@ export const variables = defineEnvVars({
     schema: opcional,
   },
   ACCESS_CORREOS: {
-    description: "Correos que pueden entrar al panel, separados por comas (D-033)",
+    description: "Correos que pueden entrar al panel, separados por comas (D-035)",
     schema: opcional,
   },
   ACCESS_MODO_DESARROLLO: {

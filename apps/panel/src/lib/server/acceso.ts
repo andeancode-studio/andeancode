@@ -27,7 +27,7 @@ export function leerCorreos(texto: string): Set<string> {
 /**
  * Segunda cerradura del panel (D-005): aunque alguien llegue al Worker sin pasar por Access, sin
  * un token firmado por nuestro equipo y para esta aplicación no entra. Devuelve null si el token
- * no sirve o si su correo no está en la lista de permitidos (D-033): así, si la política de Access
+ * no sirve o si su correo no está en la lista de permitidos (D-035): así, si la política de Access
  * queda mal configurada, un extraño tampoco entra.
  */
 export function crearVerificador(

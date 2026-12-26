@@ -250,7 +250,7 @@ Decidido tras la revisión de P4 (Samuel), antes de guardar datos reales (Ley 15
 - **Las actividades no se tocan**: son notas del equipo y pueden nombrar a la persona. Si el titular
   pide borrarlo todo, se suprime la empresa.
 
-## D-033. Lista de correos que pueden entrar al panel
+## D-035. Lista de correos que pueden entrar al panel
 
 Decidido tras la revisión de P3 (Samuel), antes de publicar.
 

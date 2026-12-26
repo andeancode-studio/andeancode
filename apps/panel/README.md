@@ -36,7 +36,7 @@ prueban en Node con la D1 en memoria de `@andeancode/db/pruebas`.
 
 Cloudflare Access deja entrar solo a los dos socios. Además, `src/hooks.server.ts` valida el token
 de cada petición: firma, emisor, aplicación y vigencia, y que su correo esté en `ACCESS_CORREOS`
-(D-033). Sin `ACCESS_EQUIPO`, `ACCESS_AUD` y `ACCESS_CORREOS`, nadie entra.
+(D-035). Sin `ACCESS_EQUIPO`, `ACCESS_AUD` y `ACCESS_CORREOS`, nadie entra.
 `ACCESS_MODO_DESARROLLO=true` solo funciona con el servidor de desarrollo.
 
 `ACCESS_CORREOS` lleva los correos de los socios, separados por comas. Se carga como secreto en
