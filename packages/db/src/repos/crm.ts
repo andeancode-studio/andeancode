@@ -357,3 +357,70 @@ export async function suprimirEmpresa(
     ahora,
   );
 }
+
+/**
+ * Suprime los datos de una persona sin borrar la empresa (Ley 1581): el contacto, las solicitudes
+ * de la empresa que traen su mismo correo o WhatsApp, y sus datos en la auditoría. Las actividades
+ * quedan: son notas del equipo y pueden nombrarla; si el titular lo pide, se suprime la empresa.
+ */
+export async function suprimirContacto(
+  base: Base,
+  socioId: string,
+  contacto: Contacto,
+  ahora = new Date(),
+) {
+  const mismaPersona = or(
+    contacto.correo ? eq(solicitudes.correo, contacto.correo) : undefined,
+    contacto.whatsapp ? eq(solicitudes.whatsapp, contacto.whatsapp) : undefined,
+  );
+  const suyas = mismaPersona
+    ? and(eq(solicitudes.empresaId, contacto.empresaId), mismaPersona)
+    : undefined;
+  const registros = or(
+    eq(auditoria.registroId, contacto.id),
+    suyas
+      ? inArray(
+          auditoria.registroId,
+          base.select({ id: solicitudes.id }).from(solicitudes).where(suyas),
+        )
+      : undefined,
+  );
+  await loteConAuditoria(
+    base,
+    [
+      base.update(auditoria).set({ antes: null, despues: null }).where(registros),
+      ...(suyas ? [base.delete(solicitudes).where(suyas)] : []),
+      base.delete(contactos).where(eq(contactos.id, contacto.id)),
+    ],
+    [{ socioId, accion: "borrar", tabla: "contactos", registroId: contacto.id }],
+    ahora,
+  );
+}
+
+/** Suprime una solicitud, convertida o no, y sus datos en la auditoría (Ley 1581). */
+export async function suprimirSolicitud(
+  base: Base,
+  socioId: string,
+  solicitudId: string,
+  ahora = new Date(),
+) {
+  await loteConAuditoria(
+    base,
+    [
+      base
+        .update(auditoria)
+        .set({ antes: null, despues: null })
+        .where(eq(auditoria.registroId, solicitudId)),
+      base
+        .update(empresas)
+        .set({ solicitudOrigenId: null })
+        .where(eq(empresas.solicitudOrigenId, solicitudId)),
+      base.delete(solicitudes).where(eq(solicitudes.id, solicitudId)),
+    ],
+    [{ socioId, accion: "borrar", tabla: "solicitudes", registroId: solicitudId }],
+    ahora,
+  );
+}
+
+export const obtenerContacto = (base: Base, id: string) =>
+  base.select().from(contactos).where(eq(contactos.id, id)).get();

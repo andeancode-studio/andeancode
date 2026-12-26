@@ -12,7 +12,10 @@ import {
   obtenerEmpresa,
   obtenerSolicitud,
   registrarActividad,
+  obtenerContacto,
+  suprimirContacto,
   suprimirEmpresa,
+  suprimirSolicitud,
   type Base,
 } from "../../src/index.ts";
 import { auditoria, enlacesDemo, solicitudes } from "../../src/esquema/index.ts";
@@ -131,5 +134,54 @@ describe("supresión (Ley 1581, D-026)", () => {
     // Lo de otras empresas no se toca.
     expect(texto).toContain("Empresa que se queda");
     expect(await obtenerEmpresa(base, otra)).toBeDefined();
+  });
+});
+
+describe("supresión de una sola persona o solicitud (Ley 1581)", () => {
+  it("borra el contacto y su solicitud de origen, y deja la empresa y a los demás", async () => {
+    const empresaId = await convertirSolicitud(base, socioId, await solicitud(), ahora);
+    await agregarContacto(base, socioId, empresaId, { nombre: "Otra Persona Inventada" }, ahora);
+    const [persona, otra] = (await obtenerEmpresa(base, empresaId))!.contactos;
+    await suprimirContacto(base, socioId, persona!, ahora);
+
+    const ficha = await obtenerEmpresa(base, empresaId);
+    expect(ficha?.contactos.map((c) => c.id)).toEqual([otra!.id]);
+    expect(await obtenerSolicitud(base, "S1")).toBeUndefined();
+    expect(await obtenerContacto(base, persona!.id)).toBeUndefined();
+
+    const registros = await base.select().from(auditoria);
+    const suyos = registros.filter((r) => [persona!.id, "S1"].includes(r.registroId));
+    expect(suyos.length).toBeGreaterThan(0);
+    for (const r of suyos) expect([r.antes, r.despues]).toEqual([null, null]);
+    expect(JSON.stringify(registros)).not.toContain('"nombre":"Persona Inventada"');
+    expect(JSON.stringify(registros)).not.toContain("+573001234567");
+    expect(registros.at(-1)).toMatchObject({ accion: "borrar", tabla: "contactos" });
+  });
+
+  it("no toca las solicitudes de otras personas de la empresa", async () => {
+    const empresaId = await convertirSolicitud(base, socioId, await solicitud(), ahora);
+    await agregarContacto(base, socioId, empresaId, { nombre: "Sin Datos" }, ahora);
+    const sinDatos = (await obtenerEmpresa(base, empresaId))!.contactos[1]!;
+    await suprimirContacto(base, socioId, sinDatos, ahora);
+    expect(await obtenerSolicitud(base, "S1")).toBeDefined();
+  });
+
+  it("borra una solicitud sin convertir y limpia la auditoría", async () => {
+    await cambiarEstadoSolicitud(base, socioId, await solicitud(), "revisada", ahora);
+    await suprimirSolicitud(base, socioId, "S1", ahora);
+    expect(await obtenerSolicitud(base, "S1")).toBeUndefined();
+    const suyos = (await base.select().from(auditoria)).filter((r) => r.registroId === "S1");
+    expect(suyos.map((r) => [r.accion, r.antes, r.despues])).toEqual([
+      ["actualizar", null, null],
+      ["borrar", null, null],
+    ]);
+  });
+
+  it("borra una solicitud convertida y la empresa queda sin origen", async () => {
+    const empresaId = await convertirSolicitud(base, socioId, await solicitud(), ahora);
+    await suprimirSolicitud(base, socioId, "S1", ahora);
+    const ficha = await obtenerEmpresa(base, empresaId);
+    expect(ficha?.empresa.solicitudOrigenId).toBeNull();
+    expect(ficha?.contactos).toHaveLength(1);
   });
 });

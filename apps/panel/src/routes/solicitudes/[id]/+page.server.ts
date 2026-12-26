@@ -1,6 +1,11 @@
 import { error, fail, redirect } from "@sveltejs/kit";
 import { obtenerBase } from "#lib/server/base.ts";
-import { convertir, marcarSolicitud, verSolicitud } from "#lib/server/servicios/crm.ts";
+import {
+  convertir,
+  marcarSolicitud,
+  suprimirLaSolicitud,
+  verSolicitud,
+} from "#lib/server/servicios/crm.ts";
 import type { Actions, PageServerLoad } from "./$types";
 
 export const load: PageServerLoad = async ({ params }) => {
@@ -24,5 +29,15 @@ export const actions: Actions = {
     const resultado = await convertir(obtenerBase(), locals.socio, params.id);
     if (!resultado.ok || !resultado.id) return fail(404, resultado);
     redirect(303, `/empresas/${resultado.id}`);
+  },
+  suprimir: async ({ request, params, locals }) => {
+    const resultado = await suprimirLaSolicitud(
+      obtenerBase(),
+      locals.socio,
+      params.id,
+      await request.formData(),
+    );
+    if (!resultado.ok) return fail(400, { suprimir: true, ...resultado });
+    redirect(303, "/solicitudes");
   },
 };

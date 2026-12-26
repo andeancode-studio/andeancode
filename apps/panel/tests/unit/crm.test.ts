@@ -9,6 +9,7 @@ import {
   nuevaEmpresa,
   nuevoContacto,
   suprimir,
+  suprimirPersona,
 } from "../../src/lib/server/servicios/crm.ts";
 
 const formulario = (datos: Record<string, string>) => {
@@ -127,5 +128,42 @@ describe("servicios del CRM", () => {
       { ok: true },
     );
     expect(await obtenerEmpresa(base, id)).toBeUndefined();
+  });
+});
+
+describe("supresión de una persona o una solicitud", () => {
+  it("pide el nombre exacto de la persona y deja la empresa", async () => {
+    await nuevoContacto(base, socio, id, formulario({ nombre: "Persona Inventada" }));
+    const [contacto] = (await fichaEmpresa(base, id))?.contactos ?? [];
+    const mal = await suprimirPersona(
+      base,
+      socio,
+      id,
+      formulario({ contacto: contacto!.id, confirmacion: "Persona" }),
+    );
+    expect(mal).toMatchObject({ ok: false, errores: { confirmacion: [expect.any(String)] } });
+    const bien = await suprimirPersona(
+      base,
+      socio,
+      id,
+      formulario({ contacto: contacto!.id, confirmacion: " Persona Inventada " }),
+    );
+    expect(bien).toEqual({ ok: true });
+    const ficha = await fichaEmpresa(base, id);
+    expect(ficha?.empresa.id).toBe(id);
+    expect(ficha?.contactos).toHaveLength(0);
+  });
+
+  it("no suprime un contacto de otra empresa", async () => {
+    const otra = await nuevaEmpresa(base, socio, formulario({ nombre: "Otra" }));
+    await nuevoContacto(base, socio, id, formulario({ nombre: "Persona Inventada" }));
+    const [contacto] = (await fichaEmpresa(base, id))?.contactos ?? [];
+    const resultado = await suprimirPersona(
+      base,
+      socio,
+      otra.ok ? otra.id! : "",
+      formulario({ contacto: contacto!.id, confirmacion: "Persona Inventada" }),
+    );
+    expect(resultado).toMatchObject({ ok: false, errores: { contacto: [expect.any(String)] } });
   });
 });
