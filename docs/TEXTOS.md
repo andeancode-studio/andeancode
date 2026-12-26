@@ -119,4 +119,13 @@ Botón: **Escribir por WhatsApp**, igual que en la portada.
 - Título: «AndeanCode | Páginas web en el Oriente antioqueño»
 - Descripción: «Hacemos páginas web para negocios del Oriente antioqueño, con las fotos, los colores y la
   manera de atender de cada uno.»
-- Pie: «AndeanCode, Antioquia, Colombia»
+- Pie: las secciones, «Escríbanos a andeancode.estudio@gmail.com», el botón **Escribir por WhatsApp** si hay
+  número y «AndeanCode, Antioquia, Colombia»
+
+## Página no encontrada (W2)
+
+> **Esta página no existe**
+>
+> Puede que el enlace esté incompleto o que hayamos cambiado la página de lugar.
+
+Botón: **Ir al inicio**.

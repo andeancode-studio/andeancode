@@ -1,5 +1,8 @@
 ---
 import geologica from "@andeancode/tokens/geologica.woff2?url";
+import Encabezado from "../componentes/Encabezado.astro";
+import Menu from "../componentes/Menu.astro";
+import Pie from "../componentes/Pie.astro";
 import "../estilos/global.css";
 
 interface Props {
@@ -26,7 +29,12 @@ const { titulo, descripcion } = Astro.props;
     <meta name="robots" content="noindex" />
   </head>
   <body>
-    <slot />
+    <Encabezado />
+    <main>
+      <slot />
+    </main>
+    <Pie />
+    <Menu />
     <script>
       import "@andeancode/ui/magnetico.ts";
     </script>

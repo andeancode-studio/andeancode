@@ -1,0 +1,66 @@
+---
+import Boton from "@andeancode/ui/Boton.svelte";
+import Base from "../disenos/Base.astro";
+import Montana from "../portada/Montana.astro";
+---
+
+<Base
+  titulo="Esta página no existe | AndeanCode"
+  descripcion="Puede que el enlace esté incompleto o que hayamos cambiado la página de lugar."
+>
+  {/* La misma montaña de la portada, quieta y con la línea interrumpida donde iría la cima. */}
+  <section class="perdida fondo-noche">
+    <div class="max-w-pagina mx-auto w-full px-5 pt-[clamp(5.5rem,16svh,12rem)]">
+      <h1 class="text-portada max-w-lg">Esta página no existe</h1>
+      <p class="text-entrada text-tinta-suave mt-4 mb-6 max-w-lg text-pretty">
+        Puede que el enlace esté incompleto o que hayamos cambiado la página de lugar.
+      </p>
+      <Boton papel="dorado" magnetico href="/">
+        Ir al inicio
+      </Boton>
+    </div>
+    <div class="montana">
+      <Montana cortada />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .perdida {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 3rem;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .montana {
+    --paso: 40;
+    --trazo: 12;
+    align-self: end;
+    justify-self: center;
+    width: min(88vw, 34rem);
+    margin-bottom: clamp(4rem, 14svh, 9rem);
+  }
+
+  @media (min-width: 48rem) and (orientation: landscape) {
+    .perdida {
+      grid-template-rows: 1fr;
+      align-items: start;
+    }
+
+    .perdida > * {
+      grid-area: 1 / 1;
+    }
+
+    .montana {
+      --paso: 27;
+      --trazo: 10;
+      justify-self: end;
+      width: min(44vw, 90svh, 56rem);
+      margin-right: max(3.5vw, (100vw - 90rem) / 2);
+    }
+  }
+</style>

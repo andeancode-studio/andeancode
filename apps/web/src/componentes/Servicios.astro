@@ -1,0 +1,34 @@
+---
+// Textos aprobados en docs/TEXTOS.md.
+const servicios = [
+  {
+    nombre: "Páginas web",
+    detalle:
+      "Sus clientes ven qué vende, dónde queda y cómo escribirle. La diseñamos primero para el celular.",
+  },
+  {
+    nombre: "Catálogos y reservas",
+    detalle:
+      "Su cliente escoge en la página y a usted le llega el mensaje con el producto, la medida o la fecha. También hacemos paneles para que usted maneje su información.",
+  },
+  {
+    nombre: "Mantenimiento",
+    detalle:
+      "Cuando cambien los precios, las fotos o el horario, nos escribe y lo actualizamos. Es opcional y se cancela con 15 días de aviso.",
+  },
+];
+---
+
+<section id="servicios" class="bg-papel-alto py-seccion">
+  <div class="max-w-pagina mx-auto px-5">
+    <h2 class="text-titulo">Lo que su página puede hacer por usted</h2>
+    <ul class="mt-8">
+      {servicios.map(({ nombre, detalle }) => (
+        <li class="border-curva grid gap-x-8 gap-y-2 border-t py-6 md:grid-cols-[1fr_2fr]">
+          <h3 class="text-subtitulo text-monte font-semibold">{nombre}</h3>
+          <p class="text-tinta-suave max-w-prose">{detalle}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

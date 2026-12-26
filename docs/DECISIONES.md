@@ -244,3 +244,24 @@ está en [DISENO.md](DISENO.md).
 - **El botón de WhatsApp aparece solo si hay número** en `PUBLIC_WHATSAPP` (D-012).
 - **El logo es el que ya usan las demos.** No se cambia su forma; en el favicon solo se engruesa el
   trazo.
+
+## D-033. Portada: canvas para el movimiento y SVG para la montaña quieta
+
+Decidido en el bloque W2 (Samuel). Precisa D-002, que pedía el trazo solo en SVG. Sigue sin 3D.
+
+- **El canvas dibuja el movimiento.** Se midió la misma escena con las dos técnicas y la CPU frenada 4 y
+  6 veces: el canvas ocupa entre 17 y 40 % del hilo principal y el SVG entre 57 y 94 %. El SVG obliga
+  al navegador a leer de nuevo 16 trazos en cada cuadro.
+- **El SVG muestra la montaña terminada** sin JavaScript, con movimiento reducido o si el canvas falla.
+  Se genera al construir la página, así que no se dibuja a mano.
+- **Una sola montaña.** Los dos usan las mismas curvas (`relieve.ts`) y la misma caja de CSS, para que
+  nunca se vean distintos.
+- **Sin GSAP.** Pesa 46 KB comprimido con ScrollTrigger y las curvas habría que calcularlas igual.
+- **La portada retiene la pantalla 0,85 alturas como máximo**, y nada si el texto no cabe completo:
+  celular acostado, pantallas muy bajas o letra muy grande.
+- **La entrada se ve una sola vez.** Al volver con «Atrás» la montaña ya está terminada. Se sabe por el
+  tipo de navegación, sin guardar nada en el navegador.
+- **En celulares lentos baja la nitidez, no el movimiento.** Si varios cuadros seguidos se demoran, el
+  canvas usa menos píxeles y menos puntos.
+- **Las páginas de la montaña son capturas de las demos, sin precios.** Cada pantalla descarga solo las
+  suyas: de celular en vertical y de computador en horizontal.

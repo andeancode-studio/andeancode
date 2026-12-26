@@ -1,0 +1,169 @@
+---
+import Boton from "@andeancode/ui/Boton.svelte";
+import { whatsapp } from "../datos/contacto";
+import { secciones } from "../datos/secciones";
+import IconoMenu from "./IconoMenu.astro";
+---
+
+{/* <dialog> ya trae el foco adentro, Escape y, en Android, el gesto «Atrás». */}
+<dialog class="menu" aria-label="Menú">
+  <div class="hoja">
+    <button type="button" class="boton-menu justify-self-end" data-menu="cerrar">
+      <IconoMenu cerrar />
+      Cerrar
+    </button>
+    <nav aria-label="Secciones">
+      <ul class="lista">
+        {secciones.map(({ id, nombre }) => (
+          <li>
+            <a
+              href={`/#${id}`}
+              class="opcion text-titulo focus-visible:outline-foco flex min-h-13 items-center active:underline focus-visible:outline-3"
+            >
+              {nombre}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {whatsapp && (
+      <Boton papel="dorado" href={whatsapp}>
+        Escribir por WhatsApp
+      </Boton>
+    )}
+  </div>
+</dialog>
+
+<style>
+  /* El fondo desenfocado es parte del <dialog>, no ::backdrop: Safari y Firefox sacan el menú de la
+     capa superior apenas se cierra, y ::backdrop desaparecería de golpe. */
+  .menu {
+    --color-foco: var(--color-noche-tinta);
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    overflow: hidden;
+    color: var(--color-noche-tinta);
+    background: none;
+    pointer-events: none;
+    transition:
+      display var(--duracion-media) allow-discrete,
+      overlay var(--duracion-media) allow-discrete;
+  }
+
+  .menu[open] {
+    pointer-events: auto;
+  }
+
+  .menu::backdrop {
+    background: none;
+  }
+
+  .menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-noche) 60%, transparent);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+    opacity: 0;
+    transition: opacity var(--duracion-media);
+  }
+
+  .menu[open]::before {
+    opacity: 1;
+  }
+
+  /* «Cerrar» cae justo encima de «Menú»: el borde (0,5rem) más el relleno (0,75rem) son los 1,25rem del
+     encabezado. */
+  .hoja {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    width: min(100% - 1rem, 24rem);
+    max-height: calc(100% - 0.5rem);
+    padding: 0.5rem 0.75rem 1.25rem 1.25rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: color-mix(in srgb, var(--color-ladera) 35%, var(--color-noche));
+    border-radius: 1.25rem;
+    clip-path: inset(0 0 calc(100% - 3.75rem) calc(100% - 7.5rem) round 1.25rem);
+    opacity: 0;
+    transition:
+      clip-path 300ms var(--ease-viaje),
+      opacity var(--duracion-rapida) 160ms;
+  }
+
+  .menu[open] .hoja {
+    clip-path: inset(0 round 1.25rem);
+    opacity: 1;
+    transition:
+      clip-path var(--duracion-media) var(--ease-suave),
+      opacity 80ms;
+  }
+
+  /* Con la letra al doble, la palabra más larga cabe en un celular angosto. */
+  .opcion {
+    font-size: min(var(--text-titulo), 14vw);
+  }
+
+  @starting-style {
+    .menu[open]::before {
+      opacity: 0;
+    }
+
+    .menu[open] .hoja {
+      clip-path: inset(0 0 calc(100% - 3.75rem) calc(100% - 7.5rem) round 1.25rem);
+      opacity: 0;
+    }
+  }
+
+  /* Celular acostado: dos columnas, para no tener que desplazar el menú. */
+  @media (max-height: 30rem) and (min-width: 30rem) {
+    .hoja {
+      width: min(100% - 1rem, 34rem);
+    }
+
+    .lista {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu,
+    .menu::before,
+    .menu .hoja,
+    .menu[open] .hoja {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>(".menu")!;
+  const abrir = document.querySelector<HTMLElement>('[data-menu="abrir"]')!;
+
+  document.querySelector<HTMLElement>('[data-menu="enlace"]')!.hidden = true;
+  abrir.hidden = false;
+
+  // Al cerrar, el navegador devuelve el foco al botón «Menú».
+  abrir.addEventListener("click", () => menu.showModal());
+  menu.addEventListener("click", ({ target }) => {
+    const elegido = target instanceof Element && target.closest("a, button");
+    if (target === menu || elegido) menu.close();
+  });
+
+  // Si la pantalla se ensancha, el encabezado ya muestra las secciones.
+  matchMedia("(min-width: 64rem)").addEventListener("change", ({ matches }) => {
+    if (matches) menu.close();
+  });
+</script>
