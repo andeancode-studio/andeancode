@@ -1,18 +1,28 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
-  import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
 
+  // Lista corta a propósito: con todos los atributos de HTML, el editor de Astro no puede con el tipo.
   interface Comunes {
     /** `principal` sobre fondo claro, `dorado` sobre noche, `contorno` en el encabezado, `texto`. */
     papel?: "principal" | "dorado" | "contorno" | "texto";
     /** Se inclina hacia el cursor o el dedo. Necesita `@andeancode/ui/magnetico.ts` en la página. */
     magnetico?: boolean;
+    onclick?: (evento: MouseEvent) => void;
+    "aria-describedby"?: string;
     children: Snippet;
   }
   // Con `href` es un enlace; sin él, un <button>, el único que se puede deshabilitar.
-  type Enlace = Omit<HTMLAnchorAttributes, "class"> & { href: string };
-  type Accion = Omit<HTMLButtonAttributes, "class"> & { href?: never };
-  type Props = Comunes & (Enlace | Accion);
+  interface Enlace extends Comunes {
+    href: string;
+  }
+  interface Accion extends Comunes {
+    href?: never;
+    type?: "button" | "submit";
+    disabled?: boolean;
+    "aria-expanded"?: boolean;
+    "aria-controls"?: string;
+  }
+  type Props = Enlace | Accion;
 
   let { papel = "principal", magnetico = false, children, ...resto }: Props = $props();
 
@@ -47,9 +57,9 @@
 
 {#if resto.href !== undefined}
   <!-- eslint-disable svelte/no-navigation-without-resolve -- este botón también se usa en Astro -->
-  <a {...resto as Enlace} class={clase} data-magnetico={iman}>{@render contenido()}</a>
+  <a {...resto} class={clase} data-magnetico={iman}>{@render contenido()}</a>
 {:else}
-  <button type="button" {...resto as Accion} class={clase} data-magnetico={iman}>
+  <button type="button" {...resto} class={clase} data-magnetico={iman}>
     {@render contenido()}
   </button>
 {/if}

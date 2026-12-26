@@ -12,3 +12,8 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - cf@1.2.0
+
+# La extensión de Astro busca este paquete desde packages/ui para leer los tipos de Boton.svelte.
+# Sin esto, VS Code marca un error falso y `pnpm check` no revisa cómo se usa el botón.
+publicHoistPattern:
+  - "@astrojs/svelte"
