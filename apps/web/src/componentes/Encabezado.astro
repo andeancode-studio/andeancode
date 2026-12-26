@@ -108,18 +108,13 @@ import Logo from "./Logo.astro";
 </style>
 
 <script>
-  const encabezado = document.querySelector(".encabezado")!;
-  let antes = scrollY;
+  import { alDesplazar } from "../desplazamiento";
 
-  addEventListener(
-    "scroll",
-    () => {
-      const ahora = Math.max(0, scrollY); // En iPhone el rebote de arriba da valores negativos.
-      encabezado.toggleAttribute("data-vidrio", ahora > 40);
-      if (Math.abs(ahora - antes) < 6) return;
-      encabezado.toggleAttribute("data-oculto", ahora > antes && ahora > 40);
-      antes = ahora;
-    },
-    { passive: true },
-  );
+  const encabezado = document.querySelector(".encabezado")!;
+  let antes = alDesplazar((ahora) => {
+    encabezado.toggleAttribute("data-vidrio", ahora > 40);
+    if (ahora && Math.abs(ahora - antes) < 6) return;
+    encabezado.toggleAttribute("data-oculto", ahora > antes && ahora > 40);
+    antes = ahora;
+  });
 </script>

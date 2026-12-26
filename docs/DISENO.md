@@ -87,6 +87,12 @@ páginas reales.
   que baja o sube la página no las levanta: la cima rebotaría.
 - La posición de la montaña sale de la caja `.montana` en CSS. El canvas la lee; no la calcula aparte.
 
+## Lo que responde al desplazamiento
+
+Use `alDesplazar` de `apps/web/src/desplazamiento.ts`, no `scrollY`. En el celular, la barra del navegador
+cambia `scrollY` al esconderse y al volver, y parece que la persona cambió de dirección. La portada y el
+encabezado ya la usan.
+
 ## Encabezado, menú y pie
 
 - Las secciones salen de `apps/web/src/datos/secciones.ts`. Una sección se publica cuando `lista` es

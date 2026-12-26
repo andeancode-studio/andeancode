@@ -41,6 +41,19 @@
   }
 }
 
+/* Una regla que no se ve: dentro mide la pantalla con la barra del navegador a la vista; el borde mide la
+   barra. La lee desplazamiento.ts. */
+.medida-barra {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 100svh;
+  box-sizing: content-box;
+  border-bottom: calc(100lvh - 100svh) solid transparent;
+  pointer-events: none;
+  visibility: hidden;
+}
+
 /* «Menú» y «Cerrar» comparten forma: uno reemplaza al otro en el mismo lugar. */
 @utility boton-menu {
   @apply inline-flex min-h-11 cursor-pointer items-center gap-2.5 font-semibold [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-foco;

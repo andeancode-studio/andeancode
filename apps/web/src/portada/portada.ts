@@ -1,5 +1,6 @@
 // La portada en movimiento. Dibuja en un canvas la montaña de relieve.ts, en la caja `.montana` de
 // Portada.astro. Solo trabaja cuando algo cambia: la entrada, el dedo o el desplazamiento.
+import { alDesplazar } from "../desplazamiento";
 import {
   ALTO,
   altura,
@@ -92,6 +93,8 @@ let demorados = 0;
 let segundos = 0;
 let anterior = 0;
 let cuadro = 0;
+let bajado = 0;
+let corrido = 0;
 let ultimoScroll = -Infinity;
 /** `x` y `y`: dónde está el dedo o el mouse. `fuerza` persigue a `meta`; `efecto` es lo que se dibuja. */
 const dedo = { x: 0, y: 0, meta: 0, fuerza: 0, efecto: 0 };
@@ -261,7 +264,7 @@ function dibujar(avance: number) {
   p.fillStyle = rgb(noche);
   p.fillRect(0, 0, ancho, alto);
   p.save();
-  p.translate(mezclar(foco.x, ancho / 2, tramo(avance, 0, 0.7)), foco.y);
+  p.translate(mezclar(foco.x, ancho / 2, tramo(avance, 0, 0.7)), foco.y + corrido);
   p.scale(acerca, acerca);
   p.translate(-foco.x, -foco.y);
   dibujarCielo(avance, acerca);
@@ -289,7 +292,7 @@ function pintar(ahora: number) {
   dedo.fuerza = mezclar(dedo.meta, dedo.fuerza, Math.exp(-demora / 150));
   if (Math.abs(dedo.meta - dedo.fuerza) < 0.004) dedo.fuerza = dedo.meta;
 
-  const avance = largo ? limitar(scrollY / largo) : 0;
+  const avance = largo ? limitar(bajado / largo) : 0;
   // Al bajar se apaga según el avance, no con el tiempo: más lento de lo que sube la montaña, así la cima
   // nunca retrocede.
   dedo.efecto = dedo.fuerza * (1 - tramo(avance, 0, 0.15));
@@ -300,6 +303,7 @@ function pintar(ahora: number) {
   texto.style.opacity = String(visible);
   texto.style.pointerEvents = visible ? "" : "none";
   if (avance) muro.style.setProperty("--avance", avance.toFixed(3));
+  muro.style.translate = `0 ${corrido}px`;
   if (avance < 1) dibujar(avance);
   raiz.dataset["montana"] = "viva";
 
@@ -350,16 +354,14 @@ else if (!quieto.matches) {
   // Avisa al empezar y si cambian la pantalla o la letra, pero no cuando el celular esconde su barra:
   // la escena se mide en svh.
   new ResizeObserver(acomodar).observe(escena);
-  addEventListener(
-    "scroll",
-    () => {
-      if (scrollY > portada.offsetHeight) return;
-      ultimoScroll = performance.now();
-      traerPaginas();
-      pedir();
-    },
-    { passive: true },
-  );
+  bajado = alDesplazar((ahora, corridoAhora) => {
+    bajado = ahora;
+    corrido = corridoAhora;
+    if (scrollY > portada.offsetHeight) return;
+    ultimoScroll = performance.now();
+    traerPaginas();
+    pedir();
+  });
   portada.addEventListener("pointerdown", ({ clientX, clientY }) => {
     Object.assign(toque, { x: clientX, y: clientY, deLado: false });
   });
