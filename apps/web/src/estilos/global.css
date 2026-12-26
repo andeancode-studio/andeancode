@@ -28,6 +28,12 @@
     scroll-margin-top: -3.5rem;
   }
 
+  html:has(.menu[open]) {
+    overflow: hidden;
+    /* En PC, el espacio de la barra se queda, para que la página no salte. */
+    scrollbar-gutter: stable;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;

@@ -38,11 +38,11 @@ test("en lo publicado, todos los enlaces internos llegan a algo", async ({ page 
   await expect(page.locator('a[href*="wa.me"]')).toHaveCount(0);
 });
 
-test("encabezado y pie muestran las mismas secciones y el correo", async ({ page }) => {
+test("encabezado, menú y pie muestran las mismas secciones y el correo", async ({ page }) => {
   await conTodasLasSecciones(page);
   await page.goto("/");
   const esperadas = ["Ejemplos", "Servicios", "Proceso", "Nosotros", "Contacto"];
-  for (const lugar of [encabezado, "#pie"]) {
+  for (const lugar of [encabezado, ".menu", "#pie"]) {
     expect((await page.locator(`${lugar} nav a`).allTextContents()).map((t) => t.trim())).toEqual(
       esperadas,
     );
