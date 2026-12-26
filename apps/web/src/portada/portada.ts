@@ -93,7 +93,10 @@ let segundos = 0;
 let anterior = 0;
 let cuadro = 0;
 let ultimoScroll = -Infinity;
-const dedo = { x: 0, meta: 0, fuerza: 0 };
+/** `x` y `y`: dónde está el dedo o el mouse. `fuerza` persigue a `meta`; `efecto` es lo que se dibuja. */
+const dedo = { x: 0, y: 0, meta: 0, fuerza: 0, efecto: 0 };
+/** Dónde empezó el toque, y si va de lado: así no se confunde con bajar la página. */
+const toque = { x: 0, y: 0, deLado: false };
 
 function medir() {
   const marco = portada.getBoundingClientRect();
@@ -130,7 +133,7 @@ function medir() {
 
 /** Lo que el dedo o el mouse levanta la curva en ese punto. */
 const levantar = (x: number, cerca: number) =>
-  dedo.fuerza && campana((x - dedo.x) / (ancho * 0.08 + 34)) * dedo.fuerza * (16 + 20 * cerca);
+  dedo.efecto && campana((x - dedo.x) / (ancho * 0.08 + 34)) * dedo.efecto * (16 + 20 * cerca);
 
 /** Pasa por los puntos de una curva, del borde `desde` al borde `hasta` (0 a 1 es el logo). */
 function recorrer(curva: number, baja: number, desde: number, hasta: number) {
@@ -287,6 +290,9 @@ function pintar(ahora: number) {
   if (Math.abs(dedo.meta - dedo.fuerza) < 0.004) dedo.fuerza = dedo.meta;
 
   const avance = largo ? limitar(scrollY / largo) : 0;
+  // Al bajar se apaga según el avance, no con el tiempo: más lento de lo que sube la montaña, así la cima
+  // nunca retrocede.
+  dedo.efecto = dedo.fuerza * (1 - tramo(avance, 0, 0.15));
   muro.style.visibility = avance ? "visible" : "";
   lienzo.style.visibility = avance < 1 ? "" : "hidden";
   // El texto se desvanece antes de que la montaña lo toque: lado a lado, apenas empieza a crecer.
@@ -354,8 +360,18 @@ else if (!quieto.matches) {
     },
     { passive: true },
   );
-  portada.addEventListener("pointermove", ({ clientX }) => {
+  portada.addEventListener("pointerdown", ({ clientX, clientY }) => {
+    Object.assign(toque, { x: clientX, y: clientY, deLado: false });
+  });
+  portada.addEventListener("pointermove", ({ clientX, clientY, pointerType }) => {
+    // Al desplazar la página, el navegador avisa de un mouse que sigue en el mismo lugar.
+    const seMovio = clientX !== dedo.x || clientY !== dedo.y;
     dedo.x = clientX;
+    dedo.y = clientY;
+    const aLoAncho = Math.abs(clientX - toque.x);
+    toque.deLado ||= aLoAncho > 10 && aLoAncho > Math.abs(clientY - toque.y);
+    // Solo con la portada arriba. Más abajo la montaña está ampliada y cada píxel se nota mucho.
+    if (scrollY > 0 || !seMovio || (pointerType !== "mouse" && !toque.deLado)) return;
     dedo.meta = 1;
     pedir();
   });

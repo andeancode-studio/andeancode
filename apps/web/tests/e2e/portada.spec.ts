@@ -176,7 +176,9 @@ test("en reposo no dibuja, y el mouse la despierta", async ({ page }) => {
     )
     .toBe(0);
   const antes = await pedidos();
-  await page.locator(".portada").dispatchEvent("pointermove", { clientX: 200, clientY: 500 });
+  await page
+    .locator(".portada")
+    .dispatchEvent("pointermove", { clientX: 200, clientY: 500, pointerType: "mouse" });
   await expect.poll(pedidos).toBeGreaterThan(antes);
 });
 

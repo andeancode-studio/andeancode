@@ -83,6 +83,8 @@ páginas reales.
   al verde. Con naranja sobre verde se vuelve café.
 - Las curvas toman su color al abrirse. Antes de eso no se ve un bloque plano.
 - La cima y las curvas no tocan el texto ni los botones.
+- **Las curvas responden solo con la portada arriba:** al mouse, y al dedo cuando se mueve de lado. Un dedo
+  que baja o sube la página no las levanta: la cima rebotaría.
 - La posición de la montaña sale de la caja `.montana` en CSS. El canvas la lee; no la calcula aparte.
 
 ## Encabezado, menú y pie
