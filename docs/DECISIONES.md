@@ -223,3 +223,20 @@ Decidido en la revisión del bloque 0 (Samuel).
 - **Un WhatsApp con +57 debe ser un celular**: 10 dígitos que empiezan por 3, igual que en el panel
   (D-029). Los números extranjeros con `+` se siguen aceptando.
 - El error de un correo de más de 254 caracteres sale en español.
+
+## D-036. Página a precio fijo y planes de mantenimiento
+
+Decidido por los socios el 26 de diciembre de 2026. Reemplaza a D-010 y precisa D-009 y D-011.
+
+- **La página se vende aparte, a precio fijo**, y queda a nombre del cliente, con su dominio, cuando
+  termina de pagar.
+- **El mantenimiento es una suscripción mensual opcional**, sin permanencia y con 15 días de aviso para
+  cancelar (D-009).
+- **Esencial:** 2 cambios pequeños al mes y respuesta al siguiente día hábil.
+- **Prioritario:** 6 cambios pequeños al mes y respuesta el mismo día hábil.
+- **Un cambio pequeño** es un texto, una foto, un precio o el horario. Algo más grande, como una sección
+  nueva, se cotiza y se cobra aparte.
+- **En los dos planes revisamos que la página funcione y avisamos si hay problemas.** No se promete
+  vigilancia permanente hasta que exista Vigía (P8); mientras tanto, la revisión es a mano.
+- **La página pública muestra rangos de precio, no cifras exactas**, porque cada trabajo es a la medida.
+  Los rangos viven en la configuración privada del despliegue, nunca en este repositorio (D-011).
