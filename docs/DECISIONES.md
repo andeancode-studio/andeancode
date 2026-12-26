@@ -223,3 +223,24 @@ Decidido en la revisión del bloque 0 (Samuel).
 - **Un WhatsApp con +57 debe ser un celular**: 10 dígitos que empiezan por 3, igual que en el panel
   (D-029). Los números extranjeros con `+` se siguen aceptando.
 - El error de un correo de más de 254 caracteres sale en español.
+
+## D-032. Sistema de diseño «Relieve»
+
+Decidido en el bloque W1 (Samuel). Reemplaza los valores provisionales de los tokens. La guía de uso
+está en [DISENO.md](DISENO.md).
+
+- **Colores de montaña:** verdes, papel claro y oro. Los nombres que ya usaba el panel no cambian.
+  El oro sobre fondo claro tiene contraste 2,0: ahí solo es adorno, o fondo con letra oscura.
+- **Una sola letra, Geologica**, recortada al español y servida desde el repositorio (14 KB, licencia
+  OFL). No se llama a Google Fonts. Una letra de respaldo con medidas parecidas reduce el salto
+  del texto al cargar.
+- **El modo oscuro va en un archivo aparte.** La página lo activa y sigue al dispositivo, sin botón.
+  El panel activa el modo oscuro y la letra cuando Juan Camilo quiera, con una línea para cada uno.
+  Mientras tanto, sus títulos dejan de ser Georgia y usan la letra del sistema.
+- **Cuatro papeles de botón** que sirven como enlace y como `<button>`: principal, dorado, contorno y
+  texto.
+- **Efecto magnético solo en la acción principal**, con mouse y con el dedo. Son unas 40 líneas propias,
+  sin dependencias. Con movimiento reducido no se activa, y sin JavaScript el enlace funciona igual.
+- **El botón de WhatsApp aparece solo si hay número** en `PUBLIC_WHATSAPP` (D-012).
+- **El logo es el que ya usan las demos.** No se cambia su forma; en el favicon solo se engruesa el
+  trazo.

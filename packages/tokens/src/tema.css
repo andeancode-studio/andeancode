@@ -1,25 +1,78 @@
-/* Tema «topográfico» de AndeanCode para Tailwind 4 (D-002). Valores provisionales: el sistema de
-   diseño definitivo, con modo oscuro, es el bloque W1. Cambiar un valor aquí cambia la página y
-   el panel. */
+/* Tema «Relieve» de AndeanCode para Tailwind 4 (D-002, D-032). Cambiar un valor aquí cambia la
+   página y el panel. Cómo se usa cada uno: docs/DISENO.md. */
 @theme static {
-  --color-papel: #f6f1e7;
-  --color-papel-alto: #fffdf8;
-  --color-tinta: #22281f;
-  --color-tinta-suave: #4f5747;
-  --color-monte: #2f5d43;
-  --color-monte-oscuro: #1f4230;
+  --color-papel: #f2f5f0;
+  --color-papel-alto: #ffffff;
+  --color-mesa: #e4eae1;
+  --color-tinta: #14261d;
+  --color-tinta-suave: #465a4d;
+  --color-monte: #1f3d2e;
+  --color-monte-oscuro: #14291f;
+  /* Errores y fechas vencidas. */
   --color-arcilla: #9a4826;
-  /* Solo decoración (curvas de nivel y bordes): no tiene contraste para texto. */
-  --color-curva: #c9bfa6;
+  /* Solo adorno (curvas de nivel y divisiones): no tiene contraste para texto. */
+  --color-curva: #c6d0c6;
 
-  --font-titulo: Georgia, "Times New Roman", serif;
-  --font-texto: system-ui, "Segoe UI", Roboto, sans-serif;
+  --color-accion: #1f3d2e;
+  --color-accion-fuerte: #2f5a45;
+  --color-accion-letra: #ffffff;
+  --color-foco: #14261d;
+  --color-logo: #1f3d2e;
+
+  /* Sobre fondo claro, el oro solo sirve de adorno o de fondo con su letra oscura. */
+  --color-oro: #d9a54a;
+  --color-oro-fuerte: #e6b965;
+  --color-oro-letra: #14261d;
+
+  /* La noche es igual en claro y en oscuro. Se usa con la clase `fondo-noche`. */
+  --color-noche: #0f2119;
+  --color-noche-tinta: #e9ede6;
+  --color-noche-suave: #a9b8ad;
+  --color-noche-curva: #31473b;
+
+  /* La letra Geologica se carga aparte, con geologica.css. Sin ella se ve la del sistema. */
+  --font-titulo:
+    Geologica, "Geologica respaldo", "Geologica respaldo Android", system-ui, sans-serif;
+  --font-texto: var(--font-titulo);
 
   --text-portada: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
   --text-portada--line-height: 1.08;
+  --text-portada--letter-spacing: -0.03em;
+  --text-portada--font-weight: 600;
+  --text-titulo: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+  --text-titulo--line-height: 1.15;
+  --text-titulo--letter-spacing: -0.03em;
+  --text-titulo--font-weight: 600;
+  --text-subtitulo: 1.25rem;
+  --text-subtitulo--line-height: 1.35;
+  --text-entrada: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --text-entrada--line-height: 1.55;
 
   --spacing: 0.25rem;
   --spacing-seccion: clamp(3rem, 2rem + 5vw, 6rem);
   --container-pagina: 72rem;
-  --radius-boton: 0.375rem;
+  --radius-boton: 0.625rem;
+
+  /* Rápida: color y presión. Media: adornos y cambios grandes de lugar. Lenta: portada.
+     Regreso: solo el botón magnético. */
+  --duracion-rapida: 160ms;
+  --duracion-media: 420ms;
+  --duracion-lenta: 760ms;
+  --duracion-regreso: 500ms;
+  --ease-suave: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-viaje: cubic-bezier(0.65, 0, 0.2, 1);
+  --ease-rebote: cubic-bezier(0.3, 1.7, 0.5, 1);
+  --default-transition-duration: var(--duracion-rapida);
+  --default-transition-timing-function: var(--ease-suave);
+}
+
+/* Sección oscura dentro de cualquier modo: lo que va adentro toma los tonos de la noche. */
+@utility fondo-noche {
+  --color-tinta: var(--color-noche-tinta);
+  --color-tinta-suave: var(--color-noche-suave);
+  --color-curva: var(--color-noche-curva);
+  --color-foco: var(--color-noche-tinta);
+  --color-logo: var(--color-noche-tinta);
+  color: var(--color-noche-tinta);
+  background-color: var(--color-noche);
 }

@@ -42,7 +42,7 @@ La primera vez, instale el navegador de pruebas con
 | `packages/db`        | Acceso a D1 con Drizzle                   | Juan Camilo (`src/operacion`, Samuel) |
 | `packages/dominio`   | Reglas del negocio, sin framework         | Juan Camilo                           |
 | `packages/contracts` | Contrato de la API y su simulación        | Compartida                            |
-| `packages/tokens`    | Colores, tipografía y espaciado           | Compartida                            |
+| `packages/tokens`    | Colores, letra, movimiento y espaciado    | Compartida                            |
 | `packages/ui`        | Componentes comunes                       | Compartida                            |
 | `packages/config`    | TypeScript, ESLint y Prettier             | Compartida                            |
 
@@ -53,6 +53,8 @@ La primera vez, instale el navegador de pruebas con
 - [PLAN.md](docs/PLAN.md): fases, bloques y fechas.
 - [DECISIONES.md](docs/DECISIONES.md): qué se decidió y por qué.
 - [CONTRATO.md](docs/CONTRATO.md): la API de captura.
+- [DISENO.md](docs/DISENO.md): colores, letra, botones y movimiento.
+- [TEXTOS.md](docs/TEXTOS.md): textos aprobados de la página.
 - [FLUJO.md](docs/FLUJO.md): ramas, commits y PR.
 - [STACK.md](docs/STACK.md): versiones fijadas.
 

@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./Boton.svelte": "./src/Boton.svelte"
+    "./Boton.svelte": "./src/Boton.svelte",
+    "./magnetico.ts": "./src/magnetico.ts"
   },
   "scripts": {
     "check": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings"

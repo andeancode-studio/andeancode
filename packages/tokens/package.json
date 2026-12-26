@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./tema.css": "./src/tema.css"
+    "./tema.css": "./src/tema.css",
+    "./oscuro.css": "./src/oscuro.css",
+    "./geologica.css": "./src/geologica.css",
+    "./geologica.woff2": "./src/fuentes/geologica-es.woff2"
   }
 }

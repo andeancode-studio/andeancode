@@ -1,14 +1,15 @@
 ---
 // Fondo provisional. El trazo topográfico animado de la portada es el bloque W2.
 const curvas = [0, 1, 2, 3, 4, 5].map((i) => {
-  const y = 60 + i * 44;
+  const y = 110 + i * 40;
   const alto = 90 - i * 12;
   return `M-20 ${y + 60} C 180 ${y - alto}, 360 ${y + alto}, 560 ${y} S 900 ${y - alto}, 1220 ${y + 40}`;
 });
 ---
 
+{/* Se desvanecen hacia la esquina del texto, para no cruzarlo. */}
 <svg
-  class="text-curva opacity-45 absolute inset-0 -z-10 size-full"
+  class="text-curva absolute inset-0 -z-10 size-full mask-linear-225 mask-linear-from-20% mask-linear-to-60%"
   viewBox="0 0 1200 400"
   preserveAspectRatio="xMidYMid slice"
   fill="none"
