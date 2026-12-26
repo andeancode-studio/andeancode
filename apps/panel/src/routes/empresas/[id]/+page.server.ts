@@ -10,6 +10,7 @@ import {
   nuevoContacto,
   nuevoEnlace,
   suprimir,
+  suprimirPersona,
   type Resultado,
 } from "#lib/server/servicios/crm.ts";
 import type { Actions, PageServerLoad } from "./$types";
@@ -50,6 +51,7 @@ export const actions: Actions = {
   actividad: accion("actividad", nuevaActividad, "Actividad registrada."),
   enlace: accion("enlace", nuevoEnlace, "Enlace creado. Cópielo y envíelo al prospecto."),
   apagar: accion("enlace", apagarEnlace, "Enlace desactivado."),
+  persona: accion("persona", suprimirPersona, "Se suprimieron los datos de la persona."),
   suprimir: async ({ request, params, locals }) => {
     const resultado = await suprimir(
       obtenerBase(),

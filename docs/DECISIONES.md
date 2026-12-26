@@ -237,3 +237,15 @@ Decidido en el bloque P5.
   después ya no cuentan para la empresa, ni en la ficha ni en Hoy.
 - **Las direcciones de las demos viven en `packages/dominio`** y cambian cuando haya dominio propio.
 - **Cada demo envía la señal desde su propio repositorio**, con el fragmento de `docs/CONTRATO.md`.
+
+## D-032. Suprimir a una persona o una solicitud sola
+
+Decidido tras la revisión de P4 (Samuel), antes de guardar datos reales (Ley 1581).
+
+- **Una persona se suprime desde su contacto** sin borrar la empresa. Se borran el contacto y las
+  solicitudes de la empresa que traen su mismo correo o WhatsApp, y sus datos salen de la auditoría.
+- **Una solicitud se suprime desde su página**, convertida o no. Si ya se convirtió, la empresa y su
+  contacto se quedan y la empresa pierde la referencia a su origen.
+- **Se confirma escribiendo el nombre de la persona**, como la supresión de la empresa (D-028).
+- **Las actividades no se tocan**: son notas del equipo y pueden nombrar a la persona. Si el titular
+  pide borrarlo todo, se suprime la empresa.

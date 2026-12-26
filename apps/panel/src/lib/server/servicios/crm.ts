@@ -9,10 +9,13 @@ import {
   formatearFecha,
   listarEmpresas,
   listarSolicitudes,
+  obtenerContacto,
   obtenerEmpresa,
   obtenerSolicitud,
   registrarActividad,
+  suprimirContacto,
   suprimirEmpresa,
+  suprimirSolicitud,
   type Base,
   type EstadoSolicitud,
   type Socio,
@@ -293,3 +296,36 @@ export const apagarEnlace = (base: Base, socio: Socio, id: string, formulario: F
     }
     return { ok: true };
   });
+
+const confirma = (formulario: FormData, nombre: string) =>
+  String(formulario.get("confirmacion") ?? "").trim() === nombre.trim();
+
+/** Suprime a una persona de la empresa sin borrar la empresa (Ley 1581). */
+export const suprimirPersona = (base: Base, socio: Socio, id: string, formulario: FormData) =>
+  conEmpresa(base, id, async (empresa): Promise<Resultado> => {
+    const contacto = await obtenerContacto(base, String(formulario.get("contacto") ?? ""));
+    if (!contacto || contacto.empresaId !== empresa.id) {
+      return { ok: false, errores: { contacto: ["Ese contacto ya no existe."] } };
+    }
+    if (!confirma(formulario, contacto.nombre)) {
+      return { ok: false, errores: { confirmacion: ["Escriba el nombre exacto para confirmar."] } };
+    }
+    await suprimirContacto(base, socio.id, contacto);
+    return { ok: true };
+  });
+
+/** Suprime una solicitud, convertida o no (Ley 1581). Se confirma con el nombre de la persona. */
+export async function suprimirLaSolicitud(
+  base: Base,
+  socio: Socio,
+  id: string,
+  formulario: FormData,
+): Promise<Resultado> {
+  const solicitud = await obtenerSolicitud(base, id);
+  if (!solicitud) return { ok: false, errores: { solicitud: ["La solicitud ya no existe."] } };
+  if (!confirma(formulario, solicitud.nombre)) {
+    return { ok: false, errores: { confirmacion: ["Escriba el nombre exacto para confirmar."] } };
+  }
+  await suprimirSolicitud(base, socio.id, solicitud.id);
+  return { ok: true };
+}
