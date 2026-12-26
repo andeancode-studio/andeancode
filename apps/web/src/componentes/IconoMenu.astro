@@ -1,0 +1,19 @@
+---
+interface Props {
+  cerrar?: boolean;
+}
+
+const { cerrar = false } = Astro.props;
+---
+
+<svg
+  class="h-3.5 w-5.5 max-[12rem]:hidden"
+  viewBox="0 0 22 14"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.4"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  <path d={cerrar ? "M5 1l12 12M17 1L5 13" : "M2 3h18M9 11h11"}></path>
+</svg>

@@ -1,0 +1,120 @@
+---
+import Boton from "@andeancode/ui/Boton.svelte";
+import { whatsapp } from "../datos/contacto";
+import { secciones } from "../datos/secciones";
+import IconoMenu from "./IconoMenu.astro";
+import Logo from "./Logo.astro";
+---
+
+<header class="encabezado">
+  <div class="max-w-pagina mx-auto flex flex-wrap items-center gap-x-2 px-5 py-3 lg:gap-x-6">
+    <a
+      href="/"
+      class="font-titulo focus-visible:outline-foco mr-auto flex min-h-11 items-center gap-x-3 text-xl font-semibold max-[22rem]:gap-x-2 max-[22rem]:text-lg focus-visible:outline-3 focus-visible:outline-offset-3"
+    >
+      <Logo />
+      {/* Con la letra al doble en un celular no caben el nombre y «Menú»: queda solo el logo. */}
+      <span translate="no" class="max-[17rem]:sr-only">
+        AndeanCode
+      </span>
+    </a>
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex gap-2">
+        {secciones.map(({ id, nombre }) => (
+          <li>
+            <a
+              href={`/#${id}`}
+              class="focus-visible:outline-foco flex min-h-11 items-center px-3 decoration-2 underline-offset-8 hover:underline focus-visible:outline-3"
+            >
+              {nombre}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {whatsapp && (
+      <div class="hidden lg:block">
+        <Boton papel="contorno" href={whatsapp}>
+          Escribir por WhatsApp
+        </Boton>
+      </div>
+    )}
+    {/* Sin JavaScript, «Menú» lleva al pie, que tiene las mismas secciones. Menu.astro los cambia. */}
+    <a href="#pie" class="boton-menu lg:hidden" data-menu="enlace">
+      <IconoMenu />
+      Menú
+    </a>
+    <button
+      type="button"
+      class="boton-menu lg:hidden"
+      aria-haspopup="dialog"
+      data-menu="abrir"
+      hidden
+    >
+      <IconoMenu />
+      Menú
+    </button>
+  </div>
+</header>
+
+<style>
+  .encabezado {
+    --color-foco: var(--color-noche-tinta);
+    --color-logo: var(--color-noche-tinta);
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    color: var(--color-noche-tinta);
+    transition: translate var(--duracion-media) var(--ease-suave);
+  }
+
+  /* El vidrio va en una capa aparte: así aparece y desaparece solo con la opacidad. */
+  .encabezado::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: color-mix(in srgb, var(--color-noche) 80%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    opacity: 0;
+    transition: opacity var(--duracion-media);
+  }
+
+  .encabezado[data-vidrio]::before {
+    opacity: 1;
+  }
+
+  .encabezado[data-oculto] {
+    translate: 0 -101%;
+  }
+
+  /* Con el teclado en un enlace del encabezado, no se esconde. */
+  .encabezado[data-oculto]:has(:focus-visible) {
+    translate: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .encabezado {
+      transition: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .encabezado::before {
+      background: var(--color-noche);
+    }
+  }
+</style>
+
+<script>
+  import { alDesplazar } from "../desplazamiento";
+
+  const encabezado = document.querySelector(".encabezado")!;
+  let antes = alDesplazar((ahora) => {
+    encabezado.toggleAttribute("data-vidrio", ahora > 40);
+    if (ahora && Math.abs(ahora - antes) < 6) return;
+    encabezado.toggleAttribute("data-oculto", ahora > antes && ahora > 40);
+    antes = ahora;
+  });
+</script>
