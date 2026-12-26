@@ -35,9 +35,13 @@ prueban en Node con la D1 en memoria de `@andeancode/db/pruebas`.
 ## Acceso (D-005)
 
 Cloudflare Access deja entrar solo a los dos socios. Además, `src/hooks.server.ts` valida el token
-de cada petición: firma, emisor, aplicación y vigencia. Sin `ACCESS_EQUIPO` y `ACCESS_AUD`, nadie
-entra. `ACCESS_MODO_DESARROLLO=true` solo funciona con el servidor de desarrollo.
+de cada petición: firma, emisor, aplicación y vigencia, y que su correo esté en `ACCESS_CORREOS`
+(D-033). Sin `ACCESS_EQUIPO`, `ACCESS_AUD` y `ACCESS_CORREOS`, nadie entra.
+`ACCESS_MODO_DESARROLLO=true` solo funciona con el servidor de desarrollo.
 
-El correo que deja pasar Access se busca en la tabla `socios`; la primera vez se da de alta, con su
-auditoría. Así ningún correo personal queda en el repositorio. Un socio con `activo = false` recibe
+`ACCESS_CORREOS` lleva los correos de los socios, separados por comas. Se carga como secreto en
+Cloudflare al publicar, igual que `ACCESS_EQUIPO` y `ACCESS_AUD`.
+
+El correo permitido se busca en la tabla `socios`; la primera vez se da de alta, con su auditoría.
+Así ningún correo personal queda en el repositorio. Un socio con `activo = false` recibe
 403 aunque Access lo deje pasar.
