@@ -25,7 +25,7 @@ Para volver a generarlo, con Python y `pip install fonttools brotli`:
 fonttools varLib.instancer Geologica.ttf wght=400:700 CRSV=0 SHRP=0 slnt=0 -o recorte.ttf
 pyftsubset recorte.ttf --flavor=woff2 --output-file=geologica-es.woff2 \
   --layout-features=kern,liga,mark,mkmk,ccmp,locl,tnum,lnum \
-  --unicodes="20-7E,A0,A1,AB,B0,B7,BB,BF,C1,C9,CD,D1,D3,DA,DC,E1,E9,ED,F1,F3,FA,FC,2013,2014,2018,2019,201C,201D,2026"
+  --unicodes="20-7E,A0,A1,AA,AB,B0,B7,BA,BB,BF,C1,C9,CD,D1,D3,DA,DC,E1,E9,ED,F1,F3,FA,FC,2013,2014,2018,2019,201C,201D,2026"
 ```
 
 Las medidas del respaldo salen de comparar el ancho medio de los textos de la página en Geologica y en
