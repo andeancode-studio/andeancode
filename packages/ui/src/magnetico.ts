@@ -16,7 +16,8 @@ function soltar() {
 }
 
 function seguir(evento: PointerEvent) {
-  const conMouse = evento.pointerType === "mouse";
+  // Un lápiz que solo pasa por encima cuenta como mouse.
+  const toca = evento.pointerType !== "mouse" && evento.buttons > 0;
   const boton =
     evento.target instanceof Element
       ? evento.target.closest<HTMLElement>("[data-magnetico]:not(:disabled)")
@@ -26,7 +27,7 @@ function seguir(evento: PointerEvent) {
   if (!boton || quieto.matches) return;
 
   const { left, top, width, height } = boton.getBoundingClientRect();
-  boton.dataset["iman"] = conMouse ? "mouse" : "toque";
+  boton.dataset["iman"] = toca ? "toque" : "mouse";
   boton.style.setProperty("--iman-x", posicion(evento.clientX, left, width));
   boton.style.setProperty("--iman-y", posicion(evento.clientY, top, height));
   activo = boton;
@@ -40,3 +41,5 @@ document.addEventListener("pointerup", (evento) => {
   if (evento.pointerType !== "mouse") soltar();
 });
 document.documentElement.addEventListener("pointerleave", soltar);
+// Con la rueda, el botón se va de debajo del cursor sin que el mouse se mueva.
+document.addEventListener("scroll", soltar, { passive: true });

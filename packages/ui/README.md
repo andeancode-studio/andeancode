@@ -10,7 +10,7 @@ clases.
 
 ```svelte
 <Boton href="/contacto/">Escribir</Boton>
-<Boton papel="contorno" type="submit" disabled={enviando}>Guardar</Boton>
+<Boton type="submit" disabled={enviando}>Guardar</Boton>
 ```
 
 Con `href` es un enlace; sin él, un `<button>`. Papeles: `principal` (si no se dice otro), `dorado`,

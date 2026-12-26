@@ -1,7 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const principal = "[data-magnetico]";
+
+/** Cuánto está corrido el botón hacia la derecha, en píxeles. */
+const corrido = (page: Page) =>
+  page
+    .locator(`${principal} .cuerpo`)
+    .evaluate((cuerpo) => new DOMMatrix(getComputedStyle(cuerpo).transform).m41);
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -22,8 +28,11 @@ for (const modo of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: modo });
     const papel = modo === "light" ? "rgb(242, 245, 240)" : "rgb(14, 29, 22)";
     await expect(page.locator("body")).toHaveCSS("background-color", papel);
-    const { violations } = await new AxeBuilder({ page }).analyze();
+    // Las curvas son adorno. Con ellas detrás, axe no sabe medir el contraste de la portada.
+    await page.addStyleTag({ content: "svg { display: none }" });
+    const { violations, incomplete } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);
+    expect(incomplete.filter(({ id }) => id === "color-contrast")).toEqual([]);
     const sobrante = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
@@ -44,28 +53,43 @@ test("carga Geologica desde el mismo sitio, una sola vez", async ({ page }) => {
   expect(await page.evaluate(() => document.fonts.check("1rem Geologica"))).toBe(true);
 });
 
-test("el botón principal se inclina hacia el cursor y vuelve a su sitio", async ({ page }) => {
-  const boton = page.locator(principal);
-  const caja = (await boton.boundingBox())!;
-  await page.mouse.move(caja.x + caja.width - 2, caja.y + caja.height / 2);
-  await expect(boton).toHaveAttribute("data-iman", "mouse");
+test("el botón principal se corre hacia el cursor y vuelve a su sitio", async ({ page }) => {
+  const caja = (await page.locator(principal).boundingBox())!;
+  const alto = caja.y + caja.height / 2;
+  await page.mouse.move(caja.x + caja.width - 2, alto);
+  await expect.poll(() => corrido(page)).toBeGreaterThan(4);
+  await page.mouse.move(caja.x + 2, alto);
+  await expect.poll(() => corrido(page)).toBeLessThan(-4);
   await page.mouse.move(0, 0);
-  await expect(boton).not.toHaveAttribute("data-iman");
+  await expect.poll(() => corrido(page)).toBe(0);
 });
 
-test("con el dedo, el botón vuelve si la persona empieza a desplazar", async ({ page }) => {
-  const boton = page.locator(principal);
-  const toque = { pointerType: "touch", bubbles: true };
-  await boton.dispatchEvent("pointerdown", toque);
-  await expect(boton).toHaveAttribute("data-iman", "toque");
-  await boton.dispatchEvent("pointercancel", toque);
-  await expect(boton).not.toHaveAttribute("data-iman");
-});
+for (const final of ["pointerup", "pointercancel"]) {
+  test(`el botón sigue al dedo y vuelve con ${final}`, async ({ page }) => {
+    const boton = page.locator(principal);
+    const { x, y, width } = (await boton.boundingBox())!;
+    const dedo = { pointerType: "touch", buttons: 1, bubbles: true, clientY: y + 20 };
+    await boton.dispatchEvent("pointerdown", { ...dedo, clientX: x });
+    await expect.poll(() => corrido(page)).toBeLessThan(-6);
+    await boton.dispatchEvent("pointermove", { ...dedo, clientX: x + width });
+    await expect.poll(() => corrido(page)).toBeGreaterThan(6);
+    await boton.dispatchEvent(final, { ...dedo, buttons: 0 });
+    await expect.poll(() => corrido(page)).toBe(0);
+  });
+}
 
 test("con movimiento reducido el botón se queda quieto", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const boton = page.locator(principal);
-  await boton.hover();
-  await expect(boton).not.toHaveAttribute("data-iman");
-  await expect(boton.locator(".cuerpo")).toHaveCSS("transform", "none");
+  const caja = (await page.locator(principal).boundingBox())!;
+  await page.mouse.move(caja.x + caja.width - 2, caja.y + 20);
+  await expect(page.locator(principal)).not.toHaveAttribute("data-iman");
+  expect(await corrido(page)).toBe(0);
+});
+
+test("sin JavaScript el botón también lleva a su enlace", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL: baseURL! });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Ver servicios" }).click();
+  await expect(page).toHaveURL(/#servicios$/);
+  await page.close();
 });
