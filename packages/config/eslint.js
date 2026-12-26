@@ -50,6 +50,7 @@ export default defineConfig(
       "**/.lighthouseci/",
       "**/playwright-report/",
       "**/test-results/",
+      "**/.playwright-mcp/",
     ],
   },
   js.configs.recommended,
