@@ -17,7 +17,7 @@ Los dos carriles avanzan sin esperarse: el contrato y la simulación los separan
 | Bloque | Contenido |
 | --- | --- |
 | W1 | Sistema de diseño: tokens definitivos, tipografía y modo oscuro |
-| W2 | Portada con el trazo topográfico en SVG, sin 3D, con respaldo estático para movimiento reducido |
+| W2 | Portada con el trazo topográfico animado en canvas, sin 3D, con la montaña quieta en SVG para movimiento reducido (D-033). Encabezado, menú del celular, pie de página y página 404 |
 | W3 | Trabajo, con las fichas de Musgo, Nácar y Formón |
 | W4 | Servicios (planes Esencial y Prioritario), Proceso y Nosotros |
 | W5 | Formulario de contacto y botón de WhatsApp, probados contra la simulación |
