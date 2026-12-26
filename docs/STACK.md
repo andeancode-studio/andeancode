@@ -1,6 +1,7 @@
 # Versiones
 
-Fijadas el 18 de diciembre de 2026, sin rangos. Dependabot propone las actualizaciones cada lunes.
+Fijadas el 18 de diciembre de 2026, sin rangos; revisadas el 25 de diciembre.
+Dependabot propone las actualizaciones cada lunes.
 
 | Pieza | Versión |
 | --- | --- |
@@ -8,7 +9,7 @@ Fijadas el 18 de diciembre de 2026, sin rangos. Dependabot propone las actualiza
 | pnpm | 12.23.0 |
 | TypeScript | 6.0.3 |
 | Astro / @astrojs/svelte | 7.5.2 / 9.1.7 |
-| Svelte | 5.61.1 |
+| Svelte | 5.63.0 |
 | SvelteKit / adapter-cloudflare | 3.5.3 / 10.0.1 |
 | Vite | 8.4.4 |
 | Tailwind CSS | 4.3.5 |
@@ -18,7 +19,7 @@ Fijadas el 18 de diciembre de 2026, sin rangos. Dependabot propone las actualiza
 | jose (tokens de Access) | 6.3.1 |
 | Wrangler / cf | 4.176.0 / 1.2.0 |
 | Vitest | 5.1.2 |
-| Playwright / axe | 1.66.0 / 4.14.1 |
+| Playwright / axe | 1.66.1 / 4.14.1 |
 | Lighthouse CI | 0.18.0 |
 | ESLint / Prettier | 10.17.0 / 3.10.3 |
 
@@ -33,3 +34,5 @@ Fijadas el 18 de diciembre de 2026, sin rangos. Dependabot propone las actualiza
 - **Worker de captura:** usa Wrangler y `wrangler.jsonc`.
 - **Worker con Vitest normal:** `@cloudflare/vitest-pool-workers` todavía pide Vitest 4. El Worker se
   prueba llamando a su función `fetch`.
+- **Geologica:** archivo recortado en `packages/tokens`, con licencia OFL. No es una dependencia; cómo se
+  genera está en su [README](../packages/tokens/README.md).
