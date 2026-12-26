@@ -1,0 +1,17 @@
+---
+// Solo aparece con PUBLIC_SECCIONES=todas: así los enlaces del menú llegan a algo mientras se construye.
+interface Props {
+  id: string;
+  titulo: string;
+  bloque: string;
+}
+
+const { id, titulo, bloque } = Astro.props;
+---
+
+<section id={id} class="py-seccion">
+  <div class="max-w-pagina mx-auto min-h-[60svh] px-5">
+    <h2 class="text-titulo">{titulo}</h2>
+    <p class="text-tinta-suave mt-4">Provisional: se construye en el bloque {bloque}.</p>
+  </div>
+</section>

@@ -28,8 +28,8 @@ for (const modo of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: modo });
     const papel = modo === "light" ? "rgb(242, 245, 240)" : "rgb(14, 29, 22)";
     await expect(page.locator("body")).toHaveCSS("background-color", papel);
-    // Las curvas son adorno. Con ellas detrás, axe no sabe medir el contraste de la portada.
-    await page.addStyleTag({ content: "svg { display: none }" });
+    // La montaña es adorno. Con ella detrás, axe no sabe medir: ese contraste lo mide portada.spec.ts.
+    await page.addStyleTag({ content: "svg, canvas { display: none !important }" });
     const { violations, incomplete } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);
     expect(incomplete.filter(({ id }) => id === "color-contrast")).toEqual([]);

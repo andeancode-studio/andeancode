@@ -26,7 +26,9 @@ const { titulo, descripcion } = Astro.props;
     <meta name="robots" content="noindex" />
   </head>
   <body>
-    <slot />
+    <main>
+      <slot />
+    </main>
     <script>
       import "@andeancode/ui/magnetico.ts";
     </script>

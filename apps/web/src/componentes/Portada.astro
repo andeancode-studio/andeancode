@@ -1,0 +1,135 @@
+---
+import Boton from "@andeancode/ui/Boton.svelte";
+import { whatsapp } from "../datos/contacto";
+import { secciones } from "../datos/secciones";
+import Montana from "../portada/Montana.astro";
+
+// «Ver ejemplos» cuando exista esa sección (W3). Mientras tanto, «Ver servicios».
+const siguiente =
+  secciones.find(({ id }) => id === "ejemplos") ?? secciones.find(({ id }) => id === "servicios")!;
+---
+
+<section class="portada fondo-noche">
+  <div class="escena">
+    <div class="texto">
+      <h1 class="text-portada">Una página web que se parece a su negocio</h1>
+      <p class="text-entrada text-tinta-suave mt-[clamp(0.75rem,2svh,1rem)] mb-[clamp(1.125rem,3svh,1.5rem)] text-pretty">
+        La hacemos con sus fotos, sus colores y su manera de atender. Sus clientes ven qué ofrece y
+        pueden escribirle ahí mismo. Vivimos y trabajamos en el Oriente antioqueño.
+      </p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+        {whatsapp && (
+          <Boton papel="dorado" magnetico href={whatsapp}>
+            Escribir por WhatsApp
+          </Boton>
+        )}
+        <Boton
+          papel={whatsapp ? "texto" : "dorado"}
+          magnetico={!whatsapp}
+          href={`#${siguiente.id}`}
+        >
+          Ver {siguiente.nombre.toLowerCase()}
+        </Boton>
+      </div>
+    </div>
+    <div class="campo">
+      <div class="montana">
+        <Montana />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portada {
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .escena {
+    position: relative;
+    display: grid;
+    grid-template: auto minmax(9rem, 1fr) / minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .texto {
+    position: relative;
+    z-index: 1;
+    padding: clamp(4.25rem, 11svh, 8rem) 1.25rem 0.5rem;
+  }
+
+  .texto p {
+    max-width: 36rem;
+  }
+
+  /* La montaña llena lo que queda debajo del texto, sin tocarlo. */
+  .campo {
+    container-type: size;
+  }
+
+  .montana {
+    --abajo: max(24cqh, 3rem);
+    --paso: 46;
+    --trazo: 14;
+    position: absolute;
+    bottom: 16svh;
+    left: 50%;
+    width: 60vw;
+    aspect-ratio: 1000 / 560;
+    translate: -50%;
+  }
+
+  @supports (width: 1cqh) {
+    .campo {
+      position: relative;
+    }
+
+    .montana {
+      bottom: var(--abajo);
+      width: min(92cqw, (100cqh - var(--abajo) - 0.5rem) / 0.56, 40rem);
+    }
+  }
+
+  @media (min-width: 48rem) and (orientation: landscape) {
+    .escena {
+      display: block;
+    }
+
+    .texto {
+      width: 100%;
+      max-width: var(--container-pagina);
+      margin-inline: auto;
+      padding-block: clamp(5.5rem, 15svh, 14rem) 5rem;
+    }
+
+    .texto h1 {
+      max-width: 9.6em;
+    }
+
+    .texto p {
+      max-width: min(42vw, 30rem);
+    }
+
+    .campo {
+      container-type: normal;
+      position: absolute;
+      inset: 0;
+    }
+
+    .montana {
+      --ancho: min(47vw, 98svh, 62rem);
+      --paso: 27;
+      --trazo: 10;
+      /* Si el texto es más alto que la pantalla, la montaña baja lo mismo para no quedar debajo. */
+      top: calc(min(90svh - var(--ancho) * 0.56, 24svh + 4.75rem) + 100% - 100svh);
+      right: max(3.5vw, (100vw - 102rem) / 2);
+      bottom: auto;
+      left: auto;
+      width: var(--ancho);
+      translate: none;
+    }
+  }
+</style>

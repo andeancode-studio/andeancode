@@ -5,6 +5,7 @@ const enCI = Boolean(process.env["CI"]);
 
 export default defineConfig({
   testDir: "tests/e2e",
+  globalSetup: "./tests/e2e/construir-todas.ts",
   fullyParallel: true,
   forbidOnly: enCI,
   retries: enCI ? 1 : 0,
