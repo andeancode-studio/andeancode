@@ -28,7 +28,7 @@
     "group-disabled:border-dashed group-disabled:border-current group-disabled:bg-transparent group-disabled:text-tinta-suave";
 
   const clase =
-    "group inline-flex rounded-boton font-semibold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-foco disabled:cursor-not-allowed";
+    "group inline-flex rounded-boton font-semibold focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-foco disabled:cursor-not-allowed [-webkit-tap-highlight-color:transparent]";
   const iman = $derived(magnetico ? "" : undefined);
 </script>
 
@@ -82,6 +82,7 @@
     /* magnetico.ts pone --iman-x y --iman-y, de -1 a 1, y data-iman mientras hay cursor o dedo. */
     :global([data-magnetico]) {
       touch-action: pan-y pinch-zoom;
+      user-select: none;
     }
 
     :global([data-magnetico]) .cuerpo {

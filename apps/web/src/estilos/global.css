@@ -12,6 +12,6 @@
   h1,
   h2,
   h3 {
-    @apply font-titulo text-balance;
+    @apply font-titulo text-balance wrap-anywhere;
   }
 }
