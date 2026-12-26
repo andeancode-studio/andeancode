@@ -16,7 +16,8 @@ const { titulo, descripcion } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    <meta name="theme-color" content="#f6f1e7" />
+    {/* La página empieza en fondo noche: la barra del navegador lo continúa en los dos modos. */}
+    <meta name="theme-color" content="#0f2119" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {/* Hasta la publicación del 10 de enero la página no se indexa. Se quita en W6. */}
     <meta name="robots" content="noindex" />
