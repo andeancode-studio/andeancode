@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./tema.css": "./src/tema.css"
+    "./tema.css": "./src/tema.css",
+    "./oscuro.css": "./src/oscuro.css"
   }
 }

@@ -1,0 +1,23 @@
+/* Modo oscuro opcional: la aplicación que importe este archivo sigue la preferencia del
+   dispositivo (D-032). Va fuera de las capas de Tailwind para ganarle a tema.css. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+
+    --color-papel: #0e1d16;
+    --color-papel-alto: #172b21;
+    --color-mesa: #14271e;
+    --color-tinta: var(--color-noche-tinta);
+    --color-tinta-suave: var(--color-noche-suave);
+    --color-monte: #a8cdb4;
+    --color-monte-oscuro: #c4dfcc;
+    --color-arcilla: #f0a080;
+    --color-curva: var(--color-noche-curva);
+
+    --color-accion: var(--color-oro);
+    --color-accion-fuerte: var(--color-oro-fuerte);
+    --color-accion-letra: var(--color-oro-letra);
+    --color-foco: var(--color-noche-tinta);
+    --color-logo: var(--color-noche-tinta);
+  }
+}
