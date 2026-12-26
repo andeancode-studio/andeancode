@@ -1,0 +1,87 @@
+---
+// Las páginas que se descubren al bajar. Son capturas de las demos, sin precios ni números. Van en
+// <template>: el navegador no las descarga hasta que portada.ts copia el grupo que sirve.
+import { Image } from "astro:assets";
+import formonCatalogo from "../imagenes/muro/formon-catalogo.webp";
+import formonCel from "../imagenes/muro/formon-cel.webp";
+import formonCotizar from "../imagenes/muro/formon-cotizar.webp";
+import formonMedida from "../imagenes/muro/formon-medida.webp";
+import musgoCel from "../imagenes/muro/musgo-cel.webp";
+import musgoGaleria from "../imagenes/muro/musgo-galeria.webp";
+import musgoPc from "../imagenes/muro/musgo-pc.webp";
+import nacarAgenda from "../imagenes/muro/nacar-agenda.webp";
+import nacarCel from "../imagenes/muro/nacar-cel.webp";
+import nacarPc from "../imagenes/muro/nacar-pc.webp";
+
+const grupos = [
+  {
+    forma: "vertical",
+    columnas: [
+      [musgoCel, formonCel, nacarCel],
+      [formonCel, nacarCel, musgoCel],
+      [nacarCel, musgoCel, formonCel],
+    ],
+  },
+  {
+    forma: "horizontal",
+    columnas: [
+      [formonCatalogo, musgoGaleria, nacarPc, formonCotizar],
+      [nacarAgenda, musgoPc, formonMedida, nacarPc],
+      [musgoGaleria, formonCotizar, nacarAgenda, musgoPc],
+    ],
+  },
+];
+---
+
+<div class="muro" aria-hidden="true"></div>
+{grupos.map(({ forma, columnas }) => (
+  <template data-muro={forma}>
+    {columnas.map((columna) => (
+      <div class="columna">
+        {columna.map((captura) => (
+          <Image src={captura} alt="" format="avif" quality={50} loading="eager" />
+        ))}
+      </div>
+    ))}
+  </template>
+))}
+
+<style is:global>
+  .muro {
+    --avance: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    width: max(66rem, 118vw);
+    transform: translate(-50%, -50%) rotate(-6deg);
+    visibility: hidden;
+  }
+
+  .muro[data-forma="vertical"] {
+    gap: 0.875rem;
+    width: 178vw;
+  }
+
+  .muro .columna {
+    display: grid;
+    gap: inherit;
+    align-content: start;
+    translate: 0 calc((var(--avance) - 0.5) * 16rem);
+    will-change: translate;
+  }
+
+  .muro .columna:nth-child(2) {
+    translate: 0 calc((0.5 - var(--avance)) * 16rem);
+  }
+
+  /* El fondo claro se ve mientras llega la imagen: la montaña nunca se abre a un vacío. */
+  .muro img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    background: var(--color-noche-tinta);
+  }
+</style>

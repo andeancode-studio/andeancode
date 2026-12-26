@@ -109,7 +109,7 @@ test("retiene 0,85 alturas como máximo, y nada con el celular acostado", async 
   await expect(page.locator(".portada")).not.toHaveAttribute("data-retiene");
 });
 
-test("con WhatsApp, un celular pequeño también retiene la portada", async ({ page }) => {
+test("con WhatsApp, un celular pequeño también descubre las páginas", async ({ page }) => {
   await conTodasLasSecciones(page);
   for (const width of [320, 360]) {
     await page.setViewportSize({ width, height: 640 });
@@ -119,6 +119,7 @@ test("con WhatsApp, un celular pequeño también retiene la portada", async ({ p
     // A mitad de camino la montaña ya creció sobre los botones: no pueden seguir a la vista.
     await bajarA(page, 640 * 0.85 * 0.5);
     await expect(page.locator(".texto")).toHaveCSS("opacity", "0");
+    await expect(page.locator(".muro")).toBeVisible();
   }
 });
 
@@ -145,9 +146,11 @@ test("si se pide movimiento reducido a mitad de camino, queda solo la montaña q
   await page.goto("/");
   await viva(page);
   await bajarA(page, 250);
+  await expect(page.locator(".muro")).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(quieta)).toBeVisible();
   await expect(page.locator(".portada canvas")).toBeHidden();
+  await expect(page.locator(".muro")).toBeHidden();
   await expect(page.locator(".texto")).toHaveCSS("opacity", "1");
 });
 

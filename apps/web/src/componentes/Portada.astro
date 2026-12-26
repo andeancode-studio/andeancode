@@ -3,6 +3,7 @@ import Boton from "@andeancode/ui/Boton.svelte";
 import { whatsapp } from "../datos/contacto";
 import { secciones } from "../datos/secciones";
 import Montana from "../portada/Montana.astro";
+import Muro from "../portada/Muro.astro";
 
 // «Ver ejemplos» cuando exista esa sección (W3). Mientras tanto, «Ver servicios».
 const siguiente =
@@ -27,6 +28,7 @@ const siguiente =
 </script>
 <section class="portada fondo-noche">
   <div class="fondo">
+    <Muro />
     <canvas aria-hidden="true"></canvas>
   </div>
   <div class="escena">

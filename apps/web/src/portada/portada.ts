@@ -21,17 +21,19 @@ type Color = [number, number, number];
 const raiz = document.documentElement;
 const portada = document.querySelector<HTMLElement>(".portada")!;
 const buscar = <E extends HTMLElement>(clase: string) => portada.querySelector<E>(clase)!;
-const [fondo, escena, texto, montana] = [".fondo", ".escena", ".texto", ".montana"].map(buscar) as [
-  HTMLElement,
-  HTMLElement,
-  HTMLElement,
-  HTMLElement,
-];
+const [fondo, muro, escena, texto, montana] = [
+  ".fondo",
+  ".muro",
+  ".escena",
+  ".texto",
+  ".montana",
+].map(buscar) as [HTMLElement, HTMLElement, HTMLElement, HTMLElement, HTMLElement];
 const lienzo = buscar<HTMLCanvasElement>("canvas");
 const pincel = lienzo.getContext("2d");
 /** Se apaga si la persona pide movimiento reducido con la página abierta. */
 let activa = true;
 const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+const vertical = matchMedia("(orientation: portrait)");
 const ladoALado = matchMedia("(min-width: 48rem) and (orientation: landscape)");
 
 /* Tiempos de la entrada, en segundos. Termina antes de 5 (WCAG 2.2.2). */
@@ -285,14 +287,17 @@ function pintar(ahora: number) {
   if (Math.abs(dedo.meta - dedo.fuerza) < 0.004) dedo.fuerza = dedo.meta;
 
   const avance = largo ? limitar(scrollY / largo) : 0;
+  muro.style.visibility = avance ? "visible" : "";
   lienzo.style.visibility = avance < 1 ? "" : "hidden";
   // El texto se desvanece antes de que la montaña lo toque: lado a lado, apenas empieza a crecer.
   const visible = 1 - (ladoALado.matches ? tramo(avance, 0.04, 0.2) : tramo(avance, 0.3, 0.45));
   texto.style.opacity = String(visible);
   texto.style.pointerEvents = visible ? "" : "none";
+  if (avance) muro.style.setProperty("--avance", avance.toFixed(3));
   if (avance < 1) dibujar(avance);
   raiz.dataset["montana"] = "viva";
 
+  if (segundos >= FIN) traerPaginas();
   // Al bajar sigue un instante más: así mide la demora entre cuadros y puede ajustar la nitidez.
   const sigue = segundos < FIN || dedo.fuerza !== dedo.meta || ahora - ultimoScroll < 150;
   anterior = sigue ? ahora : 0;
@@ -303,10 +308,20 @@ function pedir() {
   if (!cuadro && activa) cuadro = requestAnimationFrame(pintar);
 }
 
+/** Copia las páginas del grupo que sirve: de celular en vertical, de computador en horizontal. */
+function traerPaginas() {
+  const forma = vertical.matches ? "vertical" : "horizontal";
+  if (muro.dataset["forma"] === forma) return;
+  const grupo = portada.querySelector<HTMLTemplateElement>(`[data-muro="${forma}"]`)!;
+  muro.dataset["forma"] = forma;
+  muro.replaceChildren(grupo.content.cloneNode(true));
+}
+
 function acomodar() {
   if (!activa) return;
   const cabe = escena.offsetHeight <= parseFloat(getComputedStyle(escena).minHeight) + 1;
   portada.toggleAttribute("data-retiene", cabe && CSS.supports("overflow", "clip"));
+  if (muro.dataset["forma"]) traerPaginas();
   medir();
   pedir();
 }
@@ -318,7 +333,7 @@ function apagar() {
   cuadro = 0;
   delete raiz.dataset["montana"];
   delete portada.dataset["retiene"];
-  for (const parte of [lienzo, texto]) parte.removeAttribute("style");
+  for (const parte of [lienzo, muro, texto]) parte.removeAttribute("style");
 }
 
 if (!pincel) apagar();
@@ -334,6 +349,7 @@ else if (!quieto.matches) {
     () => {
       if (scrollY > portada.offsetHeight) return;
       ultimoScroll = performance.now();
+      traerPaginas();
       pedir();
     },
     { passive: true },
