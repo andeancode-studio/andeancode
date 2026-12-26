@@ -238,7 +238,7 @@ Decidido en el bloque P5.
 - **Las direcciones de las demos viven en `packages/dominio`** y cambian cuando haya dominio propio.
 - **Cada demo envía la señal desde su propio repositorio**, con el fragmento de `docs/CONTRATO.md`.
 
-## D-032. Suprimir a una persona o una solicitud sola
+## D-034. Suprimir a una persona o una solicitud sola
 
 Decidido tras la revisión de P4 (Samuel), antes de guardar datos reales (Ley 1581).
 
