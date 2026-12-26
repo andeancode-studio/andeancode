@@ -37,8 +37,8 @@ Las pestañas dicen el tipo de negocio. El botón de cada ejemplo dice **Abrir e
 > **La suya sale de su negocio**
 >
 > Primero miramos cómo es su local, qué vende y cómo les habla a sus clientes. De ahí salen los
-> colores, las fotos, las palabras y también lo que la página hace. En los ejemplos se nota: Musgo arma
-> la reserva y Nácar muestra los precios; Formón trata de tú y Nácar, de usted.
+> colores, las fotos, las palabras y también lo que la página hace. En los ejemplos se nota: Formón
+> trata de tú y Nácar, de usted.
 >
 > Si ya tiene logo y colores, los usamos. Si todavía no, le proponemos los colores y la letra, y usted
 > los aprueba antes de que empecemos a construir.
@@ -89,7 +89,8 @@ W1 ya cambió esta sección en la página, sin precios ni planes de mantenimient
 
 Los pasos son una secuencia real: van en una lista ordenada, sin números grandes de adorno.
 
-**[falta Juan Camilo]** La visita al negocio («o en su negocio») y el tiempo de 2 a 4 semanas.
+**[falta Juan Camilo]** La visita al negocio («o en su negocio»), el tiempo de 2 a 4 semanas y
+que la página y el dominio queden a nombre del cliente (no está en DECISIONES.md).
 
 ## Nosotros (W4)
 

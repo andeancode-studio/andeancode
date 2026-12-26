@@ -232,10 +232,11 @@ está en [DISENO.md](DISENO.md).
 - **Colores de montaña:** verdes, papel claro y oro. Los nombres que ya usaba el panel no cambian.
   El oro sobre fondo claro tiene contraste 2,0: ahí solo es adorno, o fondo con letra oscura.
 - **Una sola letra, Geologica**, recortada al español y servida desde el repositorio (14 KB, licencia
-  OFL). No se llama a Google Fonts. Una letra de respaldo con las mismas medidas evita que el texto
-  salte.
+  OFL). No se llama a Google Fonts. Una letra de respaldo con medidas parecidas reduce el salto
+  del texto al cargar.
 - **El modo oscuro va en un archivo aparte.** La página lo activa y sigue al dispositivo, sin botón.
   El panel activa el modo oscuro y la letra cuando Juan Camilo quiera, con una línea para cada uno.
+  Mientras tanto, sus títulos dejan de ser Georgia y usan la letra del sistema.
 - **Cuatro papeles de botón** que sirven como enlace y como `<button>`: principal, dorado, contorno y
   texto.
 - **Efecto magnético solo en la acción principal**, con mouse y con el dedo. Son unas 40 líneas propias,

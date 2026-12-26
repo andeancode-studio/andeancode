@@ -48,7 +48,7 @@ Con `href` es un enlace; sin él, un `<button>`. Todos miden al menos 44 px de a
 10 px (`rounded-boton`).
 
 `magnetico` se pone solo en la acción principal. Con mouse, el botón se corre hasta 5 px y se inclina
-hasta 5 grados hacia el cursor. Con el dedo es una vez y media más, y si la persona empieza a desplazar
+hasta 5 grados hacia el cursor. Con el dedo son 7,5 px y 7,5 grados, y si la persona empieza a desplazar
 la página, vuelve a su sitio.
 
 ## Movimiento
