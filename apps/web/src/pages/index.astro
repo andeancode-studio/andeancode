@@ -1,44 +1,81 @@
 ---
 import Boton from "@andeancode/ui/Boton.svelte";
 import CurvasDeNivel from "../componentes/CurvasDeNivel.astro";
+import Logo from "../componentes/Logo.astro";
 import Base from "../disenos/Base.astro";
 
-// Contenido provisional: los textos definitivos son de los bloques W2 a W4.
+// Textos aprobados en docs/TEXTOS.md. Las demás secciones llegan en los bloques W2 a W5.
 const servicios = [
-  { nombre: "Páginas web", detalle: "Su negocio en internet, con su información clara." },
-  { nombre: "Aplicaciones", detalle: "Reservas, catálogos y paneles hechos a la medida." },
-  { nombre: "Mantenimiento", detalle: "Cuidamos su página después de publicarla." },
+  {
+    nombre: "Páginas web",
+    detalle:
+      "Sus clientes ven qué vende, dónde queda y cómo escribirle. La diseñamos primero para el celular.",
+  },
+  {
+    nombre: "Catálogos y reservas",
+    detalle:
+      "Su cliente escoge en la página y a usted le llega el mensaje con el producto, la medida o la fecha. También hacemos paneles para que usted maneje su información.",
+  },
+  {
+    nombre: "Mantenimiento",
+    detalle:
+      "Cuando cambien los precios, las fotos o el horario, nos escribe y lo actualizamos. Es opcional y se cancela con 15 días de aviso.",
+  },
 ];
+
+// Mientras la empresa no tenga número (D-012), los botones de WhatsApp no aparecen.
+const numero = import.meta.env.PUBLIC_WHATSAPP;
+const whatsapp = numero ? `https://wa.me/${numero}` : undefined;
 ---
 
 <Base
   titulo="AndeanCode | Páginas web en el Oriente antioqueño"
-  descripcion="AndeanCode hace páginas web y aplicaciones para negocios del Oriente antioqueño."
+  descripcion="Hacemos páginas web para negocios del Oriente antioqueño, con las fotos, los colores y la manera de atender de cada uno."
 >
-  <header class="max-w-pagina mx-auto px-5 py-6">
-    <p class="font-titulo text-xl font-bold">AndeanCode</p>
+  <header class="fondo-noche">
+    <div class="max-w-pagina mx-auto flex items-center justify-between gap-6 px-5 py-5">
+      <p class="font-titulo flex min-h-11 flex-wrap items-center gap-x-3 text-xl font-semibold">
+        <Logo />
+        <span translate="no">AndeanCode</span>
+      </p>
+      {whatsapp && (
+        <div class="hidden sm:block">
+          <Boton papel="contorno" href={whatsapp}>
+            Escribir por WhatsApp
+          </Boton>
+        </div>
+      )}
+    </div>
   </header>
   <main>
-    <section class="relative isolate overflow-hidden">
+    <section class="fondo-noche relative isolate overflow-hidden">
       <CurvasDeNivel />
       <div class="max-w-pagina py-seccion mx-auto px-5">
-        <h1 class="text-portada max-w-3xl font-bold">
-          Páginas web para negocios del Oriente antioqueño
-        </h1>
-        <p class="text-tinta-suave mt-5 mb-8 max-w-xl text-lg">
-          Somos dos desarrolladores de la región. Estamos preparando nuestra página.
+        <h1 class="text-portada max-w-3xl">Una página web que se parece a su negocio</h1>
+        <p class="text-entrada text-tinta-suave mt-5 mb-8 max-w-xl text-pretty">
+          La hacemos con sus fotos, sus colores y su manera de atender. Sus clientes ven qué ofrece
+          y pueden escribirle ahí mismo. Vivimos y trabajamos en el Oriente antioqueño.
         </p>
-        <Boton href="#servicios">Ver servicios</Boton>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+          {whatsapp && (
+            <Boton papel="dorado" magnetico href={whatsapp}>
+              Escribir por WhatsApp
+            </Boton>
+          )}
+          <Boton papel={whatsapp ? "texto" : "dorado"} magnetico={!whatsapp} href="#servicios">
+            Ver servicios
+          </Boton>
+        </div>
       </div>
     </section>
     <section id="servicios" class="bg-papel-alto py-seccion">
       <div class="max-w-pagina mx-auto px-5">
-        <h2 class="text-3xl font-bold">Qué hacemos</h2>
-        <ul class="mt-8 grid gap-8 sm:grid-cols-3">
+        <h2 class="text-titulo">Lo que su página puede hacer por usted</h2>
+        <ul class="mt-8">
           {servicios.map(({ nombre, detalle }) => (
-            <li class="border-curva border-t pt-4">
-              <strong class="text-monte text-lg">{nombre}</strong>
-              <p class="text-tinta-suave mt-1">{detalle}</p>
+            <li class="border-curva grid gap-x-8 gap-y-2 border-t py-6 md:grid-cols-[1fr_2fr]">
+              <h3 class="text-subtitulo text-monte font-semibold">{nombre}</h3>
+              <p class="text-tinta-suave max-w-prose">{detalle}</p>
             </li>
           ))}
         </ul>
