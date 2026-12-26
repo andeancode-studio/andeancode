@@ -30,6 +30,10 @@
   --color-noche-suave: #a9b8ad;
   --color-noche-curva: #31473b;
 
+  /* Montaña de la portada (D-033): la curva más cercana y la luz detrás del filo. Solo adorno. */
+  --color-ladera: #466e54;
+  --color-amanecer: #ffe09a;
+
   /* La letra Geologica se carga aparte, con geologica.css. Sin ella se ve la del sistema. */
   --font-titulo:
     Geologica, "Geologica respaldo", "Geologica respaldo Android", system-ui, sans-serif;

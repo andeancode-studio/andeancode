@@ -1,0 +1,46 @@
+---
+import Boton from "@andeancode/ui/Boton.svelte";
+import { correo, whatsapp } from "../datos/contacto";
+import { secciones } from "../datos/secciones";
+import Logo from "./Logo.astro";
+---
+
+{/* También sirve de menú: repite todas las secciones, en grande. */}
+<footer id="pie" class="fondo-noche">
+  <div class="max-w-pagina py-seccion mx-auto grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-10 px-5 md:grid-cols-2">
+    <nav aria-label="Pie de página">
+      <ul>
+        {secciones.map(({ id, nombre }) => (
+          <li>
+            <a
+              href={`/#${id}`}
+              class="text-titulo focus-visible:outline-foco inline-flex min-h-12 items-center decoration-2 underline-offset-8 hover:underline focus-visible:outline-3"
+            >
+              {nombre}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="grid content-start justify-items-start gap-5">
+      <p class="text-entrada wrap-anywhere">
+        Escríbanos a{" "}
+        <a
+          href={`mailto:${correo}`}
+          class="focus-visible:outline-foco inline-flex min-h-11 items-center underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-3"
+        >
+          {correo}
+        </a>
+      </p>
+      {whatsapp && (
+        <Boton papel="dorado" href={whatsapp}>
+          Escribir por WhatsApp
+        </Boton>
+      )}
+    </div>
+    <p class="text-tinta-suave flex items-center gap-3 md:col-span-2">
+      <Logo />
+      AndeanCode, Antioquia, Colombia
+    </p>
+  </div>
+</footer>
