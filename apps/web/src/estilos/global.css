@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "@andeancode/tokens/tema.css";
+@import "@andeancode/tokens/geologica.css";
+@import "@andeancode/tokens/oscuro.css";
 @source "../../../../packages/ui/src";
 
 @layer base {
@@ -8,7 +10,8 @@
   }
 
   h1,
-  h2 {
+  h2,
+  h3 {
     @apply font-titulo text-balance;
   }
 }

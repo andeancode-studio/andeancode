@@ -1,4 +1,5 @@
 ---
+import geologica from "@andeancode/tokens/geologica.woff2?url";
 import "../estilos/global.css";
 
 interface Props {
@@ -18,11 +19,16 @@ const { titulo, descripcion } = Astro.props;
     <meta name="description" content={descripcion} />
     {/* La página empieza en fondo noche: la barra del navegador lo continúa en los dos modos. */}
     <meta name="theme-color" content="#0f2119" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={geologica} as="font" type="font/woff2" crossorigin />
     {/* Hasta la publicación del 10 de enero la página no se indexa. Se quita en W6. */}
     <meta name="robots" content="noindex" />
   </head>
   <body>
     <slot />
+    <script>
+      import "@andeancode/ui/magnetico.ts";
+    </script>
   </body>
 </html>
