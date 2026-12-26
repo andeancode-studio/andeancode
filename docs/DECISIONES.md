@@ -249,3 +249,15 @@ Decidido tras la revisión de P4 (Samuel), antes de guardar datos reales (Ley 15
 - **Se confirma escribiendo el nombre de la persona**, como la supresión de la empresa (D-028).
 - **Las actividades no se tocan**: son notas del equipo y pueden nombrar a la persona. Si el titular
   pide borrarlo todo, se suprime la empresa.
+
+## D-033. Lista de correos que pueden entrar al panel
+
+Decidido tras la revisión de P3 (Samuel), antes de publicar.
+
+- **La segunda cerradura también revisa el correo.** Además del token de Access, el panel exige que
+  el correo esté en `ACCESS_CORREOS`. Si la política de Access queda mal configurada, un extraño
+  recibe 403 y no se da de alta como socio.
+- **La lista vive en un secreto de Cloudflare**, no en el repositorio (D-006). Sin la lista, el
+  panel no deja entrar a nadie.
+- Para sumar o quitar a alguien se cambia el secreto; `socios.activo` sigue sirviendo para bloquear
+  a alguien sin tocarlo.

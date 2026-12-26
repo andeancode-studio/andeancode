@@ -1,5 +1,10 @@
 import { dev } from "$app/env";
-import { ACCESS_AUD, ACCESS_EQUIPO, ACCESS_MODO_DESARROLLO } from "$app/env/private";
+import {
+  ACCESS_AUD,
+  ACCESS_CORREOS,
+  ACCESS_EQUIPO,
+  ACCESS_MODO_DESARROLLO,
+} from "$app/env/private";
 import { identificarSocio } from "@andeancode/db";
 import { error } from "@sveltejs/kit";
 import type { Handle } from "@sveltejs/kit/hooks";
@@ -13,7 +18,11 @@ let verificar: ReturnType<typeof crearVerificador> | undefined;
 
 async function identificar(peticion: Request): Promise<Identidad | null> {
   if (modoDesarrollo) return { correo: "desarrollo@localhost" };
-  verificar ??= crearVerificador({ equipo: ACCESS_EQUIPO, audiencia: ACCESS_AUD });
+  verificar ??= crearVerificador({
+    equipo: ACCESS_EQUIPO,
+    audiencia: ACCESS_AUD,
+    correos: ACCESS_CORREOS,
+  });
   return verificar(peticion.headers.get(CABECERA_ACCESS));
 }
 

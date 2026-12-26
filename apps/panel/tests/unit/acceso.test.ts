@@ -26,7 +26,7 @@ beforeAll(async () => {
   [propias, ajenas] = await Promise.all([generateKeyPair("RS256"), generateKeyPair("RS256")]);
   const publica = { ...(await exportJWK(propias.publicKey)), kid: "1", alg: "RS256" };
   verificar = crearVerificador(
-    { equipo: "equipo-prueba", audiencia: AUD },
+    { equipo: "equipo-prueba", audiencia: AUD, correos: " Socio@Ejemplo.com , otra@ejemplo.com" },
     createLocalJWKSet({ keys: [publica] }),
   );
 });
@@ -53,8 +53,19 @@ describe("acceso al panel", () => {
     expect(await verificar(null)).toBeNull();
   });
 
+  it("rechaza un token válido de un correo que no está en la lista", async () => {
+    expect(await verificar(await firmar({ ...base(), email: "extrano@ejemplo.com" }))).toBeNull();
+    expect(await verificar(await firmar({ ...base(), email: "OTRA@ejemplo.com" }))).toEqual({
+      correo: "OTRA@ejemplo.com",
+    });
+  });
+
   it("no arranca sin configuración", () => {
-    expect(() => crearVerificador({ equipo: "", audiencia: AUD })).toThrow();
-    expect(() => crearVerificador({ equipo: "equipo-prueba", audiencia: "" })).toThrow();
+    const correos = "socio@ejemplo.com";
+    expect(() => crearVerificador({ equipo: "", audiencia: AUD, correos })).toThrow();
+    expect(() => crearVerificador({ equipo: "equipo-prueba", audiencia: "", correos })).toThrow();
+    expect(() =>
+      crearVerificador({ equipo: "equipo-prueba", audiencia: AUD, correos: " , " }),
+    ).toThrow();
   });
 });
