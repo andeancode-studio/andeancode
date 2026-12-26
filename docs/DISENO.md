@@ -32,8 +32,11 @@ uno.
 ## Letra
 
 Geologica para títulos y texto. Tamaños: `text-portada`, `text-titulo`, `text-subtitulo` y
-`text-entrada` (el párrafo que sigue al titular). El resto usa los de Tailwind. Títulos en negrita
-(700); subtítulos y botones en seminegrita (600).
+`text-entrada` (el párrafo que sigue al titular). El resto usa los de Tailwind.
+
+El peso es 600 en la portada, los títulos, los subtítulos y los botones. La portada y los títulos de
+sección llevan además un espaciado entre letras de -0,03em. Los dos valores ya vienen en
+`text-portada` y `text-titulo`: no agregue `font-bold`.
 
 ## Botones
 
