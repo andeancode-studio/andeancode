@@ -18,3 +18,15 @@ for (const [nombre, opciones] of [
     await page.close();
   });
 }
+
+test("sin JavaScript, «Menú» lleva al pie", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    baseURL: baseURL!,
+    viewport: { width: 360, height: 780 },
+  });
+  await page.goto("/");
+  await page.getByRole("banner").getByRole("link", { name: "Menú" }).click();
+  await expect(page.locator("#pie").getByRole("link", { name: "Servicios" })).toBeInViewport();
+  await page.close();
+});

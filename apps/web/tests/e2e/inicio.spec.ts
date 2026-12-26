@@ -16,6 +16,9 @@ test.beforeEach(async ({ page }) => {
 test("muestra la marca y lleva a los servicios con el teclado", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("banner").getByRole("link", { name: "AndeanCode" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Ver servicios" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(
@@ -29,7 +32,11 @@ for (const modo of ["light", "dark"] as const) {
     const papel = modo === "light" ? "rgb(242, 245, 240)" : "rgb(14, 29, 22)";
     await expect(page.locator("body")).toHaveCSS("background-color", papel);
     // La montaña es adorno. Con ella detrás, axe no sabe medir: ese contraste lo mide portada.spec.ts.
-    await page.addStyleTag({ content: "svg, canvas { display: none !important }" });
+    // Tampoco con el encabezado fijo: axe desplaza la página y lo mide sobre lo que quede debajo.
+    await page.addStyleTag({
+      content:
+        "svg, canvas { display: none !important } .encabezado { position: absolute !important }",
+    });
     const { violations, incomplete } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);
     expect(incomplete.filter(({ id }) => id === "color-contrast")).toEqual([]);
