@@ -1,0 +1,145 @@
+---
+import { correo, whatsapp } from "../datos/contacto";
+import Base from "../disenos/Base.astro";
+
+// Política de tratamiento de datos personales (Ley 1581 de 2012 y Decreto 1377 de 2013). Si cambia
+// lo que se recoge o para qué, se actualiza aquí y la fecha de vigencia (D-037).
+const vigencia = "10 de enero de 2027";
+const enlace =
+  "focus-visible:outline-foco underline decoration-1 underline-offset-4 hover:decoration-2 focus-visible:outline-3";
+---
+
+<Base
+  titulo="Política de tratamiento de datos | AndeanCode"
+  descripcion="Qué datos recogemos en la página de AndeanCode, para qué los usamos y cómo puede consultarlos, corregirlos o pedir que los borremos."
+>
+  <section class="fondo-noche">
+    <div class="max-w-pagina mx-auto px-5 pt-[clamp(5.5rem,16svh,10rem)] pb-12">
+      <h1 class="text-portada max-w-3xl">Política de tratamiento de datos</h1>
+      <p class="text-entrada text-tinta-suave mt-4 max-w-2xl text-pretty">
+        Qué datos recogemos, para qué los usamos y cómo puede consultarlos, corregirlos o pedir que
+        los borremos.
+      </p>
+    </div>
+  </section>
+
+  <div class="bg-papel-alto">
+    <article class="text-entrada mx-auto max-w-3xl px-5 py-12 [&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-subtitulo [&_h2]:font-semibold [&_li]:mt-2 [&_p+p]:mt-4 [&_p+ul]:mt-4 [&_ul]:list-disc [&_ul]:ps-6 [&_ul+p]:mt-4">
+      <p>Vigente desde el {vigencia}.</p>
+
+      <h2>Quién es el responsable</h2>
+      <p>
+        AndeanCode, estudio de páginas web de Antioquia, Colombia. Para cualquier tema de sus datos,
+        escríbanos a{" "}
+        <a class={enlace} href={`mailto:${correo}`}>
+          {correo}
+        </a>
+        {whatsapp && (
+          <>
+            {" "}
+            o por{" "}
+            <a class={enlace} href={whatsapp}>
+              WhatsApp
+            </a>
+          </>
+        )}
+        .
+      </p>
+
+      <h2>Qué datos recogemos</h2>
+      <ul>
+        <li>
+          <strong>Cuando nos escribe por el formulario:</strong> su nombre, el nombre de su negocio,
+          su correo o su WhatsApp, su municipio, el servicio que le interesa, su mensaje, la página
+          desde la que escribió y la fecha en que autorizó el tratamiento de sus datos.
+        </li>
+        <li>
+          <strong>Cuando abre una de nuestras demos con un enlace que le enviamos:</strong> el
+          código de ese enlace, la demo, la página que abrió y la fecha. Así sabemos que la vio, sin
+          saber nada más de usted.
+        </li>
+        <li>
+          <strong>Cuando toca un botón de WhatsApp:</strong> la página donde estaba y la fecha, para
+          saber qué botones se usan.
+        </li>
+      </ul>
+      <p>
+        No usamos cookies de seguimiento ni herramientas de publicidad o analítica de terceros. No
+        le pedimos datos sensibles, como su salud o su documento de identidad.
+      </p>
+
+      <h2>Para qué los usamos</h2>
+      <ul>
+        <li>Responder su mensaje y prepararle una propuesta.</li>
+        <li>Escribirle o llamarle por el medio que usted nos dio, sobre lo que nos preguntó.</li>
+        <li>Saber si vio la demo que le enviamos, para no insistirle sin razón.</li>
+        <li>Si llegamos a trabajar juntos, atender el proyecto y el mantenimiento de su página.</li>
+      </ul>
+      <p>
+        No vendemos, alquilamos ni compartimos sus datos con nadie para que le ofrezca otras cosas.
+      </p>
+
+      <h2>Cuándo le contactamos</h2>
+      <p>
+        Solo le escribimos o llamamos de lunes a viernes de 7 a. m. a 7 p. m. y los sábados de 8 a.
+        m. a 3 p. m. Nunca en domingos ni festivos.
+      </p>
+
+      <h2>Quién más los procesa</h2>
+      <p>
+        La página, la base de datos y la verificación que evita los envíos automáticos funcionan en
+        Cloudflare, que guarda los datos por encargo nuestro y puede tenerlos en servidores fuera de
+        Colombia. Cloudflare no los usa para sus propios fines. Al enviar el formulario usted
+        autoriza ese manejo.
+      </p>
+
+      <h2>Cuánto tiempo los guardamos</h2>
+      <p>
+        Mientras haga falta para atender su solicitud y, si trabajamos juntos, mientras dure la
+        relación comercial. Si nos pide borrarlos antes, los borramos, salvo lo que la ley nos
+        obligue a conservar.
+      </p>
+
+      <h2>Sus derechos</h2>
+      <p>Como titular de sus datos, usted puede en cualquier momento y sin costo:</p>
+      <ul>
+        <li>Conocer los datos que tenemos de usted, actualizarlos y corregirlos.</li>
+        <li>Pedir la prueba de la autorización que nos dio.</li>
+        <li>Preguntar para qué los hemos usado.</li>
+        <li>Revocar la autorización o pedir que borremos sus datos.</li>
+        <li>
+          Presentar una queja ante la Superintendencia de Industria y Comercio, después de haber
+          hecho su consulta o reclamo con nosotros.
+        </li>
+      </ul>
+
+      <h2>Cómo ejercerlos</h2>
+      <p>
+        Escríbanos a{" "}
+        <a class={enlace} href={`mailto:${correo}`}>
+          {correo}
+        </a>{" "}
+        con su nombre, el correo o el WhatsApp con el que nos escribió y lo que necesita.
+      </p>
+      <ul>
+        <li>
+          <strong>Consultas</strong> (qué datos tenemos y cómo los usamos): respondemos en máximo 10
+          días hábiles. Si no alcanzamos, le avisamos y respondemos en máximo 5 días hábiles más.
+        </li>
+        <li>
+          <strong>Reclamos</strong> (corregir, actualizar o borrar): respondemos en máximo 15 días
+          hábiles. Si no alcanzamos, le avisamos y respondemos en máximo 8 días hábiles más.
+        </li>
+      </ul>
+
+      <h2>Menores de edad</h2>
+      <p>Esta página es para negocios. No recogemos a sabiendas datos de menores de edad.</p>
+
+      <h2>Cambios a esta política</h2>
+      <p>
+        Si cambiamos lo que recogemos o para qué lo usamos, actualizamos esta página y su fecha de
+        vigencia antes de aplicar el cambio.
+      </p>
+    </article>
+  </div>
+</Base>

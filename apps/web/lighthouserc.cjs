@@ -16,7 +16,7 @@ module.exports = {
         formFactor: "mobile",
         throttlingMethod: "simulate",
         throttling: { cpuSlowdownMultiplier: 4, rttMs: 150, throughputKbps: 1638.4 },
-        // La página lleva noindex hasta el 10 de enero. W6 quita esta excepción.
+        // Sin PUBLIC_SITIO la página lleva noindex (D-037), y así se construye aquí.
         skipAudits: ["is-crawlable"],
       },
     },
