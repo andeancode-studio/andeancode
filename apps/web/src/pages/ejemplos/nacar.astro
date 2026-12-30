@@ -1,0 +1,507 @@
+---
+// Ficha de Nácar: un implante que se arma, las cuotas que se comparan y la solicitud de cita. Todo lo que se
+// toca funciona con casillas y botones de opción, sin JavaScript.
+import { Image } from "astro:assets";
+import Celular from "../../ejemplos/Celular.astro";
+import { ejemplos } from "../../ejemplos/datos";
+import Ficha from "../../ejemplos/Ficha.astro";
+import corona from "../../imagenes/ejemplos/corona.webp";
+import modelo from "../../imagenes/ejemplos/modelo-implante.webp";
+import pilar from "../../imagenes/ejemplos/pilar.webp";
+import raiz from "../../imagenes/ejemplos/raiz.webp";
+
+const nacar = ejemplos.nacar;
+const dientes = [1, 2, 3];
+// Lo que pesa cada cuota frente a la de 3 meses, con la tasa de referencia que usa la demo.
+const plazos = [
+  { meses: 3, alto: 1 },
+  { meses: 6, alto: 0.512 },
+  { meses: 12, alto: 0.269 },
+  { meses: 18, alto: 0.188 },
+];
+---
+
+<Ficha ejemplo={nacar}>
+  <section class="abre oscura">
+    <div class="escena max-w-pagina mx-auto px-5">
+      <div class="dicho">
+        <h1 class="dice">{nacar.titular}</h1>
+        <p class="text-entrada">{nacar.entrada}</p>
+      </div>
+      <div class="arma">
+        <input class="sr-only" type="checkbox" id="armar" />
+        <div class="implante">
+          <img class="corona" src={corona.src} width="270" height="244" alt="" />
+          <span>Corona</span>
+          <img class="pilar" src={pilar.src} width="170" height="238" alt="" />
+          <span>Pilar</span>
+          <img class="raiz" src={raiz.src} width="182" height="460" alt="" />
+          <span>Raíz</span>
+        </div>
+        <label for="armar">Armar el implante</label>
+      </div>
+      <Celular ejemplo={nacar} />
+    </div>
+  </section>
+
+  <section class="modelo">
+    <Image
+      src={modelo}
+      alt="Modelo de un implante dental: la corona blanca, el pilar y la raíz de metal."
+      format="avif"
+      quality={55}
+      loading="lazy"
+    />
+    <div class="px-5">
+      <h2 class="dice">Un implante se entiende cuando se arma</h2>
+      <p class="parrafo">
+        Raíz, pilar y corona. Lo que se explica con las manos en cada consulta, aquí se ve antes de
+        llegar.
+      </p>
+    </div>
+  </section>
+
+  <section class="cuentas oscura">
+    <div class="max-w-pagina mx-auto px-5">
+      <div class="explica">
+        <h2 class="dice">Las cuentas las hace el paciente</h2>
+        <p class="parrafo">
+          Cambia el número de dientes y ve desde cuánto sale, también en cuotas. Al consultorio
+          llega a hablar de su caso.
+        </p>
+      </div>
+      <fieldset class="dientes">
+        <legend>¿Cuántos dientes?</legend>
+        {dientes.map((n) => (
+          <>
+            <input class="sr-only" type="radio" name="dientes" id={`d${n}`} checked={n === 2} />
+            <label for={`d${n}`}>
+              <img src={corona.src} width="270" height="244" alt="" loading="lazy" />
+              {n}
+            </label>
+          </>
+        ))}
+      </fieldset>
+      <fieldset class="plazos">
+        <legend>¿En cuántos meses?</legend>
+        {plazos.map(({ meses, alto }) => (
+          <>
+            <input
+              class="sr-only"
+              type="radio"
+              name="meses"
+              id={`m${meses}`}
+              checked={meses === 12}
+            />
+            <label for={`m${meses}`} style={`--alto: ${alto}`}>
+              <i />
+              <span>
+                {meses}
+                <span class="sr-only"> meses</span>
+              </span>
+            </label>
+          </>
+        ))}
+      </fieldset>
+      <p class="nota">En la página de Nácar cada barra es un valor en pesos.</p>
+    </div>
+  </section>
+
+  <section class="cita">
+    <div class="max-w-pagina mx-auto px-5">
+      <div>
+        <h2 class="dice">La solicitud llega con día y hora</h2>
+        <p class="parrafo">
+          El mensaje dice el tratamiento y el horario que escogió, y el consultorio la confirma. La
+          página no pregunta nada de salud: eso se habla en persona.
+        </p>
+      </div>
+      <div class="mensaje">
+        <p>Hola, Nácar, estudio dental. Soy Ana y me gustaría agendar una cita.</p>
+        <p>
+          Tratamiento de interés: <b>Implante dental</b>
+          <br />
+          Horario elegido: <b>sábado 2 de enero, 9:00&nbsp;a.&nbsp;m.</b>
+        </p>
+        <p>¿Me confirman si está disponible? Gracias.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tambien">
+    <div class="max-w-pagina mx-auto px-5">
+      <h2 class="dice">¿A usted también lo comparan antes de escogerlo?</h2>
+      <p>Le pasa al abogado, al veterinario y a la academia. Quien explica bien lleva ventaja.</p>
+    </div>
+  </section>
+</Ficha>
+
+<style>
+  /* ---------- El implante, en piezas ---------- */
+  .escena {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 2.25rem 1rem;
+    align-items: stretch;
+    justify-content: space-between;
+    padding-block: 6.5rem 3.5rem;
+  }
+
+  .dicho {
+    grid-column: 1 / -1;
+  }
+
+  .escena > :global(.celular) {
+    --w: min(14.5rem, 60vw);
+    align-self: start;
+  }
+
+  /* --k es la escala de las piezas, --hueco el espacio entre ellas y --junta vale 1 cuando está armado. */
+  .arma {
+    --k: 0.33;
+    --hueco: 2.25rem;
+    --junta: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .arma:has(input:checked) {
+    --junta: 1;
+  }
+
+  .implante {
+    display: grid;
+    justify-items: center;
+  }
+
+  .implante img {
+    position: relative;
+    width: calc(var(--ancho) * var(--k));
+    height: auto;
+    filter: brightness(1.2);
+    transition: translate 500ms var(--ease-viaje);
+  }
+
+  .implante .corona {
+    --ancho: 270px;
+    z-index: 2;
+    translate: 0 calc(var(--junta) * (var(--hueco) + 74px * var(--k)));
+  }
+
+  .implante .pilar {
+    --ancho: 170px;
+    z-index: 1;
+    translate: 0 calc(var(--junta) * -74px * var(--k));
+  }
+
+  .implante .raiz {
+    --ancho: 182px;
+    translate: 0 calc(var(--junta) * (var(--hueco) * -1 - 90px * var(--k)));
+  }
+
+  .implante span {
+    display: grid;
+    place-items: center;
+    height: var(--hueco);
+    font-size: 1.0625rem;
+    transition: opacity var(--duracion-rapida);
+  }
+
+  .arma:has(input:checked) span {
+    opacity: 0;
+  }
+
+  .arma label {
+    display: grid;
+    place-items: center;
+    max-width: 7.5rem;
+    min-height: 3rem;
+    padding: 0.5rem 0.75rem;
+    border: 1.5px solid;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-wrap: balance;
+    cursor: pointer;
+  }
+
+  .arma input:checked ~ label {
+    color: var(--boton-letra);
+    background: var(--piso);
+  }
+
+  .arma input:focus-visible ~ label {
+    outline: 3px solid var(--boton);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 23.5rem) {
+    .arma {
+      --k: 0.28;
+    }
+
+    .arma label {
+      max-width: 6.25rem;
+      padding-inline: 0.5rem;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .escena {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      gap: 4.5rem;
+      align-items: center;
+      min-height: min(56rem, 100svh);
+      padding-block: 6.5rem 3rem;
+    }
+
+    .dicho {
+      grid-column: auto;
+    }
+
+    .dicho h1 {
+      font-size: clamp(3.25rem, 1.5rem + 4vw, 5.25rem);
+    }
+
+    .arma {
+      --k: 0.44;
+      --hueco: 2.5rem;
+    }
+
+    .arma label {
+      max-width: none;
+      padding-inline: 1.25rem;
+    }
+
+    .escena > :global(.celular) {
+      --w: clamp(14.75rem, (100svh - 10rem) / 2.144, 19rem);
+      align-self: center;
+    }
+  }
+
+  /* ---------- El modelo: la foto grande, y el texto sobre la mesa blanca ---------- */
+  .modelo img {
+    width: 100%;
+    height: 21rem;
+    object-fit: cover;
+    object-position: 49% 60%;
+  }
+
+  .modelo > div {
+    padding-block: 2rem var(--aire);
+  }
+
+  @media (min-width: 60rem) {
+    .modelo {
+      display: grid;
+      grid-template-columns: 58% 1fr;
+      align-items: end;
+    }
+
+    .modelo img {
+      height: 40rem;
+    }
+
+    .modelo > div {
+      max-width: 32rem;
+      padding: 0 1.25rem var(--aire) 4rem;
+    }
+  }
+
+  /* ---------- Las cuentas ---------- */
+  .cuentas {
+    padding-block: var(--aire);
+    background: var(--claro);
+  }
+
+  .cuentas > div {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .cuentas fieldset {
+    display: flex;
+    min-width: 0;
+  }
+
+  .cuentas legend {
+    margin-bottom: 0.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .cuentas label {
+    font: var(--letra);
+    font-size: 2rem;
+    cursor: pointer;
+  }
+
+  .cuentas input:focus-visible + label {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 4px;
+    border-radius: 0.5rem;
+  }
+
+  .dientes {
+    gap: 0.75rem;
+  }
+
+  .dientes label {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: center;
+    width: 5.5rem;
+  }
+
+  .dientes img {
+    width: 100%;
+    height: auto;
+    transition: opacity var(--duracion-media);
+  }
+
+  /* Se encienden los dientes escogidos: se apagan los que vienen después del marcado. */
+  .dientes input:checked + label ~ label img {
+    opacity: 0.25;
+  }
+
+  .plazos {
+    gap: clamp(0.75rem, 3vw, 1.5rem);
+  }
+
+  .plazos label {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    max-width: 7rem;
+    height: 17rem;
+    text-align: center;
+  }
+
+  /* La barra crece con el número de dientes. */
+  .plazos i {
+    --dientes: 2;
+    height: calc(100% * var(--alto) * var(--dientes) / 3);
+    margin-bottom: 0.5rem;
+    border-radius: 0.375rem 0.375rem 0 0;
+    background: #f7f4ef4d;
+    transition: height var(--duracion-media) var(--ease-suave);
+  }
+
+  .cuentas:has(#d1:checked) .plazos i {
+    --dientes: 1;
+  }
+
+  .cuentas:has(#d3:checked) .plazos i {
+    --dientes: 3;
+  }
+
+  .plazos input:checked + label i {
+    background: var(--boton);
+  }
+
+  .cuentas input:checked + label {
+    text-decoration: underline 3px var(--boton);
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 60rem) {
+    .cuentas > div {
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.5rem 6rem;
+    }
+
+    .plazos {
+      grid-area: 1 / 2 / 3;
+    }
+
+    .plazos label {
+      max-width: none;
+      height: 24rem;
+      font-size: 2.5rem;
+    }
+
+    .dientes {
+      align-self: end;
+    }
+
+    .dientes label {
+      width: 7rem;
+      font-size: 2.5rem;
+    }
+
+    .nota {
+      grid-column: 2;
+    }
+  }
+
+  /* ---------- La solicitud ---------- */
+  .cita {
+    padding-block: var(--aire);
+  }
+
+  .cita > div {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .mensaje {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 34rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+    background: #fff;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    box-shadow: 0 1rem 2.5rem -1.25rem #14242e66;
+  }
+
+  .mensaje b {
+    font-weight: 600;
+  }
+
+  @media (min-width: 60rem) {
+    .cita > div {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .mensaje {
+      order: -1;
+      padding: 2rem 2.25rem;
+      font-size: 1.375rem;
+    }
+  }
+
+  /* ---------- ¿A usted también…?: solo letra, muy grande ---------- */
+  .tambien {
+    padding-block: var(--aire);
+    color: var(--boton-letra);
+    background: var(--boton);
+  }
+
+  .tambien h2 {
+    font-size: clamp(2.5rem, 1rem + 6.4vw, 7rem);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+
+  @media (min-width: 60rem) {
+    .tambien p {
+      margin: 2.5rem 0 0 auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .implante img,
+    .plazos i {
+      transition: none;
+    }
+  }
+</style>
