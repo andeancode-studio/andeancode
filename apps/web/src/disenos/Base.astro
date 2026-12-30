@@ -8,9 +8,11 @@ import "../estilos/global.css";
 interface Props {
   titulo: string;
   descripcion: string;
+  /** El encabezado lleva fondo desde el principio: las fichas de los ejemplos no empiezan en noche. */
+  solido?: boolean;
 }
 
-const { titulo, descripcion } = Astro.props;
+const { titulo, descripcion, solido } = Astro.props;
 ---
 
 <!doctype html>
@@ -29,7 +31,7 @@ const { titulo, descripcion } = Astro.props;
     <meta name="robots" content="noindex" />
   </head>
   <body>
-    <Encabezado />
+    <Encabezado solido={solido} />
     <main>
       <slot />
     </main>

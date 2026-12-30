@@ -4,9 +4,15 @@ import { whatsapp } from "../datos/contacto";
 import { secciones } from "../datos/secciones";
 import IconoMenu from "./IconoMenu.astro";
 import Logo from "./Logo.astro";
+
+interface Props {
+  solido?: boolean | undefined;
+}
+
+const { solido } = Astro.props;
 ---
 
-<header class="encabezado">
+<header class="encabezado" data-solido={solido}>
   <div class="max-w-pagina mx-auto flex flex-wrap items-center gap-x-2 px-5 py-3 lg:gap-x-6">
     <a
       href="/"
@@ -82,6 +88,11 @@ import Logo from "./Logo.astro";
   }
 
   .encabezado[data-vidrio]::before {
+    opacity: 1;
+  }
+
+  .encabezado[data-solido]::before {
+    background: var(--color-noche);
     opacity: 1;
   }
 

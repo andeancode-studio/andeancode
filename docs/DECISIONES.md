@@ -359,7 +359,8 @@ Decidido en el bloque W3 (Samuel) el 30 de diciembre de 2026. La D-037 está res
    siendo los de AndeanCode, y el resto del inicio sí cambia.
 4. **En las fichas el encabezado lleva fondo sólido**, para leerse sobre las fotos.
 5. **Los colores y las letras de cada demo viven fuera de los tokens**, en `apps/web/src/ejemplos/negocios.css`.
-   Solo se usan en las piezas de ese negocio. Es la única excepción a la regla de los tokens.
+   Solo se usan en las piezas de ese negocio. Los tamaños de sus titulares viven en cada ficha. Es la única
+   excepción a la regla de los tokens.
 
 **Lo que se afirma se puede comprobar:**
 

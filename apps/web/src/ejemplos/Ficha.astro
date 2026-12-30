@@ -1,0 +1,199 @@
+---
+// Lo que comparten las tres fichas: el encabezado sólido, el cierre para escribirnos y los datos de apoyo. La
+// composición de cada una vive en su página.
+import Boton from "@andeancode/ui/Boton.svelte";
+import { correo, whatsapp } from "../datos/contacto";
+import Base from "../disenos/Base.astro";
+import { enOrden, type Ejemplo } from "./datos";
+import "./negocios.css";
+import "./viaje.css";
+
+interface Props {
+  ejemplo: Ejemplo;
+}
+
+const { ejemplo } = Astro.props;
+const { id, nombre, url, cierre, medida, fotos } = ejemplo;
+const asunto = `Quiero una página como la de ${nombre}`;
+const escribir = whatsapp
+  ? `${whatsapp}?text=${encodeURIComponent(cierre.mensaje)}`
+  : `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cierre.mensaje)}`;
+---
+
+<Base titulo={`${ejemplo.pestana} | AndeanCode`} descripcion={ejemplo.entrada} solido>
+  <div class:list={["ficha", id]}>
+    <slot />
+    <section class="cierre oscura">
+      <slot name="foto" />
+      <div class="max-w-pagina mx-auto px-5">
+        <div class="invitacion">
+          <h2 class="dice">{cierre.titulo}</h2>
+          <p class="text-entrada">{cierre.texto}</p>
+          <div class="acciones">
+            <Boton papel="dorado" magnetico href={escribir}>
+              {whatsapp ? "Escribir por WhatsApp" : "Escribirnos por correo"}
+            </Boton>
+            <Boton papel="texto" href={url}>
+              Abrir la página de {nombre}
+            </Boton>
+          </div>
+          <p>
+            Le contestamos nosotros mismos, los que hacemos las páginas. Nuestro correo es{" "}
+            <span class="wrap-anywhere">{correo}</span>
+          </p>
+        </div>
+      </div>
+    </section>
+    <aside class="apoyo" aria-label={`Datos de la página de ${nombre}`}>
+      <dl class="max-w-pagina mx-auto px-5">
+        {medida && (
+          <div>
+            <dt>Velocidad</dt>
+            <dd>
+              Lo principal aparece en 1,4 segundos en un celular de gama media con internet lento.
+              <small>
+                Es la mediana de tres páginas del sitio en PageSpeed Insights, de Google, medida el{" "}
+                {medida}.
+              </small>
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt>Fotos</dt>
+          <dd>{fotos}</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+  <nav class="otras fondo-noche" aria-label="Otros ejemplos">
+    <div class="max-w-pagina mx-auto flex flex-wrap gap-x-8 gap-y-1 px-5 py-5">
+      {enOrden
+        .filter((otro) => otro.id !== id)
+        .map((otro) => (
+          <Boton papel="texto" href={`/ejemplos/${otro.id}/`}>
+            {otro.enlace}
+          </Boton>
+        ))}
+    </div>
+  </nav>
+</Base>
+
+<style is:global>
+  /* Tamaños y espacios comunes. Cada ficha acomoda el resto a su manera. */
+  .ficha {
+    --aire: clamp(3.5rem, 2.5rem + 5vw, 7rem);
+    overflow: clip;
+  }
+
+  .ficha h1 {
+    font-size: clamp(2.25rem, 1.2rem + 4.2vw, 4.25rem);
+  }
+
+  .ficha h2 {
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  }
+
+  .ficha .abre {
+    position: relative;
+    overflow: clip;
+  }
+
+  .ficha .abre .text-entrada {
+    max-width: 32em;
+    margin-top: 1.125rem;
+  }
+
+  .ficha .celular {
+    view-transition-name: celular;
+  }
+
+  .ficha .abrir > span {
+    view-transition-name: abrir;
+  }
+
+  .ficha p {
+    text-wrap: pretty;
+  }
+
+  .ficha .parrafo {
+    max-width: 32em;
+    margin-top: 1rem;
+    font-size: 1.125rem;
+  }
+
+  .ficha .aclara {
+    max-width: 36em;
+    margin-top: 1rem;
+    color: var(--color-tinta-suave);
+  }
+
+  /* «¿Usted también…?»: lo que le habla al dueño de otro negocio. Por eso va grande y antes del cierre. */
+  .ficha .tambien h2 {
+    font-size: clamp(2.25rem, 1.2rem + 4.6vw, 5rem);
+  }
+
+  .ficha .tambien p {
+    max-width: 26em;
+    margin-top: 1.25rem;
+    font-size: clamp(1.25rem, 1rem + 1.1vw, 1.75rem);
+    line-height: 1.4;
+  }
+
+  .cierre {
+    padding-block: var(--aire);
+  }
+
+  .cierre h2 {
+    max-width: 15em;
+    font-size: clamp(2rem, 1.2rem + 3.2vw, 3.75rem);
+  }
+
+  .cierre .text-entrada {
+    max-width: 30em;
+    margin-top: 1.25rem;
+  }
+
+  .cierre .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    margin-block: 1.75rem 1.25rem;
+  }
+
+  .cierre .acciones .cuerpo {
+    min-height: 3.5rem;
+    font-size: 1.125rem;
+  }
+
+  .apoyo dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 4rem;
+    padding-block: 2rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .apoyo dl > div {
+    flex: 1 1 18rem;
+    max-width: 34rem;
+  }
+
+  .apoyo dt {
+    font-weight: 600;
+  }
+
+  .apoyo small {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--color-tinta-suave);
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 60rem) {
+    .ficha .celular {
+      --w: clamp(15.5rem, 38svh, 19rem);
+    }
+  }
+</style>
