@@ -34,6 +34,12 @@ export const ACTIVIDADES_TEXTO: Record<string, string> = {
   cambio_etapa: "Cambio de etapa",
 };
 
+export const DEMOS_TEXTO: Record<string, string> = {
+  musgo: "Musgo",
+  nacar: "Nácar",
+  formon: "Formón",
+};
+
 /** Estilos comunes de formularios, con los tokens de la marca. */
 export const CAMPO =
   "mt-1 block w-full rounded-boton border border-tinta-suave bg-papel-alto px-3 py-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-arcilla";

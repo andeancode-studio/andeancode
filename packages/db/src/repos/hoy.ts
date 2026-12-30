@@ -1,6 +1,7 @@
 import { and, asc, count, desc, eq, gte, isNotNull, lt, max, notInArray } from "drizzle-orm";
 import type { Base } from "../conexion.ts";
 import { empresas, enlacesDemo, eventos, solicitudes } from "../esquema/index.ts";
+import { visitaQueCuenta } from "./enlaces.ts";
 
 const LIMITE = 20;
 
@@ -58,7 +59,7 @@ export async function consultarHoy(base: Base, { finDelDia, visitasDesde }: Filt
       .from(eventos)
       .innerJoin(enlacesDemo, eq(enlacesDemo.codigo, eventos.ref))
       .innerJoin(empresas, eq(empresas.id, enlacesDemo.empresaId))
-      .where(and(eq(eventos.tipo, "visita_demo"), gte(eventos.ocurridoEn, visitasDesde)))
+      .where(and(visitaQueCuenta, gte(eventos.ocurridoEn, visitasDesde)))
       .groupBy(empresas.id)
       .orderBy(desc(max(eventos.ocurridoEn)))
       .limit(LIMITE),

@@ -56,6 +56,8 @@ días después de publicar, pagos 50/30/20 y 2 rondas de ajustes.
 
 ## D-010. Planes de mantenimiento
 
+Reemplazada por D-036.
+
 **Esencial:** responde al siguiente día hábil. **Prioritario:** responde el mismo día.
 
 ## D-011. Precios base
@@ -223,6 +225,90 @@ Decidido en la revisión del bloque 0 (Samuel).
 - **Un WhatsApp con +57 debe ser un celular**: 10 dígitos que empiezan por 3, igual que en el panel
   (D-029). Los números extranjeros con `+` se siguen aceptando.
 - El error de un correo de más de 254 caracteres sale en español.
+
+## D-031. Enlaces `?r=` a las demos
+
+Decidido en el bloque P5.
+
+- **El código se arma solo**, con el nombre del negocio recortado a 24 caracteres y un sufijo de 4
+  al azar sin letras confusas (`cafe-de-prueba-x7k2`). No lleva nombres de personas. Si choca con
+  uno existente, se prueba otro.
+- **Cada enlace es para una demo** y se crea desde la ficha de la empresa, que muestra la dirección
+  para copiar, las visitas y la última.
+- **Un enlace se desactiva, no se borra**: si se reenvió a otra persona, las visitas que lleguen
+  después ya no cuentan para la empresa, ni en la ficha ni en Hoy.
+- **Las direcciones de las demos viven en `packages/dominio`** y cambian cuando haya dominio propio.
+- **Cada demo envía la señal desde su propio repositorio**, con el fragmento de `docs/CONTRATO.md`.
+
+## D-032. Sistema de diseño «Relieve»
+
+Decidido en el bloque W1 (Samuel). Reemplaza los valores provisionales de los tokens. La guía de uso
+está en [DISENO.md](DISENO.md).
+
+- **Colores de montaña:** verdes, papel claro y oro. Los nombres que ya usaba el panel no cambian.
+  El oro sobre fondo claro tiene contraste 2,0: ahí solo es adorno, o fondo con letra oscura.
+- **Una sola letra, Geologica**, recortada al español y servida desde el repositorio (14 KB, licencia
+  OFL). No se llama a Google Fonts. Una letra de respaldo con medidas parecidas reduce el salto
+  del texto al cargar.
+- **El modo oscuro va en un archivo aparte.** La página lo activa y sigue al dispositivo, sin botón.
+  El panel activa el modo oscuro y la letra cuando Juan Camilo quiera, con una línea para cada uno.
+  Mientras tanto, sus títulos dejan de ser Georgia y usan la letra del sistema.
+- **Cuatro papeles de botón** que sirven como enlace y como `<button>`: principal, dorado, contorno y
+  texto.
+- **Efecto magnético solo en la acción principal**, con mouse y con el dedo. Son unas 40 líneas propias,
+  sin dependencias. Con movimiento reducido no se activa, y sin JavaScript el enlace funciona igual.
+- **El botón de WhatsApp aparece solo si hay número** en `PUBLIC_WHATSAPP` (D-012).
+- **El logo es el que ya usan las demos.** No se cambia su forma; en el favicon solo se engruesa el
+  trazo.
+
+## D-033. Portada: canvas para el movimiento y SVG para la montaña quieta
+
+Decidido en el bloque W2 (Samuel). Precisa D-002, que pedía el trazo solo en SVG. Sigue sin 3D.
+
+- **El canvas dibuja el movimiento.** Se midió la misma escena con las dos técnicas y la CPU frenada 4 y
+  6 veces: el canvas ocupa entre 17 y 40 % del hilo principal y el SVG entre 57 y 94 %. El SVG obliga
+  al navegador a leer de nuevo 16 trazos en cada cuadro.
+- **El SVG muestra la montaña terminada** sin JavaScript, con movimiento reducido o si el canvas falla.
+  Se genera al construir la página, así que no se dibuja a mano.
+- **Una sola montaña.** Los dos usan las mismas curvas (`relieve.ts`) y la misma caja de CSS, para que
+  nunca se vean distintos.
+- **Sin GSAP.** Pesa 46 KB comprimido con ScrollTrigger y las curvas habría que calcularlas igual.
+- **La portada retiene la pantalla 0,85 alturas como máximo**, y nada si el texto no cabe completo:
+  celular acostado, pantallas muy bajas o letra muy grande.
+- **La entrada se ve una sola vez.** Al volver con «Atrás» la montaña ya está terminada. Se sabe por el
+  tipo de navegación, sin guardar nada en el navegador.
+- **En celulares lentos baja la nitidez, no el movimiento.** Si varios cuadros seguidos se demoran, el
+  canvas usa menos píxeles y menos puntos.
+- **Las páginas de la montaña son capturas de las demos, sin precios.** Cada pantalla descarga solo las
+  suyas: de celular en vertical y de computador en horizontal.
+
+## D-034. Suprimir a una persona o una solicitud sola
+
+Decidido tras la revisión de P4 (Samuel), antes de guardar datos reales (Ley 1581).
+
+- **Una persona se suprime desde su contacto** sin borrar la empresa. Se borran el contacto y las
+  solicitudes con su mismo correo o WhatsApp que son de esa empresa o que nadie ha convertido, y sus
+  datos salen de la auditoría. La ficha muestra esas solicitudes antes de confirmar, por si un
+  número es compartido.
+- **Lo que tenga en otras empresas no se toca**: la ficha avisa cuántos contactos o solicitudes de
+  otras empresas tienen su mismo correo o WhatsApp, para revisarlos allá.
+- **Una solicitud se suprime desde su página**, convertida o no. Si ya se convirtió, la empresa y su
+  contacto se quedan y la empresa pierde la referencia a su origen.
+- **Se confirma escribiendo el nombre de la persona**, como la supresión de la empresa (D-028).
+- **Las actividades no se tocan**: son notas del equipo y pueden nombrar a la persona. Si el titular
+  pide borrarlo todo, se suprime la empresa.
+
+## D-035. Lista de correos que pueden entrar al panel
+
+Decidido tras la revisión de P3 (Samuel), antes de publicar.
+
+- **La segunda cerradura también revisa el correo.** Además del token de Access, el panel exige que
+  el correo esté en `ACCESS_CORREOS`. Si la política de Access queda mal configurada, un extraño
+  recibe 403 y no se da de alta como socio.
+- **La lista vive en un secreto de Cloudflare**, no en el repositorio (D-006). Sin la lista, el
+  panel no deja entrar a nadie.
+- Para sumar o quitar a alguien se cambia el secreto; `socios.activo` sigue sirviendo para bloquear
+  a alguien sin tocarlo.
 
 ## D-036. Página a precio fijo y planes de mantenimiento
 

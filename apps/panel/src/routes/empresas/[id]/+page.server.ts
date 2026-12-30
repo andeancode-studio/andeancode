@@ -1,13 +1,16 @@
 import { error, fail, redirect } from "@sveltejs/kit";
 import { obtenerBase } from "#lib/server/base.ts";
 import {
+  apagarEnlace,
   cambiarEtapa,
   editarEmpresa,
   fichaEmpresa,
   fijarProximoPaso,
   nuevaActividad,
   nuevoContacto,
+  nuevoEnlace,
   suprimir,
+  suprimirPersona,
   type Resultado,
 } from "#lib/server/servicios/crm.ts";
 import type { Actions, PageServerLoad } from "./$types";
@@ -46,6 +49,9 @@ export const actions: Actions = {
   proximo: accion("proximo", fijarProximoPaso, "Próximo paso guardado."),
   contacto: accion("contacto", nuevoContacto, "Contacto agregado."),
   actividad: accion("actividad", nuevaActividad, "Actividad registrada."),
+  enlace: accion("enlace", nuevoEnlace, "Enlace creado. Cópielo y envíelo al prospecto."),
+  apagar: accion("enlace", apagarEnlace, "Enlace desactivado."),
+  persona: accion("persona", suprimirPersona, "Se suprimieron los datos de la persona."),
   suprimir: async ({ request, params, locals }) => {
     const resultado = await suprimir(
       obtenerBase(),

@@ -1,0 +1,217 @@
+---
+import Boton from "@andeancode/ui/Boton.svelte";
+import { whatsapp } from "../datos/contacto";
+import { secciones } from "../datos/secciones";
+import Montana from "../portada/Montana.astro";
+import Muro from "../portada/Muro.astro";
+
+// «Ver ejemplos» cuando exista esa sección (W3). Mientras tanto, «Ver servicios».
+const siguiente =
+  secciones.find(({ id }) => id === "ejemplos") ?? secciones.find(({ id }) => id === "servicios")!;
+---
+
+{/* Corre antes de pintar. `data-montana` esconde el SVG solo si el canvas lo va a reemplazar:
+    «entra» (se va a dibujar), «lista» (al volver con «Atrás», sin entrada) y «viva» (el canvas ya está). */}
+<script is:inline>
+  (() => {
+    const { dataset } = document.documentElement;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const [visita] = performance.getEntriesByType("navigation");
+    dataset.montana = visita && visita.type === "back_forward" ? "lista" : "entra";
+    // Si el canvas no llega, vuelve la montaña quieta.
+    setTimeout(() => {
+      if (dataset.montana === "viva") return;
+      delete dataset.montana;
+      delete document.querySelector(".portada").dataset.retiene;
+    }, 4000);
+  })();
+</script>
+<section class="portada fondo-noche">
+  <div class="fondo">
+    <Muro />
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="escena">
+    <div class="texto">
+      <h1 class="text-portada">Una página web que se parece a su negocio</h1>
+      <p class="text-entrada text-tinta-suave mt-[clamp(0.75rem,2svh,1rem)] mb-[clamp(1.125rem,3svh,1.5rem)] text-pretty">
+        La hacemos con sus fotos, sus colores y su manera de atender. Sus clientes ven qué ofrece y
+        pueden escribirle ahí mismo. Vivimos y trabajamos en el Oriente antioqueño.
+      </p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+        {whatsapp && (
+          <Boton papel="dorado" magnetico href={whatsapp}>
+            Escribir por WhatsApp
+          </Boton>
+        )}
+        <Boton
+          papel={whatsapp ? "texto" : "dorado"}
+          magnetico={!whatsapp}
+          href={`#${siguiente.id}`}
+        >
+          Ver {siguiente.nombre.toLowerCase()}
+        </Boton>
+      </div>
+    </div>
+    <div class="campo">
+      <div class="montana">
+        <Montana />
+      </div>
+    </div>
+  </div>
+</section>
+{/* La portada retiene la pantalla solo si el texto cabe completo. Va aquí, y no en portada.ts, para que
+    la página tenga su alto final antes de que el navegador recupere el lugar al volver. */}
+<script is:inline>
+  (() => {
+    const portada = document.querySelector(".portada");
+    const escena = portada.querySelector(".escena");
+    const cabe = escena.offsetHeight <= parseFloat(getComputedStyle(escena).minHeight) + 1;
+    if (document.documentElement.dataset.montana && cabe && CSS.supports("overflow", "clip"))
+      portada.dataset.retiene = "";
+  })();
+</script>
+<script>
+  import "../portada/portada.ts";
+</script>
+
+<style>
+  .portada {
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* 0,85 alturas de retención: lo aprobado en D-033. */
+  .portada[data-retiene] {
+    min-height: 185vh;
+    min-height: 185svh;
+  }
+
+  .fondo {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* El texto sigue su camino con la página; solo la montaña se queda. */
+  .portada[data-retiene] .fondo {
+    position: sticky;
+    inset: 0 auto auto;
+    height: 100vh;
+    height: 100svh;
+    margin-bottom: -100vh;
+    margin-bottom: -100svh;
+  }
+
+  /* lvh: alcanza también cuando la barra del navegador del celular se esconde, sin cambiar de tamaño. */
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+    width: 100%;
+    height: max(100%, 100vh);
+    height: max(100%, 100lvh);
+  }
+
+  .escena {
+    position: relative;
+    display: grid;
+    grid-template: auto minmax(9rem, 1fr) / minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .texto {
+    position: relative;
+    z-index: 1;
+    padding: clamp(4.25rem, 11svh, 8rem) 1.25rem 0.5rem;
+  }
+
+  /* Si el teclado vuelve al texto, se ve aunque la montaña lo haya desvanecido. */
+  .texto:focus-within {
+    opacity: 1 !important;
+  }
+
+  .texto p {
+    max-width: 36rem;
+  }
+
+  /* La montaña llena lo que queda debajo del texto, sin tocarlo. */
+  .campo {
+    container-type: size;
+  }
+
+  .montana {
+    --abajo: max(24cqh, 3rem);
+    --paso: 46;
+    --trazo: 14;
+    position: absolute;
+    bottom: 16svh;
+    left: 50%;
+    width: 60vw;
+    aspect-ratio: 1000 / 560;
+    translate: -50%;
+  }
+
+  @supports (width: 1cqh) {
+    .campo {
+      position: relative;
+    }
+
+    .montana {
+      bottom: var(--abajo);
+      width: min(92cqw, (100cqh - var(--abajo) - 0.5rem) / 0.56, 40rem);
+    }
+  }
+
+  @media (min-width: 48rem) and (orientation: landscape) {
+    .escena {
+      display: block;
+    }
+
+    .texto {
+      width: 100%;
+      max-width: var(--container-pagina);
+      margin-inline: auto;
+      padding-block: clamp(5.5rem, 15svh, 14rem) 5rem;
+    }
+
+    .texto h1 {
+      max-width: 9.6em;
+    }
+
+    .texto p {
+      max-width: min(42vw, 30rem);
+    }
+
+    .campo {
+      container-type: normal;
+      position: absolute;
+      inset: 0;
+    }
+
+    .montana {
+      --ancho: min(47vw, 98svh, 62rem);
+      --paso: 27;
+      --trazo: 10;
+      /* Si el texto es más alto que la pantalla, la montaña baja lo mismo para no quedar debajo. */
+      top: calc(min(90svh - var(--ancho) * 0.56, 24svh + 4.75rem) + 100% - 100svh);
+      right: max(3.5vw, (100vw - 102rem) / 2);
+      bottom: auto;
+      left: auto;
+      width: var(--ancho);
+      translate: none;
+    }
+  }
+
+  :global([data-montana="entra"]) .montana :global(svg),
+  :global([data-montana="viva"]) .montana :global(svg) {
+    display: none;
+  }
+
+  :global([data-montana="viva"]) canvas {
+    display: block;
+  }
+</style>

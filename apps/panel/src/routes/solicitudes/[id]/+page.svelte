@@ -3,6 +3,7 @@
   import {
     BOTON,
     BOTON_SECUNDARIO,
+    CAMPO,
     ENLACE,
     ESTADOS_TEXTO,
     SERVICIOS_TEXTO,
@@ -10,6 +11,11 @@
 
   let { data, form } = $props();
   const solicitud = $derived(data.solicitud);
+  const errorSupresion = $derived(
+    form && "suprimir" in form && !form.ok
+      ? (form.errores?.confirmacion?.[0] ?? form.errores?.solicitud?.[0])
+      : undefined,
+  );
 </script>
 
 <svelte:head>
@@ -68,4 +74,29 @@
       </form>
     {/if}
   </div>
+
+  <section class="mt-16 max-w-xl border-t border-curva pt-6" aria-labelledby="titulo-suprimir">
+    <h2 id="titulo-suprimir" class="text-xl font-semibold">Suprimir datos (Ley 1581)</h2>
+    <p class="mt-2 text-tinta-suave">
+      Borra esta solicitud y quita sus datos de la auditoría. Si ya se convirtió, la empresa y su
+      contacto se quedan: para borrarlos, use la ficha de la empresa. No se puede deshacer.
+    </p>
+    <form method="POST" action="?/suprimir" class="mt-4 grid gap-4">
+      <label class="block">
+        <span class="font-semibold">Escriba «{solicitud.nombre}» para confirmar</span>
+        <input
+          class={CAMPO}
+          name="confirmacion"
+          required
+          autocomplete="off"
+          aria-invalid={errorSupresion ? "true" : undefined}
+          aria-describedby={errorSupresion ? "error-suprimir" : undefined}
+        />
+        {#if errorSupresion}
+          <span id="error-suprimir" class="text-arcilla">{errorSupresion}</span>
+        {/if}
+      </label>
+      <div><button class={BOTON_SECUNDARIO}>Suprimir definitivamente</button></div>
+    </form>
+  </section>
 </main>

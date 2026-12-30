@@ -4,19 +4,35 @@ import {
   cambiarEstadoSolicitud,
   convertirSolicitud,
   crearEmpresa,
+  crearEnlace,
+  desactivarEnlace,
   formatearFecha,
   listarEmpresas,
   listarSolicitudes,
+  obtenerContacto,
   obtenerEmpresa,
   obtenerSolicitud,
   registrarActividad,
+  revisarSupresionDeContacto,
+  suprimirContacto,
   suprimirEmpresa,
+  suprimirSolicitud,
   type Base,
   type EstadoSolicitud,
   type Socio,
 } from "@andeancode/db";
 import { ESTADOS_SOLICITUD, TIPOS_ACTIVIDAD } from "@andeancode/db/esquema";
-import { aHoraBogota, desdeHoraBogota, ETAPAS, puedePasar, type Etapa } from "@andeancode/dominio";
+import {
+  aHoraBogota,
+  codigoParaEmpresa,
+  desdeHoraBogota,
+  ETAPAS,
+  puedePasar,
+  URL_DEMOS,
+  urlDelEnlace,
+  type DemoConUrl,
+  type Etapa,
+} from "@andeancode/dominio";
 import { z } from "zod";
 
 /**
@@ -163,8 +179,25 @@ export async function fichaEmpresa(base: Base, id: string) {
   const ficha = await obtenerEmpresa(base, id);
   if (!ficha) return undefined;
   const { empresa } = ficha;
+  // Lo que se borraría con cada persona, para mostrarlo antes de confirmar (D-034).
+  const contactos = await Promise.all(
+    ficha.contactos.map(async (contacto) => {
+      const { solicitudes, enOtrasEmpresas } = await revisarSupresionDeContacto(base, contacto);
+      return {
+        ...contacto,
+        supresion: {
+          enOtrasEmpresas,
+          solicitudes: solicitudes.map((solicitud) => ({
+            ...solicitud,
+            recibida: formatearFecha(solicitud.recibidaEn),
+          })),
+        },
+      };
+    }),
+  );
   return {
     ...ficha,
+    contactos,
     empresa: {
       ...empresa,
       proximoPasoLocal: empresa.proximoPasoEn ? aHoraBogota(empresa.proximoPasoEn) : "",
@@ -173,6 +206,11 @@ export async function fichaEmpresa(base: Base, id: string) {
     actividades: ficha.actividades.map((actividad) => ({
       ...actividad,
       cuando: formatearFecha(actividad.ocurridaEn),
+    })),
+    enlaces: ficha.enlaces.map((enlace) => ({
+      ...enlace,
+      url: enlace.demo ? urlDelEnlace(enlace.demo, enlace.codigo) : null,
+      ultimaVisitaTexto: enlace.ultimaVisita ? formatearFecha(enlace.ultimaVisita) : null,
     })),
   };
 }
@@ -249,3 +287,63 @@ export const suprimir = (base: Base, socio: Socio, id: string, formulario: FormD
     await suprimirEmpresa(base, socio.id, empresa.id);
     return { ok: true };
   });
+
+const DEMOS_CON_URL = Object.keys(URL_DEMOS) as [DemoConUrl, ...DemoConUrl[]];
+
+const esquemaEnlace = z.object({ demo: z.enum(DEMOS_CON_URL, "Elija una demo.") });
+
+/** Un enlace `?r=` nuevo para enviar al prospecto (P5). */
+export const nuevoEnlace = (base: Base, socio: Socio, id: string, formulario: FormData) =>
+  conEmpresa(base, id, async (empresa) => {
+    const datos = esquemaEnlace.safeParse(leer(formulario));
+    if (!datos.success) return { ok: false, errores: errores(datos.error) };
+    await crearEnlace(base, socio.id, {
+      empresaId: empresa.id,
+      demo: datos.data.demo,
+      codigo: () => codigoParaEmpresa(empresa.nombre),
+    });
+    return { ok: true };
+  });
+
+/** Desactiva un enlace, por ejemplo si se reenvió a otra persona. */
+export const apagarEnlace = (base: Base, socio: Socio, id: string, formulario: FormData) =>
+  conEmpresa(base, id, async (empresa) => {
+    const enlace = String(formulario.get("enlace") ?? "");
+    if (!(await desactivarEnlace(base, socio.id, empresa.id, enlace))) {
+      return { ok: false, errores: { enlace: ["Ese enlace no existe o ya está desactivado."] } };
+    }
+    return { ok: true };
+  });
+
+const confirma = (formulario: FormData, nombre: string) =>
+  String(formulario.get("confirmacion") ?? "").trim() === nombre.trim();
+
+/** Suprime a una persona de la empresa sin borrar la empresa (Ley 1581). */
+export const suprimirPersona = (base: Base, socio: Socio, id: string, formulario: FormData) =>
+  conEmpresa(base, id, async (empresa): Promise<Resultado> => {
+    const contacto = await obtenerContacto(base, String(formulario.get("contacto") ?? ""));
+    if (!contacto || contacto.empresaId !== empresa.id) {
+      return { ok: false, errores: { contacto: ["Ese contacto ya no existe."] } };
+    }
+    if (!confirma(formulario, contacto.nombre)) {
+      return { ok: false, errores: { confirmacion: ["Escriba el nombre exacto para confirmar."] } };
+    }
+    await suprimirContacto(base, socio.id, contacto);
+    return { ok: true };
+  });
+
+/** Suprime una solicitud, convertida o no (Ley 1581). Se confirma con el nombre de la persona. */
+export async function suprimirLaSolicitud(
+  base: Base,
+  socio: Socio,
+  id: string,
+  formulario: FormData,
+): Promise<Resultado> {
+  const solicitud = await obtenerSolicitud(base, id);
+  if (!solicitud) return { ok: false, errores: { solicitud: ["La solicitud ya no existe."] } };
+  if (!confirma(formulario, solicitud.nombre)) {
+    return { ok: false, errores: { confirmacion: ["Escriba el nombre exacto para confirmar."] } };
+  }
+  await suprimirSolicitud(base, socio.id, solicitud.id);
+  return { ok: true };
+}

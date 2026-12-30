@@ -5,7 +5,9 @@
     BOTON,
     BOTON_SECUNDARIO,
     CAMPO,
+    DEMOS_TEXTO,
     ENLACE,
+    ESTADOS_TEXTO,
     ETAPAS_TEXTO,
   } from "#lib/etiquetas.ts";
 
@@ -16,6 +18,9 @@
   /** Lo que se había escrito en un formulario que volvió con error. */
   const escrito = (formulario: string, campo: string): string =>
     form && form.formulario === formulario && !form.ok ? (form.valores?.[campo] ?? "") : "";
+  /** La persona cuya supresión volvió con error, para abrir su formulario. */
+  const falloPersona = (id: string) =>
+    form?.formulario === "persona" && !form.ok && form.valores?.contacto === id;
   const tipos = Object.entries(ACTIVIDADES_TEXTO).filter(([tipo]) => tipo !== "cambio_etapa");
 </script>
 
@@ -131,6 +136,65 @@
                 "Sin datos de contacto"}
               · {contacto.autorizaDatosEn ? "Autorizó sus datos" : "Sin autorización de datos"}
             </p>
+            <details class="mt-2 max-w-xl" open={falloPersona(contacto.id)}>
+              <summary class="cursor-pointer text-tinta-suave">
+                Suprimir los datos de esta persona
+              </summary>
+              <form method="POST" action="?/persona" class="mt-3 grid gap-3">
+                <p class="text-tinta-suave">
+                  Borra el contacto y quita sus datos de la auditoría. La empresa se queda. No se
+                  puede deshacer.
+                </p>
+                {#if contacto.supresion.solicitudes.length > 0}
+                  <div>
+                    <p class="font-semibold">
+                      También se borran estas solicitudes con su mismo correo o WhatsApp:
+                    </p>
+                    <ul class="mt-1 list-disc pl-6">
+                      {#each contacto.supresion.solicitudes as solicitud (solicitud.id)}
+                        <li>
+                          {solicitud.nombre} · {solicitud.negocio} · {ESTADOS_TEXTO[
+                            solicitud.estado
+                          ]} · {solicitud.recibida}
+                        </li>
+                      {/each}
+                    </ul>
+                    <p class="mt-1 text-tinta-suave">
+                      Si alguna es de otra persona con el mismo número, suprímala primero desde su
+                      página.
+                    </p>
+                  </div>
+                {/if}
+                {#if contacto.supresion.enOtrasEmpresas > 0}
+                  <p class="text-arcilla" role="note">
+                    Hay {contacto.supresion.enOtrasEmpresas === 1
+                      ? "1 registro"
+                      : `${contacto.supresion.enOtrasEmpresas} registros`} con su mismo correo o WhatsApp
+                    en otras empresas. No se borran: revíselos allá.
+                  </p>
+                {/if}
+                <input type="hidden" name="contacto" value={contacto.id} />
+                <label class="block">
+                  <span class="font-semibold">Escriba «{contacto.nombre}» para confirmar</span>
+                  <input
+                    class={CAMPO}
+                    name="confirmacion"
+                    required
+                    autocomplete="off"
+                    aria-invalid={falloPersona(contacto.id) ? "true" : undefined}
+                    aria-describedby={falloPersona(contacto.id)
+                      ? `error-persona-${contacto.id}`
+                      : undefined}
+                  />
+                  {#if falloPersona(contacto.id)}
+                    <span id={`error-persona-${contacto.id}`} class="text-arcilla">
+                      {errores("persona").confirmacion?.[0] ?? errores("persona").contacto?.[0]}
+                    </span>
+                  {/if}
+                </label>
+                <div><button class={BOTON_SECUNDARIO}>Suprimir a esta persona</button></div>
+              </form>
+            </details>
           </li>
         {/each}
       </ul>
@@ -227,16 +291,60 @@
     {/if}
   </section>
 
-  {#if data.enlaces.length > 0}
-    <section class="mt-10" aria-labelledby="titulo-enlaces">
-      <h2 id="titulo-enlaces" class="text-xl font-semibold">Enlaces ?r=</h2>
-      <ul class="mt-3">
+  <section class="mt-10" aria-labelledby="titulo-enlaces">
+    <h2 id="titulo-enlaces" class="text-xl font-semibold">Enlaces a las demos</h2>
+    <p class="mt-2 max-w-xl text-tinta-suave">
+      Cada enlace lleva un código ?r= propio: cuando el prospecto abre la demo, su visita aparece
+      aquí y en Hoy.
+    </p>
+    {#if errores("enlace").enlace || errores("enlace").demo}
+      <p class="mt-3 text-arcilla" role="alert">
+        {errores("enlace").enlace?.[0] ?? errores("enlace").demo?.[0]}
+      </p>
+    {/if}
+    <form method="POST" action="?/enlace" class="mt-4 flex flex-wrap items-end gap-4">
+      <label class="block">
+        <span class="font-semibold">Demo</span>
+        <select class={CAMPO} name="demo" required>
+          {#each Object.entries(DEMOS_TEXTO) as [demo, texto] (demo)}
+            <option value={demo}>{texto}</option>
+          {/each}
+        </select>
+      </label>
+      <button class={BOTON}>Crear enlace</button>
+    </form>
+    {#if data.enlaces.length > 0}
+      <ul class="mt-6 grid max-w-3xl gap-4">
         {#each data.enlaces as enlace (enlace.id)}
-          <li><code>{enlace.codigo}</code>{enlace.demo ? ` · ${enlace.demo}` : ""}</li>
+          <li class="rounded-boton border border-curva p-4">
+            <p class="font-semibold">
+              {enlace.demo ? DEMOS_TEXTO[enlace.demo] : "Sin demo"} · <code>{enlace.codigo}</code>
+              {#if enlace.desactivadoEn}<span class="text-tinta-suave"> · desactivado</span>{/if}
+            </p>
+            {#if enlace.url && !enlace.desactivadoEn}
+              <label class="mt-2 block">
+                <span class="text-tinta-suave">Enlace para enviar</span>
+                <input class={CAMPO} readonly value={enlace.url} />
+              </label>
+            {/if}
+            <p class="mt-2 text-tinta-suave">
+              {enlace.visitas === 1
+                ? "1 visita"
+                : `${enlace.visitas} visitas`}{enlace.ultimaVisitaTexto
+                ? ` · la última el ${enlace.ultimaVisitaTexto}`
+                : ""}
+            </p>
+            {#if !enlace.desactivadoEn}
+              <form method="POST" action="?/apagar" class="mt-2">
+                <input type="hidden" name="enlace" value={enlace.id} />
+                <button class={BOTON_SECUNDARIO}>Desactivar</button>
+              </form>
+            {/if}
+          </li>
         {/each}
       </ul>
-    </section>
-  {/if}
+    {/if}
+  </section>
 
   <section class="mt-16 max-w-xl border-t border-curva pt-6" aria-labelledby="titulo-suprimir">
     <h2 id="titulo-suprimir" class="text-xl font-semibold">Suprimir datos (Ley 1581)</h2>
