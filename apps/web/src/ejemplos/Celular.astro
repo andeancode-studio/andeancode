@@ -32,28 +32,28 @@ const captura = { musgo: capturaMusgo, nacar: capturaNacar, formon: capturaFormo
           </svg>
         </div>
         <Image
+          draggable="false"
+          format="avif"
           class="vista"
           src={captura}
           alt=""
-          format="avif"
           quality={50}
           loading={lado ? "lazy" : "eager"}
-          draggable="false"
         />
         <i class="vidrio"></i>
-        <a class="abrir" href={url} draggable="false">
-          <span>
-            Abrir esta página
-            <span class="sr-only">
-              : {nombre}, {tipo.toLowerCase()}
-            </span>
-          </span>
-        </a>
-        {/* Con el teclado se cambia desde las pestañas: esto es solo para el dedo y el mouse. */}
-        {lado && <label class="traer" for={`ver-${id}`} aria-hidden="true" />}
       </div>
     </div>
   </div>
+  <a class="abrir" href={url} draggable="false">
+    <span>
+      Abrir esta página{" "}
+      <span class="sr-only">
+        de {nombre}, {tipo.toLowerCase()}
+      </span>
+    </span>
+  </a>
+  {/* Con el teclado se cambia desde las pestañas: esto es solo para el dedo y el mouse. */}
+  {lado && <label class="traer" for={`ver-${id}`} aria-hidden="true" />}
 </div>
 
 <style>
@@ -244,18 +244,26 @@ const captura = { musgo: capturaMusgo, nacar: capturaNacar, formon: capturaFormo
         #0c1a1340;
   }
 
-  /* El relleno de arriba es lo que tiene que verse del celular antes de que el botón se pegue. */
-  .abrir {
+  /* Cubren el celular completo, con su marco: tocar cualquier parte responde. El borde transparente deja el
+     color solo sobre la pantalla. */
+  .abrir,
+  .traer {
     position: absolute;
     inset: 0;
     z-index: 3;
+    border: calc(var(--w) * 0.0405) solid transparent;
+    border-radius: calc(var(--w) * 0.165);
+    background-clip: padding-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* El relleno de arriba es lo que tiene que verse del celular antes de que el botón se pegue. */
+  .abrir {
     display: flex;
     align-items: flex-end;
     justify-content: center;
     padding: calc(var(--w) * 0.95) 0 calc(var(--w) * 0.07);
-    border-radius: inherit;
-    background: linear-gradient(#0f211900 70%, #0f2119a6);
-    -webkit-tap-highlight-color: transparent;
+    background-image: linear-gradient(#0f211900 70%, #0f2119a6);
   }
 
   /* Mientras el celular siga más allá de la pantalla, el botón se queda en el borde de abajo. */
@@ -289,12 +297,8 @@ const captura = { musgo: capturaMusgo, nacar: capturaNacar, formon: capturaFormo
   }
 
   .traer {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    background: linear-gradient(90deg, #0f211940, #0f211966);
+    background-image: linear-gradient(90deg, #0f211940, #0f211966);
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
   }
 </style>
 

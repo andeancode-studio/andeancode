@@ -29,7 +29,7 @@ const plazos = [
         <p class="text-entrada">{nacar.entrada}</p>
       </div>
       <div class="arma">
-        <input class="sr-only" type="checkbox" id="armar" />
+        <input class="sr-only" type="checkbox" id="armar" aria-label="Armar el implante" />
         <div class="implante">
           <img class="corona" src={corona.src} width="270" height="244" alt="" />
           <span>Corona</span>
@@ -38,7 +38,10 @@ const plazos = [
           <img class="raiz" src={raiz.src} width="182" height="460" alt="" />
           <span>Raíz</span>
         </div>
-        <label for="armar">Armar el implante</label>
+        <label for="armar">
+          <span>Armar el implante</span>
+          <span>Separar el implante</span>
+        </label>
       </div>
       <Celular ejemplo={nacar} />
     </div>
@@ -46,11 +49,10 @@ const plazos = [
 
   <section class="modelo">
     <Image
+      format="avif"
       src={modelo}
       alt="Modelo de un implante dental: la corona blanca, el pilar y la raíz de metal."
-      format="avif"
       quality={55}
-      loading="lazy"
     />
     <div class="px-5">
       <h2 class="dice">Un implante se entiende cuando se arma</h2>
@@ -139,8 +141,8 @@ const plazos = [
 <style>
   /* ---------- El implante, en piezas ---------- */
   .escena {
-    display: grid;
-    grid-template-columns: auto auto;
+    display: flex;
+    flex-wrap: wrap;
     gap: 2.25rem 1rem;
     align-items: stretch;
     justify-content: space-between;
@@ -148,11 +150,12 @@ const plazos = [
   }
 
   .dicho {
-    grid-column: 1 / -1;
+    flex: 0 0 100%;
   }
 
   .escena > :global(.celular) {
-    --w: min(14.5rem, 60vw);
+    /* Lo que queda al lado del implante. */
+    --w: min(14.5rem, 100vw - 9.875rem);
     align-self: start;
   }
 
@@ -161,6 +164,7 @@ const plazos = [
     --k: 0.33;
     --hueco: 2.25rem;
     --junta: 0;
+    width: min-content;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -210,7 +214,7 @@ const plazos = [
     transition: opacity var(--duracion-rapida);
   }
 
-  .arma:has(input:checked) span {
+  .arma:has(input:checked) .implante span {
     opacity: 0;
   }
 
@@ -229,6 +233,16 @@ const plazos = [
     cursor: pointer;
   }
 
+  /* Los dos textos ocupan el mismo puesto: al cambiar, el botón no cambia de tamaño. */
+  .arma label span {
+    grid-area: 1 / 1;
+  }
+
+  .arma input:not(:checked) ~ label span:last-child,
+  .arma input:checked ~ label span:first-child {
+    visibility: hidden;
+  }
+
   .arma input:checked ~ label {
     color: var(--boton-letra);
     background: var(--piso);
@@ -240,6 +254,14 @@ const plazos = [
   }
 
   @media (max-width: 23.5rem) {
+    .escena {
+      column-gap: 0.75rem;
+    }
+
+    .escena > :global(.celular) {
+      --w: calc(100vw - 9rem);
+    }
+
     .arma {
       --k: 0.28;
     }
@@ -252,15 +274,12 @@ const plazos = [
 
   @media (min-width: 60rem) {
     .escena {
+      display: grid;
       grid-template-columns: minmax(0, 1fr) auto auto;
       gap: 4.5rem;
       align-items: center;
       min-height: min(56rem, 100svh);
       padding-block: 6.5rem 3rem;
-    }
-
-    .dicho {
-      grid-column: auto;
     }
 
     .dicho h1 {
@@ -274,6 +293,7 @@ const plazos = [
 
     .arma label {
       max-width: none;
+      white-space: nowrap;
       padding-inline: 1.25rem;
     }
 
@@ -320,6 +340,7 @@ const plazos = [
 
   .cuentas > div {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
   }
 
@@ -373,10 +394,10 @@ const plazos = [
   }
 
   .plazos label {
-    display: flex;
+    display: grid;
     flex: 1;
-    flex-direction: column;
-    justify-content: flex-end;
+    grid-template-rows: minmax(0, 1fr) auto;
+    row-gap: 0.5rem;
     max-width: 7rem;
     height: 17rem;
     text-align: center;
@@ -385,8 +406,8 @@ const plazos = [
   /* La barra crece con el número de dientes. */
   .plazos i {
     --dientes: 2;
+    align-self: end;
     height: calc(100% * var(--alto) * var(--dientes) / 3);
-    margin-bottom: 0.5rem;
     border-radius: 0.375rem 0.375rem 0 0;
     background: #f7f4ef4d;
     transition: height var(--duracion-media) var(--ease-suave);
@@ -446,6 +467,7 @@ const plazos = [
 
   .cita > div {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 
@@ -490,6 +512,16 @@ const plazos = [
     font-size: clamp(2.5rem, 1rem + 6.4vw, 7rem);
     line-height: 1;
     letter-spacing: -0.025em;
+  }
+
+  @media (max-width: 17.9em) {
+    .escena > :global(.celular) {
+      --w: 64vw;
+    }
+
+    .tambien h2 {
+      font-size: 1.5rem;
+    }
   }
 
   @media (min-width: 60rem) {

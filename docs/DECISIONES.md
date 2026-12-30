@@ -348,6 +348,8 @@ Decidido en el bloque W3 (Samuel) el 30 de diciembre de 2026. La D-037 está res
   pantalla, sigue hacia abajo y el botón se pega al borde inferior.
 - **El celular viaja a la ficha con transiciones nativas.** Donde no hay soporte, la ficha abre normal.
 - **Sin dependencias nuevas.**
+- **El CSS va dentro de cada página** (`inlineStylesheets` en `astro.config.ts`). Con los ejemplos, la portada
+  esperaba tres archivos más y tardaba 1,5 s en aparecer. Así tarda lo mismo que antes, cerca de 1 s.
 
 **Cambios a lo que ya estaba aprobado:**
 

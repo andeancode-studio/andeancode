@@ -49,13 +49,12 @@ const mundos = [
     <div class:list={["mundo", id]}>
       <div class="cuadro">
         <Image
+          format="avif"
           class="base"
           src={foto}
           alt={alt}
           width={Math.min(foto.width, 1300)}
-          format="avif"
           quality={45}
-          loading="lazy"
         />
         {id === "formon" && (
           <>
@@ -77,14 +76,7 @@ const mundos = [
             </div>
             <div class="par color">
               <p class="tiene">
-                <Image
-                  class="muestra"
-                  src={vetaOscura}
-                  alt=""
-                  format="avif"
-                  quality={45}
-                  loading="lazy"
-                />
+                <Image format="avif" class="muestra" src={vetaOscura} alt="" quality={45} />
                 <span class="rotulo">El nogal con tono oscuro</span>
               </p>
               <div class="queda">
@@ -97,14 +89,7 @@ const mundos = [
           <>
             <div class="par zocalos">
               <p class="tiene">
-                <Image
-                  class="muestra"
-                  src={zocalos}
-                  alt=""
-                  format="avif"
-                  quality={50}
-                  loading="lazy"
-                />
+                <Image format="avif" class="muestra" src={zocalos} alt="" quality={50} />
                 <span class="rotulo">Los zócalos de Guatapé</span>
               </p>
               <div class="queda">
@@ -205,7 +190,7 @@ const mundos = [
 
 <style>
   .suya {
-    padding-top: clamp(3rem, 2rem + 5vw, 7rem);
+    padding-top: clamp(2.25rem, 1rem + 6vw, 7rem);
     overflow: clip;
   }
 
@@ -277,7 +262,7 @@ const mundos = [
   .mundo {
     --parte: 41%;
     display: none;
-    margin-top: 1rem;
+    margin-top: 0.75rem;
   }
 
   .suya:has(#sale-formon:checked) .mundo.formon,
@@ -290,7 +275,8 @@ const mundos = [
     position: relative;
     display: grid;
     grid-template-rows: auto 1fr auto;
-    min-height: 31.5rem;
+    min-height: 29rem;
+    overflow: clip;
     /* El cambio entra por la izquierda: desde el negocio hacia su página. */
     animation: entra 500ms var(--ease-viaje);
   }
@@ -314,10 +300,9 @@ const mundos = [
 
   /* La foto va más grande y corrida, para que la tiza quede justo bajo el punto. */
   .formon .base {
-    top: -5%;
+    top: min(0px, 3.1vw - 4.8rem);
     height: 106%;
     object-position: 42% 0;
-    clip-path: inset(4.7% 0 1%);
   }
 
   @media (max-width: 59.99rem) {
@@ -325,7 +310,6 @@ const mundos = [
       top: -16%;
       height: 120%;
       object-position: 54.6% 0;
-      clip-path: inset(13.35% 0 3.3%);
     }
   }
 
@@ -504,7 +488,7 @@ const mundos = [
 
   .modelo {
     --x: 49%;
-    --y: 62%;
+    --y: 46%;
   }
 
   /* El implante acostado: la raíz, el pilar y la corona en fila, sobre la línea. --k es la escala. */
@@ -554,6 +538,44 @@ const mundos = [
     }
   }
 
+  /* ---------- Cierre ---------- */
+  .salida {
+    display: grid;
+    gap: 1rem;
+    padding-block: 0.75rem clamp(2.5rem, 1.5rem + 5vw, 6.5rem);
+  }
+
+  .salida h3 {
+    max-width: 20em;
+    margin-top: clamp(1rem, 3vw, 2.5rem);
+    font-size: clamp(1.375rem, 1.1rem + 1.3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .remate {
+    max-width: 36em;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  }
+
+  .fuente {
+    display: none;
+    color: var(--color-tinta-suave);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .fuente a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .suya:has(#sale-formon:checked) .formon-fuente,
+  .suya:has(#sale-musgo:checked) .musgo-fuente {
+    display: block;
+  }
+
   @media (min-width: 60rem) {
     .intro {
       grid-template-columns: 1.15fr 1fr;
@@ -601,8 +623,7 @@ const mundos = [
       padding: 1.5rem 4rem;
     }
 
-    .queda::before,
-    .color .queda::before {
+    .queda::before {
       width: 3rem;
     }
 
@@ -617,7 +638,11 @@ const mundos = [
     }
 
     .tiza {
-      --x: calc(8.7rem + 42%);
+      --x: calc(3.8rem + 55.8%);
+    }
+
+    .tiza .rotulo {
+      bottom: calc(100% - var(--y) + 3rem);
     }
 
     .zocalos {
@@ -702,42 +727,5 @@ const mundos = [
     .origen label {
       transition: none;
     }
-  }
-
-  .salida {
-    display: grid;
-    gap: 1rem;
-    padding-block: 0.75rem clamp(2.5rem, 1.5rem + 5vw, 6.5rem);
-  }
-
-  .salida h3 {
-    max-width: 20em;
-    margin-top: clamp(1rem, 3vw, 2.5rem);
-    font-size: clamp(1.375rem, 1.1rem + 1.3vw, 2rem);
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-
-  .remate {
-    max-width: 36em;
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  }
-
-  .fuente {
-    display: none;
-    color: var(--color-tinta-suave);
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
-
-  .fuente a {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .suya:has(#sale-formon:checked) .formon-fuente,
-  .suya:has(#sale-musgo:checked) .musgo-fuente {
-    display: block;
   }
 </style>

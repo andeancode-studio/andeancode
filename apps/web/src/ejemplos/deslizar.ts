@@ -57,11 +57,11 @@ function soltar({ type, clientX }: PointerEvent) {
 addEventListener("pointerup", soltar);
 addEventListener("pointercancel", soltar);
 
-// Soltar después de deslizar no es tocar: no abre la demo.
+// Soltar después de deslizar no es tocar: no abre la demo. Un clic con el teclado trae `detail` en 0 y sí abre.
 lista.addEventListener(
   "click",
   (evento) => {
-    if (movido) evento.preventDefault();
+    if (movido && evento.detail > 0) evento.preventDefault();
     movido = false;
   },
   true,

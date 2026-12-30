@@ -196,4 +196,20 @@ const escribir = whatsapp
       --w: clamp(15.5rem, 38svh, 19rem);
     }
   }
+
+  /* Letra del navegador muy grande: los titulares bajan un poco para que ninguna palabra se parta. */
+  @media (max-width: 17.9em) {
+    .ficha :is(h1, h2, .tambien h2, .cierre h2) {
+      font-size: 1.375rem;
+    }
+
+    .ficha .mensaje {
+      padding: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .ficha .calendario {
+      font-size: 0.75rem;
+    }
+  }
 </style>

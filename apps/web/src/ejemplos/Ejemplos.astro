@@ -8,9 +8,9 @@ import "./viaje.css";
 
 // Las mismas curvas de la montaña de la portada, detrás de los celulares.
 const curvas = Array.from({ length: 12 }, (_, k) =>
-  Array.from({ length: 81 }, (_, i) => {
-    const y = 520 + k * 34 - altura(k + 2, -0.7 + (i / 80) * 2.4) * 640;
-    return `${i ? "L" : "M"}${i * 15} ${Math.round(y)}`;
+  Array.from({ length: 41 }, (_, i) => {
+    const y = 520 + k * 34 - altura(k + 2, -0.7 + (i / 40) * 2.4) * 640;
+    return `${i ? "L" : "M"}${i * 30} ${Math.round(y)}`;
   }).join(""),
 ).join("");
 ---
@@ -63,8 +63,7 @@ const curvas = Array.from({ length: 12 }, (_, k) =>
             <p id={`detalle-${ejemplo.id}`}>{ejemplo.enInicio.texto}</p>
             {ejemplo.enInicio.aviso && <p class="aviso">{ejemplo.enInicio.aviso}</p>}
             <a class="enlace" href={`/ejemplos/${ejemplo.id}/`}>
-              Qué le resuelve al dueño
-              <span class="sr-only">: {ejemplo.nombre}</span>
+              Qué le resuelve al dueño <span class="sr-only">de {ejemplo.nombre}</span>
             </a>
           </div>
         </li>
@@ -237,12 +236,14 @@ const curvas = Array.from({ length: 12 }, (_, k) =>
     z-index: calc(3 - 2 * max(var(--lugar), -1 * var(--lugar)));
     grid-area: 4 / 1;
     transform: translate(calc(var(--q) * 76%), calc(var(--lejos) * 2%)) perspective(100rem)
-      translateZ(calc(var(--lejos) * -14rem)) rotateY(calc(var(--q) * -24deg));
+      rotateY(calc(var(--q) * -24deg)) scale(calc(1 - var(--lejos) * 0.123));
     transform-style: preserve-3d;
     transition:
       transform var(--duracion-media) var(--ease-suave),
       scale var(--duracion-rapida) var(--ease-suave);
     touch-action: pan-y pinch-zoom;
+    /* Cambia de tamaño según su lugar: si el navegador se guía por él, «Atrás» queda unos píxeles corrido. */
+    overflow-anchor: none;
   }
 
   .lista :global(.celular[data-ejemplo="musgo"]) {
@@ -333,7 +334,7 @@ const curvas = Array.from({ length: 12 }, (_, k) =>
 
   @media (min-width: 60rem) {
     .ejemplos {
-      padding-block: clamp(3rem, 9svh, 7rem) 4rem;
+      padding-block: clamp(3rem, 9svh, 7rem) 6.5rem;
     }
 
     .caja {
@@ -382,7 +383,9 @@ const curvas = Array.from({ length: 12 }, (_, k) =>
       fill: none;
       stroke: var(--color-curva);
       stroke-width: 1.2;
-      mask: linear-gradient(90deg, transparent 44%, #000 62%);
+      mask:
+        linear-gradient(90deg, transparent 44%, #000 62%) intersect,
+        linear-gradient(#000 70%, transparent);
     }
   }
 

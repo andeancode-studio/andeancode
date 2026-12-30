@@ -1,25 +1,15 @@
 ---
 // Ficha de Musgo: el paisaje a todo el ancho, un calendario que se toca y las preguntas de noche.
-import { getImage, Image } from "astro:assets";
+import { Image } from "astro:assets";
 import Celular from "../../ejemplos/Celular.astro";
 import { ejemplos } from "../../ejemplos/datos";
 import Ficha from "../../ejemplos/Ficha.astro";
 import Calendario from "../../ejemplos/piezas/Calendario.astro";
 import cielo from "../../imagenes/ejemplos/cielo.webp";
 import embalse from "../../imagenes/ejemplos/embalse.webp";
+import PorAncho from "../../ejemplos/PorAncho.astro";
 
 const musgo = ejemplos.musgo;
-const ancha = await getImage({ src: embalse, format: "avif", quality: 45, width: 2000 });
-const angosta = await getImage({
-  src: embalse,
-  format: "avif",
-  quality: 45,
-  width: 900,
-  height: 968,
-  fit: "cover",
-  position: "left",
-});
-
 // Tres de las ocho preguntas de la demo, con sus respuestas en los dos idiomas.
 const idiomas = [
   {
@@ -63,16 +53,14 @@ const idiomas = [
 
 <Ficha ejemplo={musgo}>
   <section class="abre oscura">
-    <picture>
-      <source media="(min-width: 60rem)" srcset={ancha.src} />
-      <img
-        src={angosta.src}
-        width="900"
-        height="968"
-        alt="El embalse entre montañas con niebla."
-        fetchpriority="high"
-      />
-    </picture>
+    <PorAncho
+      src={embalse}
+      alt="El embalse entre montañas con niebla."
+      quality={45}
+      ancha={{ width: 2000, height: Math.round((2000 * embalse.height) / embalse.width) }}
+      angosta={{ width: 900, height: 968, position: "left" }}
+      prioridad
+    />
     <div class="escena max-w-pagina mx-auto px-5">
       <div class="dicho">
         <h1 class="dice">{musgo.titular}</h1>
@@ -117,7 +105,8 @@ const idiomas = [
             <br />
             Llegada: <b data-llegada>dom 24 ene</b>
             <br />
-            Salida: <b data-salida>mié 27 ene</b> (<span data-noches>3 noches</span>)<br />2 adultos
+            Salida: <b data-salida>mié 27 ene</b> <span data-estadia>(3 noches)</span>
+            <br />2 adultos
           </p>
           <p>¿Me confirman la disponibilidad, por favor? Muchas gracias.</p>
         </div>
@@ -126,7 +115,7 @@ const idiomas = [
   </section>
 
   <section class="noche oscura">
-    <Image class="cielo" src={cielo} alt="" format="avif" quality={40} loading="lazy" />
+    <Image format="avif" class="cielo" src={cielo} alt="" quality={40} />
     <div class="max-w-pagina mx-auto px-5">
       <div>
         <h2 class="dice">Contesta mientras usted atiende</h2>
@@ -177,21 +166,21 @@ const idiomas = [
     display: grid;
   }
 
-  .abre picture {
+  .abre > :global(picture) {
     position: absolute;
     inset: 0 0 auto;
     z-index: -1;
     height: 46rem;
   }
 
-  .abre picture img {
+  .abre > :global(picture img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
   /* Oscurece la foto lo justo para que el texto se lea (AA medido). */
-  .abre picture::after {
+  .abre > :global(picture)::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -220,13 +209,13 @@ const idiomas = [
       min-height: min(60rem, 100svh);
     }
 
-    .abre picture {
+    .abre > :global(picture) {
       height: 100%;
     }
 
-    .abre picture::after {
+    .abre > :global(picture)::after {
       background:
-        linear-gradient(90deg, #262b2999, #262b2966 45%, #262b2900 75%),
+        linear-gradient(90deg, #262b29b3, #262b2999 45%, #262b2900 78%),
         linear-gradient(#262b2966, #262b2900 30%, #262b2966);
     }
 
@@ -262,6 +251,7 @@ const idiomas = [
 
   .reserva > div {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
   }
 
@@ -353,8 +343,18 @@ const idiomas = [
     opacity: 0.8;
   }
 
+  /* Baja las estrellas detrás del texto. */
+  .noche::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #0b141873;
+  }
+
   .noche > div {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 
@@ -428,7 +428,20 @@ const idiomas = [
     background: var(--acento);
   }
 
+  @media (max-width: 17.9em) {
+    .preguntas summary,
+    .preguntas p {
+      max-width: 100%;
+      padding-inline: 0.75rem;
+      font-size: 1rem;
+    }
+  }
+
   @media (min-width: 60rem) {
+    .noche::after {
+      background: linear-gradient(90deg, #0b1418cc 25%, #0b141800 65%);
+    }
+
     .noche > div {
       grid-template-columns: 1fr 1.25fr;
       gap: 5rem;

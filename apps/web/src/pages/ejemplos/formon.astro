@@ -129,15 +129,7 @@ const maderas = [
     </div>
   </section>
 
-  <Image
-    slot="foto"
-    class="tablones"
-    src={tablones}
-    alt=""
-    format="avif"
-    quality={45}
-    loading="lazy"
-  />
+  <Image format="avif" slot="foto" class="tablones" src={tablones} alt="" quality={45} />
 </Ficha>
 
 <style>
@@ -313,6 +305,7 @@ const maderas = [
 
   .arriba {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
   }
 

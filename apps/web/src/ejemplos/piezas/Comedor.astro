@@ -1,7 +1,7 @@
 ---
 // El comedor de Formón con la medida sobre la foto. La línea de la cota va en HTML para que siempre sea nítida.
-import { getImage } from "astro:assets";
 import comedor from "../../imagenes/ejemplos/comedor.webp";
+import PorAncho from "../PorAncho.astro";
 
 interface Props {
   /** La línea llega desde el borde izquierdo: en «La suya» viene de la tiza. */
@@ -10,23 +10,17 @@ interface Props {
 }
 
 const { sigue = false, prioridad = false } = Astro.props;
-const version = (width: number, height: number) =>
-  getImage({ src: comedor, format: "avif", quality: 50, width, height, fit: "cover" });
-const [ancha, angosta] = await Promise.all([version(1800, 1012), version(900, 632)]);
 ---
 
 <div class:list={["comedor", { sigue }]}>
-  <picture>
-    <source media="(min-width: 60rem)" srcset={ancha.src} width="1800" height="1012" />
-    <img
-      src={angosta.src}
-      width="900"
-      height="632"
-      alt="Comedor de seis puestos en madera, con una línea azul que marca 180 centímetros."
-      loading={prioridad ? "eager" : "lazy"}
-      fetchpriority={prioridad ? "high" : undefined}
-    />
-  </picture>
+  <PorAncho
+    src={comedor}
+    alt="Comedor de seis puestos en madera, con una línea azul que marca 180 centímetros."
+    quality={50}
+    ancha={{ width: 1800, height: 1012 }}
+    angosta={{ width: 900, height: 632 }}
+    prioridad={prioridad}
+  />
   <div class="cota" aria-hidden="true">
     <span>180 cm</span>
   </div>
@@ -121,7 +115,8 @@ const [ancha, angosta] = await Promise.all([version(1800, 1012), version(900, 63
     }
 
     .comedor.sigue img {
-      height: 25rem;
+      /* Crece con el ancho: así se ve siempre el mismo pedazo y la medida va sobre la mesa. */
+      height: clamp(25rem, 29.3vw, 46rem);
       object-position: 50% 62%;
     }
 
