@@ -7,6 +7,7 @@
     CAMPO,
     DEMOS_TEXTO,
     ENLACE,
+    ESTADOS_TEXTO,
     ETAPAS_TEXTO,
   } from "#lib/etiquetas.ts";
 
@@ -17,6 +18,9 @@
   /** Lo que se había escrito en un formulario que volvió con error. */
   const escrito = (formulario: string, campo: string): string =>
     form && form.formulario === formulario && !form.ok ? (form.valores?.[campo] ?? "") : "";
+  /** La persona cuya supresión volvió con error, para abrir su formulario. */
+  const falloPersona = (id: string) =>
+    form?.formulario === "persona" && !form.ok && form.valores?.contacto === id;
   const tipos = Object.entries(ACTIVIDADES_TEXTO).filter(([tipo]) => tipo !== "cambio_etapa");
 </script>
 
@@ -132,6 +136,65 @@
                 "Sin datos de contacto"}
               · {contacto.autorizaDatosEn ? "Autorizó sus datos" : "Sin autorización de datos"}
             </p>
+            <details class="mt-2 max-w-xl" open={falloPersona(contacto.id)}>
+              <summary class="cursor-pointer text-tinta-suave">
+                Suprimir los datos de esta persona
+              </summary>
+              <form method="POST" action="?/persona" class="mt-3 grid gap-3">
+                <p class="text-tinta-suave">
+                  Borra el contacto y quita sus datos de la auditoría. La empresa se queda. No se
+                  puede deshacer.
+                </p>
+                {#if contacto.supresion.solicitudes.length > 0}
+                  <div>
+                    <p class="font-semibold">
+                      También se borran estas solicitudes con su mismo correo o WhatsApp:
+                    </p>
+                    <ul class="mt-1 list-disc pl-6">
+                      {#each contacto.supresion.solicitudes as solicitud (solicitud.id)}
+                        <li>
+                          {solicitud.nombre} · {solicitud.negocio} · {ESTADOS_TEXTO[
+                            solicitud.estado
+                          ]} · {solicitud.recibida}
+                        </li>
+                      {/each}
+                    </ul>
+                    <p class="mt-1 text-tinta-suave">
+                      Si alguna es de otra persona con el mismo número, suprímala primero desde su
+                      página.
+                    </p>
+                  </div>
+                {/if}
+                {#if contacto.supresion.enOtrasEmpresas > 0}
+                  <p class="text-arcilla" role="note">
+                    Hay {contacto.supresion.enOtrasEmpresas === 1
+                      ? "1 registro"
+                      : `${contacto.supresion.enOtrasEmpresas} registros`} con su mismo correo o WhatsApp
+                    en otras empresas. No se borran: revíselos allá.
+                  </p>
+                {/if}
+                <input type="hidden" name="contacto" value={contacto.id} />
+                <label class="block">
+                  <span class="font-semibold">Escriba «{contacto.nombre}» para confirmar</span>
+                  <input
+                    class={CAMPO}
+                    name="confirmacion"
+                    required
+                    autocomplete="off"
+                    aria-invalid={falloPersona(contacto.id) ? "true" : undefined}
+                    aria-describedby={falloPersona(contacto.id)
+                      ? `error-persona-${contacto.id}`
+                      : undefined}
+                  />
+                  {#if falloPersona(contacto.id)}
+                    <span id={`error-persona-${contacto.id}`} class="text-arcilla">
+                      {errores("persona").confirmacion?.[0] ?? errores("persona").contacto?.[0]}
+                    </span>
+                  {/if}
+                </label>
+                <div><button class={BOTON_SECUNDARIO}>Suprimir a esta persona</button></div>
+              </form>
+            </details>
           </li>
         {/each}
       </ul>

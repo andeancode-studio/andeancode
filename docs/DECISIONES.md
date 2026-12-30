@@ -279,3 +279,19 @@ Decidido en el bloque W2 (Samuel). Precisa D-002, que pedía el trazo solo en SV
   canvas usa menos píxeles y menos puntos.
 - **Las páginas de la montaña son capturas de las demos, sin precios.** Cada pantalla descarga solo las
   suyas: de celular en vertical y de computador en horizontal.
+
+## D-034. Suprimir a una persona o una solicitud sola
+
+Decidido tras la revisión de P4 (Samuel), antes de guardar datos reales (Ley 1581).
+
+- **Una persona se suprime desde su contacto** sin borrar la empresa. Se borran el contacto y las
+  solicitudes con su mismo correo o WhatsApp que son de esa empresa o que nadie ha convertido, y sus
+  datos salen de la auditoría. La ficha muestra esas solicitudes antes de confirmar, por si un
+  número es compartido.
+- **Lo que tenga en otras empresas no se toca**: la ficha avisa cuántos contactos o solicitudes de
+  otras empresas tienen su mismo correo o WhatsApp, para revisarlos allá.
+- **Una solicitud se suprime desde su página**, convertida o no. Si ya se convirtió, la empresa y su
+  contacto se quedan y la empresa pierde la referencia a su origen.
+- **Se confirma escribiendo el nombre de la persona**, como la supresión de la empresa (D-028).
+- **Las actividades no se tocan**: son notas del equipo y pueden nombrar a la persona. Si el titular
+  pide borrarlo todo, se suprime la empresa.
