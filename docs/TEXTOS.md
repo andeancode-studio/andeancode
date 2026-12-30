@@ -16,7 +16,7 @@ toda la página se dice «ejemplos», no «demos», también en el menú.
 > escribirle ahí mismo. Vivimos y trabajamos en el Oriente antioqueño.
 
 Botones: **Escribir por WhatsApp** y **Ver ejemplos**. El primero aparece solo si hay número (D-012).
-Hasta que exista la sección de ejemplos (W3), el segundo dice **Ver servicios**.
+Si la sección de ejemplos no está publicada, el segundo dice **Ver servicios**.
 
 ## Ejemplos (W3)
 
@@ -139,6 +139,8 @@ sobre la foto. Lo que el negocio escucha llega como un mensaje.
 > **Un implante se entiende cuando se arma**
 >
 > Raíz, pilar y corona. Lo que se explica con las manos en cada consulta, aquí se ve antes de llegar.
+>
+> Botón: **Armar el implante**, y armado dice **Separar el implante**.
 >
 > **Las cuentas las hace el paciente**
 >

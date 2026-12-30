@@ -13,29 +13,38 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("muestra la marca y lleva a los servicios con el teclado", async ({ page }) => {
+test("muestra la marca y lleva a los ejemplos con el teclado", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("banner").getByRole("link", { name: "AndeanCode" })).toBeFocused();
-  await page.keyboard.press("Tab");
-  await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Ver servicios" })).toBeFocused();
+  // Después de los enlaces del encabezado sigue el botón.
+  const enlaces = await page
+    .locator(".encabezado")
+    .locator("nav a:visible, button:visible")
+    .count();
+  for (let i = 0; i <= enlaces; i++) await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Ver ejemplos" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(
-    page.getByRole("heading", { name: "Lo que su página puede hacer por usted" }),
+    page.getByRole("heading", { name: "Tres negocios, tres páginas distintas" }),
   ).toBeInViewport();
 });
 
 for (const modo of ["light", "dark"] as const) {
   test(`no tiene errores de accesibilidad ni desborda a lo ancho (${modo})`, async ({ page }) => {
-    await page.emulateMedia({ colorScheme: modo });
+    // Sin movimiento, para no medir un color a mitad de su cambio.
+    await page.emulateMedia({ colorScheme: modo, reducedMotion: "reduce" });
     const papel = modo === "light" ? "rgb(242, 245, 240)" : "rgb(14, 29, 22)";
     await expect(page.locator("body")).toHaveCSS("background-color", papel);
     // La montaña es adorno. Con ella detrás, axe no sabe medir: ese contraste lo mide portada.spec.ts.
     // Tampoco con el encabezado fijo: axe desplaza la página y lo mide sobre lo que quede debajo.
+    // En los ejemplos se quitan los dibujos y las fotos: los rótulos quedan sobre el fondo claro, que es
+    // donde menos se leen.
     await page.addStyleTag({
-      content:
-        "svg, canvas { display: none !important } .encabezado { position: absolute !important }",
+      content: `svg, canvas, .marca, .barra { display: none !important }
+        .cuadro img { visibility: hidden !important }
+        .encabezado { position: absolute !important }
+        .origen label { background-image: none !important }`,
     });
     const { violations, incomplete } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);
@@ -54,9 +63,14 @@ test("carga Geologica desde el mismo sitio, una sola vez", async ({ page }) => {
       .getEntriesByType("resource")
       .map(({ name }) => new URL(name))
       .filter(({ pathname }) => pathname.endsWith(".woff2"))
-      .map(({ origin }) => origin === location.origin),
+      .map(({ origin, pathname }) => ({
+        propia: origin === location.origin,
+        geologica: pathname.includes("geologica"),
+      })),
   );
-  expect(letras).toEqual([true]);
+  // Las demás son las letras de los ejemplos, que también viven en el sitio.
+  expect(letras.every(({ propia }) => propia)).toBe(true);
+  expect(letras.filter(({ geologica }) => geologica)).toHaveLength(1);
   expect(await page.evaluate(() => document.fonts.check("1rem Geologica"))).toBe(true);
 });
 
@@ -96,7 +110,7 @@ test("con movimiento reducido el botón se queda quieto", async ({ page }) => {
 test("sin JavaScript el botón también lleva a su enlace", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL: baseURL! });
   await page.goto("/");
-  await page.getByRole("link", { name: "Ver servicios" }).click();
-  await expect(page).toHaveURL(/#servicios$/);
+  await page.getByRole("link", { name: "Ver ejemplos" }).click();
+  await expect(page).toHaveURL(/#ejemplos$/);
   await page.close();
 });
