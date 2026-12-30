@@ -1,0 +1,455 @@
+---
+// Sección Ejemplos. Las pestañas son botones de opción: cuál está marcada decide, solo con CSS, qué celular
+// va al centro. Sin JavaScript se ven los tres, uno debajo del otro.
+import { altura } from "../portada/relieve";
+import Celular from "./Celular.astro";
+import { enOrden } from "./datos";
+import "./viaje.css";
+
+// Las mismas curvas de la montaña de la portada, detrás de los celulares.
+const curvas = Array.from({ length: 12 }, (_, k) =>
+  Array.from({ length: 81 }, (_, i) => {
+    const y = 520 + k * 34 - altura(k + 2, -0.7 + (i / 80) * 2.4) * 640;
+    return `${i ? "L" : "M"}${i * 15} ${Math.round(y)}`;
+  }).join(""),
+).join("");
+---
+
+<section id="ejemplos" class="ejemplos">
+  <svg
+    class="curvas"
+    viewBox="0 0 1200 900"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    <path d={curvas}></path>
+  </svg>
+  <div class="caja max-w-pagina mx-auto px-5">
+    <div class="cabeza">
+      <h2 class="text-titulo">Tres negocios, tres páginas distintas</h2>
+      <p class="text-tinta-suave">
+        Entre como si usted fuera el cliente. Los negocios son inventados, pero las páginas
+        funcionan.
+      </p>
+    </div>
+    <fieldset class="pestanas">
+      <legend class="sr-only">Elija un ejemplo</legend>
+      {enOrden.map(({ id, tipo }, i) => (
+        <>
+          <input
+            class="sr-only"
+            type="radio"
+            name="ejemplo"
+            id={`ver-${id}`}
+            aria-describedby={`detalle-${id}`}
+            checked={i === 0}
+          />
+          <label for={`ver-${id}`}>{tipo}</label>
+        </>
+      ))}
+      {/* La marca es otra fila de pestañas, recortada: así la letra cambia de color justo en el borde. */}
+      <div class="marca" aria-hidden="true">
+        {enOrden.map(({ tipo }) => (
+          <span>{tipo}</span>
+        ))}
+      </div>
+    </fieldset>
+    <ul class="lista">
+      {enOrden.map((ejemplo) => (
+        <li>
+          <Celular ejemplo={ejemplo} lado />
+          <div class="detalle" data-ejemplo={ejemplo.id}>
+            <h3 class="text-subtitulo font-semibold">{ejemplo.enInicio.titulo}</h3>
+            <p id={`detalle-${ejemplo.id}`}>{ejemplo.enInicio.texto}</p>
+            {ejemplo.enInicio.aviso && <p class="aviso">{ejemplo.enInicio.aviso}</p>}
+            <a class="enlace" href={`/ejemplos/${ejemplo.id}/`}>
+              Qué le resuelve al dueño
+              <span class="sr-only">: {ejemplo.nombre}</span>
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  @property --izq {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+  }
+
+  @property --der {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 66.667%;
+  }
+
+  /* Dónde va cada celular: -1 a la izquierda, 0 al centro y 1 a la derecha. --izq y --der son los bordes de
+     la marca de las pestañas. */
+  .ejemplos {
+    --musgo: 0;
+    --nacar: 1;
+    --formon: -1;
+    --izq: 0%;
+    --der: 66.667%;
+    position: relative;
+    padding-block: 1.75rem 3rem;
+    overflow: clip;
+    scroll-margin-top: 0;
+  }
+
+  .ejemplos:has(#ver-nacar:checked) {
+    --musgo: -1;
+    --nacar: 0;
+    --formon: 1;
+    --izq: 33.333%;
+    --der: 33.333%;
+  }
+
+  .ejemplos:has(#ver-formon:checked) {
+    --musgo: 1;
+    --nacar: -1;
+    --formon: 0;
+    --izq: 66.667%;
+    --der: 0%;
+  }
+
+  .caja {
+    position: relative;
+    display: grid;
+    gap: 0.875rem;
+    justify-items: center;
+    container-type: inline-size;
+  }
+
+  .cabeza,
+  .pestanas,
+  .detalle {
+    width: 100%;
+  }
+
+  .cabeza p {
+    margin-top: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .lista,
+  .lista li {
+    display: contents;
+  }
+
+  /* En el celular las curvas cruzarían el texto: solo salen en pantallas anchas. */
+  .curvas {
+    display: none;
+  }
+
+  /* ---------- Pestañas ---------- */
+  .pestanas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    min-width: 0;
+    border-radius: 0.875rem;
+    background: var(--color-mesa);
+    transition:
+      --izq var(--va-izq, var(--duracion-media)) var(--ease-suave),
+      --der var(--va-der, var(--duracion-media)) var(--ease-suave);
+  }
+
+  /* El borde de adelante sale primero y el de atrás lo alcanza. */
+  .pestanas[data-hacia="derecha"] {
+    --va-der: 260ms;
+    --va-izq: 520ms;
+  }
+
+  .pestanas[data-hacia="izquierda"] {
+    --va-izq: 260ms;
+    --va-der: 520ms;
+  }
+
+  .pestanas label,
+  .marca span {
+    display: grid;
+    place-items: center;
+    min-height: 3.25rem;
+    color: var(--color-tinta-suave);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pestanas input:focus-visible + label {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+    border-radius: 0.875rem;
+  }
+
+  .marca {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--color-accion);
+    clip-path: inset(
+      5px calc(var(--der) + 5px) 5px calc(var(--izq) + 5px) round var(--radius-boton)
+    );
+    pointer-events: none;
+  }
+
+  .marca span {
+    color: var(--color-accion-letra);
+  }
+
+  @container (width < 20rem) {
+    .pestanas label,
+    .marca span {
+      font-size: 1rem;
+    }
+  }
+
+  /* Letra muy grande: las pestañas se apilan y no hay marca que se deslice. */
+  @container (width < 15rem) {
+    .pestanas {
+      grid-template-columns: 1fr;
+    }
+
+    .marca {
+      display: none;
+    }
+
+    .pestanas input:checked + label {
+      border-radius: 0.875rem;
+      color: var(--color-accion-letra);
+      background: var(--color-accion);
+    }
+  }
+
+  /* ---------- Los tres celulares ---------- */
+  .lista :global(.celular) {
+    /* --q es su lugar, más lo que lo lleve el dedo. --lejos es lo mismo sin signo. */
+    --q: calc(var(--lugar) + var(--arrastre, 0));
+    --lejos: max(var(--q), -1 * var(--q));
+    --w: min(14.75rem, 64vw);
+    z-index: calc(3 - 2 * max(var(--lugar), -1 * var(--lugar)));
+    grid-area: 4 / 1;
+    transform: translate(calc(var(--q) * 76%), calc(var(--lejos) * 2%)) perspective(100rem)
+      translateZ(calc(var(--lejos) * -14rem)) rotateY(calc(var(--q) * -24deg));
+    transform-style: preserve-3d;
+    transition:
+      transform var(--duracion-media) var(--ease-suave),
+      scale var(--duracion-rapida) var(--ease-suave);
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .lista :global(.celular[data-ejemplo="musgo"]) {
+    --lugar: var(--musgo);
+  }
+
+  .lista :global(.celular[data-ejemplo="nacar"]) {
+    --lugar: var(--nacar);
+  }
+
+  .lista :global(.celular[data-ejemplo="formon"]) {
+    --lugar: var(--formon);
+  }
+
+  .lista[data-arrastrando] :global(.celular) {
+    transition-duration: 0s;
+  }
+
+  .detalle {
+    grid-area: 5 / 1;
+    padding-top: 1.25rem;
+    font-size: 1.0625rem;
+  }
+
+  .detalle p {
+    max-width: 34em;
+    margin-top: 0.375rem;
+  }
+
+  .detalle .aviso {
+    color: var(--color-tinta-suave);
+    font-size: 1rem;
+  }
+
+  .enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: 0.375rem;
+    font-weight: 600;
+    text-decoration: underline 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  .enlace:focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 3px;
+  }
+
+  /* Solo el del centro se abre y muestra su texto. Los otros dos vienen al centro al tocarlos. */
+  .lista :global(.abrir),
+  .detalle {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .ejemplos:has(#ver-musgo:checked) :global([data-ejemplo="musgo"].detalle),
+  .ejemplos:has(#ver-nacar:checked) :global([data-ejemplo="nacar"].detalle),
+  .ejemplos:has(#ver-formon:checked) :global([data-ejemplo="formon"].detalle),
+  .ejemplos:has(#ver-musgo:checked) :global([data-ejemplo="musgo"] .abrir),
+  .ejemplos:has(#ver-nacar:checked) :global([data-ejemplo="nacar"] .abrir),
+  .ejemplos:has(#ver-formon:checked) :global([data-ejemplo="formon"] .abrir) {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 320ms;
+  }
+
+  .ejemplos:has(#ver-musgo:checked) :global([data-ejemplo="musgo"] .traer),
+  .ejemplos:has(#ver-nacar:checked) :global([data-ejemplo="nacar"] .traer),
+  .ejemplos:has(#ver-formon:checked) :global([data-ejemplo="formon"] .traer) {
+    display: none;
+  }
+
+  /* Sin JavaScript se ven los tres: ninguno viaja, porque el nombre no se puede repetir. */
+  @media (scripting: enabled) {
+    .ejemplos:has(#ver-musgo:checked) :global([data-ejemplo="musgo"].celular),
+    .ejemplos:has(#ver-nacar:checked) :global([data-ejemplo="nacar"].celular),
+    .ejemplos:has(#ver-formon:checked) :global([data-ejemplo="formon"].celular) {
+      view-transition-name: celular;
+    }
+
+    .ejemplos:has(#ver-musgo:checked) :global([data-ejemplo="musgo"] .abrir > span),
+    .ejemplos:has(#ver-nacar:checked) :global([data-ejemplo="nacar"] .abrir > span),
+    .ejemplos:has(#ver-formon:checked) :global([data-ejemplo="formon"] .abrir > span) {
+      view-transition-name: abrir;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .ejemplos {
+      padding-block: clamp(3rem, 9svh, 7rem) 4rem;
+    }
+
+    .caja {
+      grid-template: auto auto 1fr / minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: 1.75rem 4rem;
+      justify-items: start;
+    }
+
+    .cabeza {
+      grid-area: 1 / 1;
+      padding-top: 2.5rem;
+    }
+
+    .cabeza p {
+      margin-top: 1.25rem;
+      font-size: 1.1875rem;
+    }
+
+    .pestanas {
+      grid-area: 2 / 1;
+    }
+
+    .pestanas label,
+    .marca span {
+      font-size: 1.1875rem;
+    }
+
+    .detalle {
+      grid-area: 3 / 1;
+      font-size: 1.1875rem;
+    }
+
+    .lista :global(.celular) {
+      --w: clamp(15.625rem, 37svh, 18rem);
+      grid-area: 1 / 2 / 4;
+      justify-self: center;
+    }
+
+    /* Empiezan después de la columna del texto. */
+    .curvas {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--color-curva);
+      stroke-width: 1.2;
+      mask: linear-gradient(90deg, transparent 44%, #000 62%);
+    }
+  }
+
+  @media (min-width: 100rem) {
+    .lista :global(.celular) {
+      --w: clamp(15.625rem, 37svh, 20.5rem);
+      left: 3.5rem;
+    }
+  }
+
+  @media (scripting: none) {
+    .curvas,
+    .pestanas,
+    .lista :global(.traer) {
+      display: none;
+    }
+
+    .lista {
+      display: grid;
+      gap: 3.5rem;
+    }
+
+    .lista li {
+      display: grid;
+      gap: 1rem;
+      justify-items: center;
+    }
+
+    .lista :global(.celular),
+    .detalle {
+      grid-area: auto;
+      transform: none;
+    }
+
+    .lista :global(.celular) {
+      left: 0;
+    }
+
+    .lista :global(.abrir),
+    .detalle {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  @media (scripting: none) and (min-width: 60rem) {
+    .lista {
+      grid-area: 2 / 1 / 4 / 3;
+    }
+
+    .lista li {
+      grid-template-columns: auto 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pestanas,
+    .detalle,
+    .lista :global(.celular),
+    .lista :global(.abrir) {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  import "./deslizar";
+</script>

@@ -111,10 +111,13 @@ import Logo from "./Logo.astro";
   import { alDesplazar } from "../desplazamiento";
 
   const encabezado = document.querySelector(".encabezado")!;
-  let antes = alDesplazar((ahora) => {
+  let antes = 0;
+  function acomodar(ahora: number) {
     encabezado.toggleAttribute("data-vidrio", ahora > 40);
     if (ahora && Math.abs(ahora - antes) < 6) return;
     encabezado.toggleAttribute("data-oculto", ahora > antes && ahora > 40);
     antes = ahora;
-  });
+  }
+  // También al llegar directo a una sección o al volver con «Atrás»: la página ya empieza abajo.
+  acomodar(alDesplazar(acomodar));
 </script>
