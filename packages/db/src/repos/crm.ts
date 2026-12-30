@@ -1,7 +1,8 @@
-import { asc, desc, eq, inArray, or } from "drizzle-orm";
+import { and, asc, count, desc, eq, getTableColumns, inArray, max, or } from "drizzle-orm";
 import { ulid } from "ulid";
 import { diferencias, loteConAuditoria, type EntradaAuditoria } from "../auditoria.ts";
 import type { Base } from "../conexion.ts";
+import { visitaQueCuenta } from "./enlaces.ts";
 import {
   actividades,
   auditoria,
@@ -9,6 +10,7 @@ import {
   empresas,
   enlacesDemo,
   ESTADOS_SOLICITUD,
+  eventos,
   solicitudes,
   type TIPOS_ACTIVIDAD,
 } from "../esquema/index.ts";
@@ -150,7 +152,17 @@ export async function obtenerEmpresa(base: Base, id: string) {
       .where(eq(actividades.empresaId, id))
       .orderBy(desc(actividades.ocurridaEn))
       .limit(LIMITE),
-    base.select().from(enlacesDemo).where(eq(enlacesDemo.empresaId, id)),
+    base
+      .select({
+        ...getTableColumns(enlacesDemo),
+        visitas: count(eventos.id),
+        ultimaVisita: max(eventos.ocurridoEn),
+      })
+      .from(enlacesDemo)
+      .leftJoin(eventos, and(eq(eventos.ref, enlacesDemo.codigo), visitaQueCuenta))
+      .where(eq(enlacesDemo.empresaId, id))
+      .groupBy(enlacesDemo.id)
+      .orderBy(desc(enlacesDemo.creadoEn)),
   ]);
   const [encontrada] = empresa;
   return encontrada

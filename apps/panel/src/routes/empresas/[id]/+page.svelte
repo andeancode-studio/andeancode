@@ -5,6 +5,7 @@
     BOTON,
     BOTON_SECUNDARIO,
     CAMPO,
+    DEMOS_TEXTO,
     ENLACE,
     ETAPAS_TEXTO,
   } from "#lib/etiquetas.ts";
@@ -227,16 +228,60 @@
     {/if}
   </section>
 
-  {#if data.enlaces.length > 0}
-    <section class="mt-10" aria-labelledby="titulo-enlaces">
-      <h2 id="titulo-enlaces" class="text-xl font-semibold">Enlaces ?r=</h2>
-      <ul class="mt-3">
+  <section class="mt-10" aria-labelledby="titulo-enlaces">
+    <h2 id="titulo-enlaces" class="text-xl font-semibold">Enlaces a las demos</h2>
+    <p class="mt-2 max-w-xl text-tinta-suave">
+      Cada enlace lleva un código ?r= propio: cuando el prospecto abre la demo, su visita aparece
+      aquí y en Hoy.
+    </p>
+    {#if errores("enlace").enlace || errores("enlace").demo}
+      <p class="mt-3 text-arcilla" role="alert">
+        {errores("enlace").enlace?.[0] ?? errores("enlace").demo?.[0]}
+      </p>
+    {/if}
+    <form method="POST" action="?/enlace" class="mt-4 flex flex-wrap items-end gap-4">
+      <label class="block">
+        <span class="font-semibold">Demo</span>
+        <select class={CAMPO} name="demo" required>
+          {#each Object.entries(DEMOS_TEXTO) as [demo, texto] (demo)}
+            <option value={demo}>{texto}</option>
+          {/each}
+        </select>
+      </label>
+      <button class={BOTON}>Crear enlace</button>
+    </form>
+    {#if data.enlaces.length > 0}
+      <ul class="mt-6 grid max-w-3xl gap-4">
         {#each data.enlaces as enlace (enlace.id)}
-          <li><code>{enlace.codigo}</code>{enlace.demo ? ` · ${enlace.demo}` : ""}</li>
+          <li class="rounded-boton border border-curva p-4">
+            <p class="font-semibold">
+              {enlace.demo ? DEMOS_TEXTO[enlace.demo] : "Sin demo"} · <code>{enlace.codigo}</code>
+              {#if enlace.desactivadoEn}<span class="text-tinta-suave"> · desactivado</span>{/if}
+            </p>
+            {#if enlace.url && !enlace.desactivadoEn}
+              <label class="mt-2 block">
+                <span class="text-tinta-suave">Enlace para enviar</span>
+                <input class={CAMPO} readonly value={enlace.url} />
+              </label>
+            {/if}
+            <p class="mt-2 text-tinta-suave">
+              {enlace.visitas === 1
+                ? "1 visita"
+                : `${enlace.visitas} visitas`}{enlace.ultimaVisitaTexto
+                ? ` · la última el ${enlace.ultimaVisitaTexto}`
+                : ""}
+            </p>
+            {#if !enlace.desactivadoEn}
+              <form method="POST" action="?/apagar" class="mt-2">
+                <input type="hidden" name="enlace" value={enlace.id} />
+                <button class={BOTON_SECUNDARIO}>Desactivar</button>
+              </form>
+            {/if}
+          </li>
         {/each}
       </ul>
-    </section>
-  {/if}
+    {/if}
+  </section>
 
   <section class="mt-16 max-w-xl border-t border-curva pt-6" aria-labelledby="titulo-suprimir">
     <h2 id="titulo-suprimir" class="text-xl font-semibold">Suprimir datos (Ley 1581)</h2>

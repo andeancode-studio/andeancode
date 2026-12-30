@@ -224,6 +224,20 @@ Decidido en la revisión del bloque 0 (Samuel).
   (D-029). Los números extranjeros con `+` se siguen aceptando.
 - El error de un correo de más de 254 caracteres sale en español.
 
+## D-031. Enlaces `?r=` a las demos
+
+Decidido en el bloque P5.
+
+- **El código se arma solo**, con el nombre del negocio recortado a 24 caracteres y un sufijo de 4
+  al azar sin letras confusas (`cafe-de-prueba-x7k2`). No lleva nombres de personas. Si choca con
+  uno existente, se prueba otro.
+- **Cada enlace es para una demo** y se crea desde la ficha de la empresa, que muestra la dirección
+  para copiar, las visitas y la última.
+- **Un enlace se desactiva, no se borra**: si se reenvió a otra persona, las visitas que lleguen
+  después ya no cuentan para la empresa, ni en la ficha ni en Hoy.
+- **Las direcciones de las demos viven en `packages/dominio`** y cambian cuando haya dominio propio.
+- **Cada demo envía la señal desde su propio repositorio**, con el fragmento de `docs/CONTRATO.md`.
+
 ## D-032. Sistema de diseño «Relieve»
 
 Decidido en el bloque W1 (Samuel). Reemplaza los valores provisionales de los tokens. La guía de uso

@@ -4,6 +4,8 @@ import {
   cambiarEstadoSolicitud,
   convertirSolicitud,
   crearEmpresa,
+  crearEnlace,
+  desactivarEnlace,
   formatearFecha,
   listarEmpresas,
   listarSolicitudes,
@@ -16,7 +18,17 @@ import {
   type Socio,
 } from "@andeancode/db";
 import { ESTADOS_SOLICITUD, TIPOS_ACTIVIDAD } from "@andeancode/db/esquema";
-import { aHoraBogota, desdeHoraBogota, ETAPAS, puedePasar, type Etapa } from "@andeancode/dominio";
+import {
+  aHoraBogota,
+  codigoParaEmpresa,
+  desdeHoraBogota,
+  ETAPAS,
+  puedePasar,
+  URL_DEMOS,
+  urlDelEnlace,
+  type DemoConUrl,
+  type Etapa,
+} from "@andeancode/dominio";
 import { z } from "zod";
 
 /**
@@ -174,6 +186,11 @@ export async function fichaEmpresa(base: Base, id: string) {
       ...actividad,
       cuando: formatearFecha(actividad.ocurridaEn),
     })),
+    enlaces: ficha.enlaces.map((enlace) => ({
+      ...enlace,
+      url: enlace.demo ? urlDelEnlace(enlace.demo, enlace.codigo) : null,
+      ultimaVisitaTexto: enlace.ultimaVisita ? formatearFecha(enlace.ultimaVisita) : null,
+    })),
   };
 }
 
@@ -247,5 +264,32 @@ export const suprimir = (base: Base, socio: Socio, id: string, formulario: FormD
       return { ok: false, errores: { confirmacion: ["Escriba el nombre exacto para confirmar."] } };
     }
     await suprimirEmpresa(base, socio.id, empresa.id);
+    return { ok: true };
+  });
+
+const DEMOS_CON_URL = Object.keys(URL_DEMOS) as [DemoConUrl, ...DemoConUrl[]];
+
+const esquemaEnlace = z.object({ demo: z.enum(DEMOS_CON_URL, "Elija una demo.") });
+
+/** Un enlace `?r=` nuevo para enviar al prospecto (P5). */
+export const nuevoEnlace = (base: Base, socio: Socio, id: string, formulario: FormData) =>
+  conEmpresa(base, id, async (empresa) => {
+    const datos = esquemaEnlace.safeParse(leer(formulario));
+    if (!datos.success) return { ok: false, errores: errores(datos.error) };
+    await crearEnlace(base, socio.id, {
+      empresaId: empresa.id,
+      demo: datos.data.demo,
+      codigo: () => codigoParaEmpresa(empresa.nombre),
+    });
+    return { ok: true };
+  });
+
+/** Desactiva un enlace, por ejemplo si se reenvió a otra persona. */
+export const apagarEnlace = (base: Base, socio: Socio, id: string, formulario: FormData) =>
+  conEmpresa(base, id, async (empresa) => {
+    const enlace = String(formulario.get("enlace") ?? "");
+    if (!(await desactivarEnlace(base, socio.id, empresa.id, enlace))) {
+      return { ok: false, errores: { enlace: ["Ese enlace no existe o ya está desactivado."] } };
+    }
     return { ok: true };
   });
