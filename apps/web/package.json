@@ -17,7 +17,7 @@
     "@andeancode/ui": "workspace:*",
     "@astrojs/svelte": "9.1.7",
     "@tailwindcss/vite": "4.3.5",
-    "astro": "7.5.2",
+    "astro": "7.5.3",
     "svelte": "5.63.0",
     "tailwindcss": "4.3.5"
   },
