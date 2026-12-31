@@ -43,7 +43,7 @@ for (const modo of ["light", "dark"] as const) {
     await page.addStyleTag({
       content: `svg, canvas, .marca, .barra { display: none !important }
         .cuadro img { visibility: hidden !important }
-        .encabezado { position: absolute !important }
+        .encabezado { position: absolute !important; background-image: none !important }
         .origen label { background-image: none !important }`,
     });
     const { violations, incomplete } = await new AxeBuilder({ page }).analyze();
