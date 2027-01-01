@@ -1,0 +1,731 @@
+---
+// «La suya sale de su negocio»: a la izquierda, lo que un negocio ya tiene; a la derecha, la pieza de su página
+// que salió de ahí. Se escoge el negocio con botones de opción, sin JavaScript.
+import { Image } from "astro:assets";
+import corona from "../imagenes/ejemplos/corona.webp";
+import modelo from "../imagenes/ejemplos/modelo-implante.webp";
+import monte from "../imagenes/ejemplos/monte.webp";
+import pilar from "../imagenes/ejemplos/pilar.webp";
+import raiz from "../imagenes/ejemplos/raiz.webp";
+import tablones from "../imagenes/ejemplos/tablones.webp";
+import vetaOscura from "../imagenes/ejemplos/veta-nogal-oscura.webp";
+import zocalos from "../imagenes/ejemplos/zocalos.webp";
+import "./negocios.css";
+import Calendario from "./piezas/Calendario.astro";
+import Comedor from "./piezas/Comedor.astro";
+
+const mundos = [
+  { id: "formon", lugar: "taller", foto: tablones, alt: "Tablones con medidas escritas con tiza." },
+  { id: "musgo", lugar: "glamping", foto: monte, alt: "Montañas verdes con niebla." },
+  { id: "nacar", lugar: "consultorio", foto: modelo, alt: "Modelo de un implante dental." },
+] as const;
+---
+
+<section class="suya" aria-labelledby="titulo-suya">
+  <div class="intro max-w-pagina mx-auto px-5">
+    <h2 id="titulo-suya" class="text-portada">
+      La suya sale de su negocio
+    </h2>
+    <p class="text-entrada">
+      Antes de diseñar miramos lo que usted ya tiene: el lugar, lo que vende y cómo habla. De ahí
+      salen los colores, la letra, lo que la página pregunta y si trata de tú o de usted.
+    </p>
+  </div>
+  <div class="max-w-pagina mx-auto px-5">
+    <fieldset class="origen">
+      <legend>Esta página salió de un</legend>
+      <div>
+        {mundos.map(({ id, lugar }, i) => (
+          <>
+            <input class="sr-only" type="radio" name="origen" id={`sale-${id}`} checked={i === 0} />
+            <label for={`sale-${id}`}>{lugar}</label>
+          </>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+
+  {mundos.map(({ id, foto, alt }) => (
+    <div class:list={["mundo", id]}>
+      <div class="cuadro">
+        <Image
+          format="avif"
+          class="base"
+          src={foto}
+          alt={alt}
+          width={Math.min(foto.width, 1300)}
+          quality={45}
+        />
+        {id === "formon" && (
+          <>
+            <div class="par tiza">
+              <p class="tiene">
+                <span class="rotulo">La tiza que marca el corte</span>
+              </p>
+              <div class="queda">
+                <Comedor sigue />
+              </div>
+            </div>
+            <div class="par">
+              <p class="tiene mensaje">
+                <span>Buenas, ¿me cotiza un comedor?</span>
+              </p>
+              <div class="queda">
+                <p class="dice">¿Qué mueble buscas?</p>
+              </div>
+            </div>
+            <div class="par color">
+              <p class="tiene">
+                <Image format="avif" class="muestra" src={vetaOscura} alt="" quality={45} />
+                <span class="rotulo">El nogal con tono oscuro</span>
+              </p>
+              <div class="queda">
+                <span class="pulsador">Cotizar</span>
+              </div>
+            </div>
+          </>
+        )}
+        {id === "musgo" && (
+          <>
+            <div class="par zocalos">
+              <p class="tiene">
+                <Image format="avif" class="muestra" src={zocalos} alt="" quality={50} />
+                <span class="rotulo">Los zócalos de Guatapé</span>
+              </p>
+              <div class="queda">
+                <div class="friso" />
+              </div>
+            </div>
+            <div class="par">
+              <p class="tiene mensaje">
+                <span>¿Tienen cupo para el puente?</span>
+              </p>
+              <div class="queda">
+                <p class="dice">Fechas de su estadía</p>
+                <Calendario desde={10} hasta={30} />
+              </div>
+            </div>
+            <div class="par color">
+              <p class="tiene">
+                <span class="rotulo">El verde del monte</span>
+              </p>
+              <div class="queda">
+                <span class="pulsador">Ver disponibilidad</span>
+              </div>
+            </div>
+          </>
+        )}
+        {id === "nacar" && (
+          <>
+            <div class="par">
+              <p class="tiene mensaje">
+                <span>¿Cuánto vale un implante?</span>
+              </p>
+              <div class="queda">
+                <p class="dice">Su plan y su presupuesto, por escrito antes de empezar</p>
+              </div>
+            </div>
+            <div class="par modelo">
+              <p class="tiene">
+                <span class="rotulo">El modelo que se muestra en la consulta</span>
+              </p>
+              <div class="queda">
+                <div
+                  class="acostado"
+                  role="img"
+                  aria-label="Implante dental en tres piezas: la raíz, el pilar y la corona."
+                >
+                  <img class="raiz" src={raiz.src} width="182" height="460" alt="" loading="lazy" />
+                  <img
+                    class="pilar"
+                    src={pilar.src}
+                    width="170"
+                    height="238"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <img
+                    class="corona"
+                    src={corona.src}
+                    width="270"
+                    height="244"
+                    alt=""
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="par">
+              <p class="tiene mensaje">
+                <span>¿Me pueden atender el jueves?</span>
+              </p>
+              <div class="queda">
+                <p class="dice menor">¿Qué le gustaría valorar?</p>
+                <span class="pulsador">Agendar valoración</span>
+              </div>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  ))}
+
+  <div class="salida max-w-pagina mx-auto px-5">
+    <p class="fuente formon-fuente">La veta también es generada con IA.</p>
+    <p class="fuente musgo-fuente">
+      Foto de los zócalos, recortada:{" "}
+      <a href="https://commons.wikimedia.org/wiki/File:Z%C3%B3calos_de_Guatap%C3%A9_1.jpg">
+        Alejandro Rojas (SajoR)
+      </a>
+      , con licencia{" "}
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>
+    </p>
+    <h3>Con estos tres nos tocó inventar. Con el suyo ya hay de dónde sacar.</h3>
+    <p class="text-tinta-suave remate">
+      Si ya tiene logo y colores, los usamos. Si no, se los proponemos. Usted aprueba el estilo
+      antes de que empecemos a construir.
+    </p>
+  </div>
+</section>
+
+<style>
+  .suya {
+    padding-top: clamp(2.25rem, 1rem + 6vw, 7rem);
+    overflow: clip;
+  }
+
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .intro p {
+    max-width: 34em;
+  }
+
+  /* ---------- De qué negocio salió ---------- */
+  .origen {
+    margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+
+  .origen > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(1rem, 5vw, 1.5rem);
+  }
+
+  .origen legend,
+  .origen label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    font-size: clamp(1.0625rem, 0.95rem + 0.7vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .origen label {
+    color: var(--color-tinta-suave);
+    background: linear-gradient(var(--color-accion), var(--color-accion)) 0 calc(50% + 0.9em) / 0
+      3px no-repeat;
+    cursor: pointer;
+    transition:
+      background-size var(--duracion-media) var(--ease-suave),
+      color var(--duracion-rapida);
+  }
+
+  .origen input:checked + label {
+    color: var(--color-tinta);
+    background-size: 100% 3px;
+  }
+
+  .origen input:focus-visible + label {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  @media (hover: hover) {
+    .origen label:hover {
+      color: var(--color-tinta);
+    }
+  }
+
+  @media (min-width: 30em) {
+    .origen legend {
+      float: left;
+      margin-right: 0.5em;
+    }
+  }
+
+  /* ---------- El cuadro: --parte es lo que ocupa el negocio; el resto es su página ---------- */
+  .mundo {
+    --parte: 41%;
+    display: none;
+    margin-top: 0.75rem;
+  }
+
+  .suya:has(#sale-formon:checked) .mundo.formon,
+  .suya:has(#sale-musgo:checked) .mundo.musgo,
+  .suya:has(#sale-nacar:checked) .mundo.nacar {
+    display: block;
+  }
+
+  .cuadro {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 29rem;
+    overflow: clip;
+    /* El cambio entra por la izquierda: desde el negocio hacia su página. */
+    animation: entra 500ms var(--ease-viaje);
+  }
+
+  @keyframes entra {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  .base {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--parte);
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* La foto va más grande y corrida, para que la tiza quede justo bajo el punto. */
+  .formon .base {
+    top: min(0px, 3.1vw - 4.8rem);
+    height: 106%;
+    object-position: 42% 0;
+  }
+
+  @media (max-width: 59.99rem) {
+    .formon .base {
+      top: -16%;
+      height: 120%;
+      object-position: 54.6% 0;
+    }
+  }
+
+  .musgo .base {
+    object-position: 46% 50%;
+  }
+
+  .nacar .base {
+    object-position: 49% 50%;
+  }
+
+  /* ---------- Una pareja: lo que tiene, la línea y en lo que se convirtió ---------- */
+  /* --x y --y ubican el punto sobre la foto. La línea va a la altura de --y. */
+  .par {
+    --margen: 1rem;
+    --x: 1.5rem;
+    --y: 50%;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--parte) minmax(0, 1fr);
+  }
+
+  .tiene {
+    position: relative;
+    min-height: 8.5rem;
+  }
+
+  .queda {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 1rem 1.25rem 1rem 1.5rem;
+  }
+
+  /* Dos tramos que se tocan justo en la unión: blanco sobre la foto y del color del negocio en su página. */
+  .tiene::after,
+  .queda::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--y) - 1px);
+    height: 2px;
+  }
+
+  .tiene::after {
+    right: 0;
+    left: calc(var(--x) + 0.5rem);
+    background: #fff;
+    box-shadow: 0 0 2px #000a;
+  }
+
+  .queda::before {
+    left: 0;
+    width: 1rem;
+    background: var(--acento);
+  }
+
+  /* El punto señala algo que se ve en la foto. */
+  .tiene:not(.mensaje)::before {
+    content: "";
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    z-index: 1;
+    width: 1rem;
+    aspect-ratio: 1;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #0006;
+    translate: -50% -50%;
+  }
+
+  .rotulo {
+    position: absolute;
+    top: calc(var(--y) + 0.875rem);
+    right: 0.5rem;
+    left: calc(var(--margen) - 0.5rem);
+    z-index: 1;
+    width: fit-content;
+    max-width: 9.5em;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    color: #fff;
+    background: #0f1512d9;
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  .muestra {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Lo que el negocio escucha le llega como un mensaje. La línea sale de él. */
+  .mensaje {
+    display: flex;
+    align-items: center;
+    padding: 0 1.25rem 0 var(--margen);
+  }
+
+  .mensaje span {
+    position: relative;
+    z-index: 1;
+    padding: 0.625rem 0.75rem;
+    border-radius: 1rem 1rem 1rem 0.25rem;
+    color: var(--color-tinta);
+    background: #fff;
+    font-weight: 600;
+    line-height: 1.3;
+    text-wrap: balance;
+    box-shadow: 0 0.25rem 1rem #0a0f0c66;
+  }
+
+  /* ---------- En lo que se convirtió ---------- */
+  .queda .dice {
+    font-size: clamp(1.5rem, 0.8rem + 3.2vw, 4.25rem);
+  }
+
+  .queda .dice.menor {
+    margin-bottom: 0.875rem;
+    font-size: clamp(1.25rem, 0.9rem + 1.6vw, 2.5rem);
+  }
+
+  .queda .pulsador {
+    padding-inline: 1rem;
+  }
+
+  .queda :global(.calendario) {
+    max-width: 34rem;
+    margin: 0.75rem -0.75rem 0;
+    font-size: clamp(0.9375rem, 0.7rem + 1vw, 1.25rem);
+  }
+
+  .tiza {
+    --x: 62%;
+    --y: 36%;
+  }
+
+  /* Aquí la línea azul es la misma medida de la mesa. El rótulo va arriba para no tapar la tiza. */
+  .tiza .queda,
+  .zocalos .queda {
+    padding: 0;
+  }
+
+  .tiza .queda::before,
+  .zocalos .queda::before {
+    display: none;
+  }
+
+  .tiza .rotulo {
+    left: min(var(--margen) - 0.5rem, var(--x) - 0.75rem);
+    top: auto;
+    bottom: calc(100% - var(--y) + 0.875rem);
+  }
+
+  .zocalos .queda {
+    justify-content: flex-start;
+  }
+
+  .musgo .color {
+    --x: 50%;
+  }
+
+  .zocalos {
+    --y: 1.75rem;
+  }
+
+  .zocalos .muestra {
+    object-position: 0 0;
+  }
+
+  .modelo {
+    --x: 49%;
+    --y: 46%;
+  }
+
+  /* El implante acostado: la raíz, el pilar y la corona en fila, sobre la línea. --k es la escala. */
+  .acostado {
+    --k: 0.195;
+    position: absolute;
+    top: var(--y);
+    left: 0;
+  }
+
+  .acostado img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none;
+    width: calc(var(--ancho) * var(--k));
+    height: auto;
+    transform-origin: 0 0;
+    transform: translate(calc(var(--hasta) * var(--k) + 1rem), calc(var(--ancho) * var(--k) * -0.5))
+      rotate(90deg);
+  }
+
+  .acostado .raiz {
+    --ancho: 182px;
+    --hasta: 460px;
+  }
+
+  .acostado .pilar {
+    --ancho: 170px;
+    --hasta: 730px;
+  }
+
+  .acostado .corona {
+    --ancho: 270px;
+    --hasta: 1010px;
+  }
+
+  @media (max-width: 22.5rem) {
+    .acostado {
+      --k: 0.165;
+    }
+
+    .queda .pulsador {
+      padding-inline: 0.75rem;
+      font-size: 0.9375rem;
+      white-space: nowrap;
+    }
+  }
+
+  /* ---------- Cierre ---------- */
+  .salida {
+    display: grid;
+    gap: 1rem;
+    padding-block: 0.75rem clamp(2.5rem, 1.5rem + 5vw, 6.5rem);
+  }
+
+  .salida h3 {
+    max-width: 20em;
+    margin-top: clamp(1rem, 3vw, 2.5rem);
+    font-size: clamp(1.375rem, 1.1rem + 1.3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .remate {
+    max-width: 36em;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  }
+
+  .fuente {
+    display: none;
+    color: var(--color-tinta-suave);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  .fuente a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .suya:has(#sale-formon:checked) .formon-fuente,
+  .suya:has(#sale-musgo:checked) .musgo-fuente {
+    display: block;
+  }
+
+  @media (min-width: 60rem) {
+    .intro {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 4rem;
+      align-items: end;
+    }
+
+    .mundo {
+      --parte: 42%;
+    }
+
+    .cuadro {
+      min-height: 44rem;
+    }
+
+    /* Lo de la izquierda empieza donde empieza el texto de la página. */
+    .par {
+      --margen: max(1.25rem, (100vw - 72rem) / 2 + 1.25rem);
+      --x: calc(var(--margen) + 0.75rem);
+    }
+
+    .tiene::after {
+      left: calc(var(--x) + 0.75rem);
+    }
+
+    .tiene:not(.mensaje)::before {
+      width: 1.5rem;
+    }
+
+    .rotulo,
+    .tiza .rotulo {
+      left: min(var(--margen), var(--x) - 0.75rem);
+      max-width: 21em;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .mensaje span {
+      padding: 0.875rem 1.125rem;
+      font-size: 1.375rem;
+      letter-spacing: -0.01em;
+    }
+
+    .queda {
+      padding: 1.5rem 4rem;
+    }
+
+    .queda::before {
+      width: 3rem;
+    }
+
+    .queda .pulsador {
+      min-height: 3.5rem;
+      padding-inline: 1.75rem;
+      font-size: 1.25rem;
+    }
+
+    .queda :global(.calendario) {
+      margin-inline: 0;
+    }
+
+    .tiza {
+      --x: calc(3.8rem + 55.8%);
+    }
+
+    .tiza .rotulo {
+      bottom: calc(100% - var(--y) + 3rem);
+    }
+
+    .zocalos {
+      --y: 3.25rem;
+    }
+
+    .zocalos .tiene {
+      min-height: 14rem;
+    }
+
+    .zocalos :global(.friso) {
+      height: 5.5rem;
+    }
+
+    .musgo .color {
+      --x: 60%;
+    }
+
+    .musgo .color .rotulo {
+      left: calc(60% - 0.75rem);
+    }
+
+    .modelo {
+      --x: 50.5%;
+      --y: 56%;
+    }
+
+    .acostado {
+      --k: 0.62;
+    }
+
+    .nacar .par:first-of-type .tiene {
+      min-height: 17rem;
+    }
+
+    .salida {
+      grid-template-columns: 1.15fr 1fr;
+      gap: 0 4rem;
+    }
+
+    .fuente {
+      grid-column: 1 / -1;
+    }
+
+    .remate {
+      margin-top: 2.5rem;
+    }
+  }
+
+  /* Letra muy grande: cada pieza va debajo de lo que le dio origen. */
+  @media (max-width: 17.9em) {
+    .par {
+      grid-template-columns: 1fr;
+    }
+
+    .base {
+      width: 100%;
+    }
+
+    .queda {
+      background: var(--piso);
+    }
+
+    .queda::before {
+      display: none;
+    }
+
+    .modelo .queda {
+      min-height: 9rem;
+    }
+
+    .modelo .acostado {
+      top: 50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cuadro {
+      animation: none;
+    }
+
+    .origen label {
+      transition: none;
+    }
+  }
+</style>

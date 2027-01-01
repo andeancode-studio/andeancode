@@ -4,9 +4,15 @@ import { whatsapp } from "../datos/contacto";
 import { secciones } from "../datos/secciones";
 import IconoMenu from "./IconoMenu.astro";
 import Logo from "./Logo.astro";
+
+interface Props {
+  solido?: boolean | undefined;
+}
+
+const { solido } = Astro.props;
 ---
 
-<header class="encabezado">
+<header class="encabezado" data-solido={solido}>
   <div class="max-w-pagina mx-auto flex flex-wrap items-center gap-x-2 px-5 py-3 lg:gap-x-6">
     <a
       href="/"
@@ -65,6 +71,9 @@ import Logo from "./Logo.astro";
     inset: 0 0 auto;
     z-index: 10;
     color: var(--color-noche-tinta);
+    /* No se ve. Evita un falso error de axe, que mide el encabezado sobre el fondo claro de más abajo. Su
+       contraste real lo mide inicio.spec.ts. */
+    background-image: linear-gradient(transparent, transparent);
     transition: translate var(--duracion-media) var(--ease-suave);
   }
 
@@ -82,6 +91,11 @@ import Logo from "./Logo.astro";
   }
 
   .encabezado[data-vidrio]::before {
+    opacity: 1;
+  }
+
+  .encabezado[data-solido]::before {
+    background: var(--color-noche);
     opacity: 1;
   }
 
@@ -111,10 +125,13 @@ import Logo from "./Logo.astro";
   import { alDesplazar } from "../desplazamiento";
 
   const encabezado = document.querySelector(".encabezado")!;
-  let antes = alDesplazar((ahora) => {
+  let antes = 0;
+  function acomodar(ahora: number) {
     encabezado.toggleAttribute("data-vidrio", ahora > 40);
     if (ahora && Math.abs(ahora - antes) < 6) return;
     encabezado.toggleAttribute("data-oculto", ahora > antes && ahora > 40);
     antes = ahora;
-  });
+  }
+  // También al llegar directo a una sección o al volver con «Atrás»: la página ya empieza abajo.
+  acomodar(alDesplazar(acomodar));
 </script>

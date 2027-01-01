@@ -6,7 +6,7 @@ import type { Page } from "@playwright/test";
 export async function conTodasLasSecciones(page: Page) {
   await page.route("**/*", (route) => {
     const { pathname } = new URL(route.request().url());
-    const archivo = join("./.astro/todas", pathname.endsWith("/") ? "index.html" : pathname);
+    const archivo = join("./.astro/todas", pathname, pathname.endsWith("/") ? "index.html" : "");
     return existsSync(archivo) ? route.fulfill({ path: archivo }) : route.fulfill({ status: 404 });
   });
 }

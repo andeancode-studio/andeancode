@@ -52,13 +52,8 @@ test("encabezado, menú y pie muestran las mismas secciones y el correo", async 
 });
 
 test("el CSS construido conserva el desenfoque para iPhone antes de iOS 18", async ({
-  page,
   request,
 }) => {
-  await page.goto("/");
-  const hojas = await page
-    .locator("link[rel=stylesheet]")
-    .evaluateAll((enlaces) => enlaces.map((enlace) => (enlace as HTMLLinkElement).href));
-  const css = await Promise.all(hojas.map(async (hoja) => (await request.get(hoja)).text()));
-  expect(css.join("")).toContain("-webkit-backdrop-filter:blur(14px)");
+  // El CSS va dentro de la página.
+  expect(await (await request.get("/")).text()).toContain("-webkit-backdrop-filter:blur(14px)");
 });

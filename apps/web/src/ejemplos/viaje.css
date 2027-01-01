@@ -1,0 +1,18 @@
+/* Entre el inicio y la ficha, el celular viaja a su lugar. Lo hace el navegador; donde no hay soporte, la
+   página abre normal. El botón lleva su propio nombre: si no, durante el viaje se ve doble. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-group(celular),
+::view-transition-group(abrir) {
+  animation-duration: var(--duracion-media);
+  animation-timing-function: var(--ease-viaje);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+}

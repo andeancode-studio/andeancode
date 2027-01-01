@@ -1,0 +1,135 @@
+---
+// El comedor de Formón con la medida sobre la foto. La línea de la cota va en HTML para que siempre sea nítida.
+import comedor from "../../imagenes/ejemplos/comedor.webp";
+import PorAncho from "../PorAncho.astro";
+
+interface Props {
+  /** La línea llega desde el borde izquierdo: en «La suya» viene de la tiza. */
+  sigue?: boolean;
+  prioridad?: boolean;
+}
+
+const { sigue = false, prioridad = false } = Astro.props;
+---
+
+<div class:list={["comedor", { sigue }]}>
+  <PorAncho
+    src={comedor}
+    alt="Comedor de seis puestos en madera, con una línea azul que marca 180 centímetros."
+    quality={50}
+    ancha={{ width: 1800, height: 1012 }}
+    angosta={{ width: 900, height: 632 }}
+    prioridad={prioridad}
+  />
+  <div class="cota" aria-hidden="true">
+    <span>180 cm</span>
+  </div>
+  <p class="ia">Generada con IA</p>
+</div>
+
+<style is:global>
+  .comedor {
+    position: relative;
+  }
+
+  .comedor img {
+    width: 100%;
+  }
+
+  .comedor .ia {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 0.125rem 0.5rem;
+    color: var(--color-tinta);
+    background: #fcfcfae6;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+  }
+
+  /* La cota coincide con los bordes de la mesa en cada versión de la foto. */
+  .cota {
+    position: absolute;
+    top: 36%;
+    right: 14.5%;
+    left: 14%;
+    height: 2px;
+    background: var(--acento);
+    box-shadow: 0 0 0 1px #fffc;
+  }
+
+  .cota::before,
+  .cota::after {
+    content: "";
+    position: absolute;
+    top: -0.625rem;
+    width: 2px;
+    height: 1.375rem;
+    background: inherit;
+    box-shadow: inherit;
+  }
+
+  .cota::after {
+    right: 0;
+  }
+
+  .cota span {
+    position: absolute;
+    bottom: 0.375rem;
+    left: 50%;
+    padding-inline: 0.375rem;
+    color: var(--acento);
+    background: #fcfcfae6;
+    font:
+      600 clamp(1.375rem, 1rem + 1.8vw, 2.5rem) / 1.15 "Archivo cotas",
+      "Arial Narrow",
+      sans-serif;
+    white-space: nowrap;
+    translate: -50%;
+  }
+
+  /* En «La suya», en celular, la foto mide 11rem de alto: a esa altura la mesa mide 11,2rem. */
+  .comedor.sigue img {
+    height: 11rem;
+    object-fit: cover;
+  }
+
+  .comedor.sigue .cota {
+    right: auto;
+    left: 0;
+    width: calc(50% + 5.6rem);
+  }
+
+  .comedor.sigue .cota::before {
+    left: calc(100% - 11.2rem);
+  }
+
+  .comedor.sigue .cota span {
+    left: calc(100% - 5.6rem);
+  }
+
+  @media (min-width: 60rem) {
+    .cota {
+      right: 21.6%;
+      left: 21.2%;
+    }
+
+    .comedor.sigue img {
+      /* Crece con el ancho: así se ve siempre el mismo pedazo y la medida va sobre la mesa. */
+      height: clamp(25rem, 29.3vw, 46rem);
+      object-position: 50% 62%;
+    }
+
+    .comedor.sigue .cota {
+      width: 78.4%;
+    }
+
+    .comedor.sigue .cota::before {
+      left: 27%;
+    }
+
+    .comedor.sigue .cota span {
+      left: 63%;
+    }
+  }
+</style>

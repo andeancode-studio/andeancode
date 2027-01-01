@@ -279,6 +279,9 @@ importers:
       '@andeancode/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
+      '@andeancode/dominio':
+        specifier: workspace:*
+        version: link:../../packages/dominio
       '@andeancode/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens

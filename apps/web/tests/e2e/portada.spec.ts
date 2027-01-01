@@ -73,8 +73,8 @@ test("si el programa no llega, la montaña quieta aparece sola", async ({ page }
 
 test("los botones responden mientras la entrada sigue", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Ver servicios" }).click();
-  await expect(page).toHaveURL(/#servicios$/);
+  await page.getByRole("link", { name: "Ver ejemplos" }).click();
+  await expect(page).toHaveURL(/#ejemplos$/);
 });
 
 test("al volver con «Atrás» no se repite la entrada y la página queda donde estaba", async ({

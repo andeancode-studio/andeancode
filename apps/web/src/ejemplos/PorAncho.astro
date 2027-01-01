@@ -1,0 +1,37 @@
+---
+// Una foto con un recorte para celular y otro para pantallas anchas, en AVIF.
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface Recorte {
+  width: number;
+  height: number;
+  position?: string;
+}
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  quality: number;
+  ancha: Recorte;
+  angosta: Recorte;
+  prioridad?: boolean;
+}
+
+const { src, alt, quality, ancha, angosta, prioridad = false } = Astro.props;
+const version = (recorte: Recorte) =>
+  getImage({ src, format: "avif", quality, fit: "cover", ...recorte });
+const [enPC, enCelular] = await Promise.all([version(ancha), version(angosta)]);
+---
+
+<picture>
+  <source media="(min-width: 60rem)" srcset={enPC.src} width={ancha.width} height={ancha.height} />
+  <img
+    src={enCelular.src}
+    width={angosta.width}
+    height={angosta.height}
+    alt={alt}
+    loading={prioridad ? "eager" : "lazy"}
+    fetchpriority={prioridad ? "high" : undefined}
+  />
+</picture>

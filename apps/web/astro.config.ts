@@ -5,6 +5,8 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   output: "static",
   trailingSlash: "always",
+  // El CSS va dentro de cada página: con red lenta, la portada aparece sin esperar tres archivos más.
+  build: { inlineStylesheets: "always" },
   integrations: [svelte()],
   vite: {
     plugins: [tailwindcss()],
