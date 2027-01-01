@@ -334,11 +334,60 @@ Decidido en el bloque W6.
 - **La política de tratamiento de datos vive en `/privacidad/`** (Ley 1581 y Decreto 1377): quién
   es el responsable, qué datos se recogen y para qué, el horario de contacto (D-017), Cloudflare
   como encargado, los derechos del titular y los plazos de respuesta (10 días hábiles para
-  consultas, 15 para reclamos). El pie la enlaza en todas las páginas; el formulario (W5) debe
+  consultas, 15 para reclamos). Dice que la IP se usa para limitar envíos y para Turnstile, sin
+  guardarse, y que Cloudflare usa por su cuenta las señales de Turnstile. El pie la enlaza en todas las páginas; el formulario (W5) debe
   enlazarla junto a la casilla de autorización.
 - **Solo se indexa con dominio.** Mientras `PUBLIC_SITIO` esté vacío, todas las páginas llevan
   `noindex` y `robots.txt` no deja indexar nada: así las vistas previas y `workers.dev` no llegan a
   los buscadores. Con dominio salen la dirección canónica, el mapa del sitio y los datos de la
-  organización en el inicio. La 404 nunca se indexa.
+  organización en el inicio. La 404 y `/ejemplos/`, que solo lleva al inicio, nunca se indexan.
 - Si cambia lo que se recoge o para qué, se actualizan la política y su fecha de vigencia antes del
   cambio.
+
+## D-038. Ejemplos en celulares y una ficha por negocio
+
+Decidido en el bloque W3 (Samuel) el 30 de diciembre de 2026. La D-037 está reservada para W6.
+
+**Acordado de palabra por los dos socios el 30 de diciembre de 2026:**
+
+- El cliente aprueba el estilo antes de que empecemos a construir.
+- Si el cliente prefiere hablar en persona, vamos hasta su negocio.
+- Una página como las de los ejemplos toma entre 2 y 4 semanas desde que recibimos sus fotos y textos.
+
+**Ejemplos:**
+
+- **Tocar un celular siempre hace algo.** El del centro es un enlace completo que abre la demo en la misma
+  pestaña. Uno de los lados viene al centro. Deslizar a los lados cambia de celular y hacia abajo mueve la
+  página. Nada se mueve solo.
+- **Las pestañas son botones de opción nativos.** Funcionan sin JavaScript y el navegador recuerda cuál estaba
+  marcada al volver con «Atrás», sin guardar nada.
+- **El celular siempre tiene la proporción de uno real** (alto = 2,144 veces el ancho). Si no cabe en la
+  pantalla, sigue hacia abajo y el botón se pega al borde inferior.
+- **El celular viaja a la ficha con transiciones nativas.** Donde no hay soporte, la ficha abre normal.
+- **Sin dependencias nuevas.**
+- **El CSS va dentro de cada página** (`inlineStylesheets` en `astro.config.ts`). Con los ejemplos, la portada
+  esperaba tres archivos más y tardaba 1,5 s en aparecer. Así tarda lo mismo que antes, cerca de 1 s.
+
+**Cambios a lo que ya estaba aprobado:**
+
+1. **Textos.** Se reescribieron los de Ejemplos y los de «La suya sale de su negocio» para hablarle al dueño del
+   negocio. Los títulos siguen iguales.
+2. **Cada ficha tiene su propia composición**, no una plantilla. Comparten el celular, el cierre y los datos de
+   apoyo.
+3. **Las fichas no cambian con el modo oscuro.** Conservan los colores del negocio. El encabezado y el pie siguen
+   siendo los de AndeanCode, y el resto del inicio sí cambia.
+4. **En las fichas el encabezado lleva fondo sólido**, para leerse sobre las fotos.
+5. **Los colores y las letras de cada demo viven fuera de los tokens**, en `apps/web/src/ejemplos/negocios.css`.
+   Solo se usan en las piezas de ese negocio. Los tamaños de sus titulares viven en cada ficha. Es la única
+   excepción a la regla de los tokens.
+
+**Lo que se afirma se puede comprobar:**
+
+- **La velocidad es la mediana ya publicada en cada demo, con su fecha.** Nácar va sin cifra porque no se ha
+  medido.
+- **Los negocios son inventados y se dice** en Ejemplos, en «La suya» y en cada ficha.
+- **No se publican precios de las demos.** La calculadora de Nácar se muestra con barras.
+- **El calendario conectado con Airbnb o Booking se ofrece, no se da por hecho.** Se cotiza según lo que use el
+  negocio.
+- **Cada foto y cada letra quedan registradas** en `apps/web/CREDITOS.md`. Si la licencia pide nombrar al autor, el
+  nombre se ve en la página.

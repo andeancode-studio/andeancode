@@ -55,12 +55,18 @@ const enlace =
         </li>
         <li>
           <strong>Cuando abre una de nuestras demos con un enlace que le enviamos:</strong> el
-          código de ese enlace, la demo, la página que abrió y la fecha. Así sabemos que la vio, sin
-          saber nada más de usted.
+          código de ese enlace, la demo, la página que abrió y la fecha. Cada enlace es propio de un
+          negocio: así sabemos que en ese negocio lo abrieron, y la visita queda anotada junto a sus
+          datos de contacto.
         </li>
         <li>
           <strong>Cuando toca un botón de WhatsApp:</strong> la página donde estaba y la fecha, para
           saber qué botones se usan.
+        </li>
+        <li>
+          <strong>En cada envío:</strong> la dirección IP de su conexión, solo para limitar los
+          envíos automáticos y para la verificación de Cloudflare que se explica abajo. No la
+          guardamos en nuestra base de datos.
         </li>
       </ul>
       <p>
@@ -87,10 +93,18 @@ const enlace =
 
       <h2>Quién más los procesa</h2>
       <p>
-        La página, la base de datos y la verificación que evita los envíos automáticos funcionan en
-        Cloudflare, que guarda los datos por encargo nuestro y puede tenerlos en servidores fuera de
-        Colombia. Cloudflare no los usa para sus propios fines. Al enviar el formulario usted
-        autoriza ese manejo.
+        La página y la base de datos funcionan en Cloudflare, que guarda los datos por encargo
+        nuestro y puede tenerlos en servidores fuera de Colombia.
+      </p>
+      <p>
+        El formulario usa Turnstile, la verificación de Cloudflare que evita los envíos automáticos.
+        Para saber si quien escribe es una persona, Turnstile revisa señales de su conexión y su
+        navegador, como la dirección IP. Cloudflare también usa esas señales para mejorar su
+        detección de envíos automáticos, y en eso actúa por su cuenta, según su{" "}
+        <a class={enlace} href="https://www.cloudflare.com/turnstile-privacy-policy/">
+          aviso de privacidad de Turnstile
+        </a>
+        . Al enviar el formulario usted autoriza ese manejo.
       </p>
 
       <h2>Cuánto tiempo los guardamos</h2>

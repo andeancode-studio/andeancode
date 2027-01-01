@@ -14,7 +14,7 @@ const todas: Seccion[] = [
     nombre: "Ejemplos",
     titulo: "Tres negocios, tres páginas distintas",
     bloque: "W3",
-    lista: false,
+    lista: true,
   },
   {
     id: "servicios",

@@ -1,0 +1,113 @@
+/* Los colores y la letra de cada demo (D-038). Viven fuera de los tokens porque son de esos negocios, no de
+   AndeanCode: solo se usan en sus piezas y en sus fichas. No cambian con el modo oscuro. */
+@font-face {
+  font-family: Fraunces;
+  src: url("./fuentes/fraunces.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Newsreader;
+  src: url("./fuentes/newsreader.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: Archivo;
+  src: url("./fuentes/archivo.woff2") format("woff2");
+  font-weight: 650;
+  font-display: swap;
+}
+/* Los números de las medidas: la misma letra, angosta. */
+@font-face {
+  font-family: "Archivo cotas";
+  src: url("./fuentes/archivo-cotas.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+.musgo,
+.nacar,
+.formon {
+  color-scheme: light;
+  color: var(--color-tinta);
+  background: var(--piso);
+}
+
+.musgo {
+  --piso: #eef2ec;
+  --noche-negocio: #262b29;
+  --claro: #cdd6a8;
+  --amarillo: #e8b42c;
+  --acento: #3e5a25;
+  --boton: #3e5a25;
+  --boton-letra: #fafbf8;
+  --color-tinta: #262b29;
+  --color-tinta-suave: #545c57;
+  --color-foco: #0e5a5f;
+  --letra: 600 1em/1.12 Fraunces, Georgia, serif;
+  --espacio: -0.01em;
+}
+
+.nacar {
+  --piso: #f7f4ef;
+  --noche-negocio: #14242e;
+  --claro: #24465a;
+  --acento: #24465a;
+  --boton: #d9775a;
+  --boton-letra: #14242e;
+  --color-tinta: #14242e;
+  --color-tinta-suave: #24465a;
+  --color-foco: #a0452c;
+  --letra: 500 1em/1.12 Newsreader, Georgia, serif;
+  --espacio: -0.01em;
+}
+
+.formon {
+  --piso: #f7f7f4;
+  --noche-negocio: #4b2f1d;
+  --claro: #ece3d4;
+  --acento: #2b5a8c;
+  --boton: #4b2f1d;
+  --boton-letra: #fcfcfa;
+  --color-tinta: #24272b;
+  --color-tinta-suave: #585e64;
+  --color-foco: #2b5a8c;
+  --letra: 650 1em/1.08 Archivo, Arial, sans-serif;
+  --espacio: -0.02em;
+}
+
+/* Una sección oscura de la ficha: la letra y el foco pasan a claros. */
+.oscura {
+  --color-tinta: var(--piso);
+  --color-tinta-suave: var(--piso);
+  --color-foco: var(--piso);
+  color: var(--piso);
+  background: var(--noche-negocio);
+}
+
+/* Un texto en la letra del negocio. El tamaño lo pone quien lo usa. */
+.dice {
+  font: var(--letra);
+  letter-spacing: var(--espacio);
+  text-wrap: balance;
+}
+
+/* El botón de la demo, solo como muestra: no se toca. */
+.pulsador {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 3rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.5rem;
+  color: var(--boton-letra);
+  background: var(--boton);
+  font-weight: 600;
+}
+
+/* La franja de dibujos de Musgo. */
+.friso {
+  height: 3.5rem;
+  background: url("../imagenes/ejemplos/friso.svg") 0 0 / auto 100% repeat-x;
+}

@@ -57,5 +57,6 @@ La primera vez, instale el navegador de pruebas con
 - [TEXTOS.md](docs/TEXTOS.md): textos aprobados de la página.
 - [FLUJO.md](docs/FLUJO.md): ramas, commits y PR.
 - [STACK.md](docs/STACK.md): versiones fijadas.
+- [PUBLICACION.md](docs/PUBLICACION.md): pasos para publicar en la unión.
 
 El repositorio es público: **nunca** suba secretos ni datos de clientes o prospectos.

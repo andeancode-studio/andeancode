@@ -1,0 +1,87 @@
+---
+// El calendario de Musgo, con HTML. `vivo` lo vuelve de botones, para escoger las fechas en la ficha.
+interface Props {
+  /** Primer día que se ve: un domingo de enero de 2027. */
+  desde: number;
+  hasta: number;
+  vivo?: boolean;
+}
+
+const { desde, hasta, vivo = false } = Astro.props;
+// Días inventados, como los de la demo.
+const OCUPADOS = [3, 4, 8, 9, 10, 11, 12, 13, 15, 19, 20, 22, 29, 30];
+const [LLEGADA, SALIDA] = [24, 27];
+
+const dias = Array.from({ length: hasta - desde + 1 }, (_, i) => desde + i);
+const clase = (dia: number) => ({
+  ocupado: OCUPADOS.includes(dia),
+  punta: dia === LLEGADA || dia === SALIDA,
+  rango: dia > LLEGADA && dia < SALIDA,
+});
+---
+
+<div
+  class="calendario"
+  role={vivo ? "group" : "img"}
+  aria-label={
+    vivo
+      ? "Enero"
+      : "Calendario de enero: los días ocupados salen tachados y hay una estadía escogida del 24 al 27."
+  }
+>
+  {["do", "lu", "ma", "mi", "ju", "vi", "sá"].map((dia) => (
+    <b aria-hidden="true">{dia}</b>
+  ))}
+  {dias.map((dia) =>
+    vivo ? (
+      <button
+        type="button"
+        class:list={clase(dia)}
+        data-dia={dia}
+        disabled={OCUPADOS.includes(dia)}
+        aria-pressed={dia >= LLEGADA && dia <= SALIDA ? "true" : "false"}
+        aria-label={`${dia} de enero${OCUPADOS.includes(dia) ? ", ocupado" : ""}`}
+      >
+        {dia}
+      </button>
+    ) : (
+      <span class:list={clase(dia)}>{dia}</span>
+    ),
+  )}
+</div>
+
+<style is:global>
+  .calendario {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .calendario > * {
+    display: grid;
+    place-items: center;
+    min-height: 2.6em;
+  }
+
+  .calendario b {
+    color: var(--color-tinta-suave);
+    font-size: 0.875em;
+    font-weight: 400;
+  }
+
+  .calendario .ocupado {
+    color: var(--color-tinta-suave);
+    text-decoration: line-through;
+    background: repeating-linear-gradient(135deg, #262b2926 0 1px, #0000 1px 6px);
+  }
+
+  .calendario .punta {
+    background: var(--amarillo);
+    font-weight: 600;
+  }
+
+  .calendario .rango {
+    background: var(--claro);
+  }
+</style>

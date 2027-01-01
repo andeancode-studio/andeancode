@@ -14,9 +14,11 @@ interface Props {
   indexar?: boolean;
   /** Solo en el inicio: describe a AndeanCode para los buscadores. */
   organizacion?: boolean;
+  /** El encabezado lleva fondo desde el principio: las fichas de los ejemplos no empiezan en noche. */
+  solido?: boolean;
 }
 
-const { titulo, descripcion, indexar = true, organizacion = false } = Astro.props;
+const { titulo, descripcion, indexar = true, organizacion = false, solido } = Astro.props;
 const canonica = indexar ? direccion(Astro.url.pathname) : undefined;
 const datosOrganizacion = sitio && {
   "@context": "https://schema.org",
@@ -56,7 +58,7 @@ const datosOrganizacion = sitio && {
     )}
   </head>
   <body>
-    <Encabezado />
+    <Encabezado solido={solido} />
     <main>
       <slot />
     </main>

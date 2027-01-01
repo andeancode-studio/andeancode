@@ -69,6 +69,9 @@ Curvas: `ease-suave` para lo que responde a la persona, `ease-viaje` para lo que
 y `ease-rebote` solo para el regreso del botón. Con movimiento reducido quedan los cambios de color y
 se quita lo que se desplaza.
 
+Las pestañas de los ejemplos se mueven como una sola pieza: el borde de adelante sale primero y el de atrás
+lo alcanza.
+
 **Un solo momento automático por página.** En el inicio es la montaña y dura menos de 5 segundos. Todo lo
 demás responde a la persona. Nada va en bucle.
 
@@ -102,6 +105,19 @@ encabezado ya la usan.
   sección blanca.
 - El menú del celular es un `<dialog>` que crece desde su botón. «Cerrar» queda donde estaba «Menú».
 - El pie repite todas las secciones en letra grande. Sin JavaScript, «Menú» lleva al pie.
+
+## Ejemplos y fichas
+
+- **El celular** es `apps/web/src/ejemplos/Celular.astro`. Su ancho es `--w` y el alto siempre es 2,144 veces el
+  ancho: no lo acorte para que quepa. El botón se pega al borde inferior cuando ya se ve buena parte del
+  celular. Por eso ningún contenedor suyo puede llevar `overflow: hidden`; use `overflow: clip`.
+- **La página de adentro se queda quieta.** Es una captura de la primera pantalla de la demo, sin precios ni
+  teléfonos.
+- **Las fichas usan los colores y la letra de su negocio** (`negocios.css`), también en modo oscuro. Cada una
+  tiene una composición distinta. El encabezado, el pie y los botones son de AndeanCode.
+- **Un punto sobre una foto señala algo que se ve en ella.** Lo que alguien dice se muestra como un mensaje.
+- **Las piezas de las demos se hacen con HTML**, no con capturas pequeñas: el calendario, la medida, el implante.
+- **Primero lo que le sirve al dueño y al final los datos de apoyo**, en letra pequeña: la velocidad y las fotos.
 
 ## Logo
 

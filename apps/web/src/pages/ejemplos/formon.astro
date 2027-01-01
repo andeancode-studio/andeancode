@@ -1,0 +1,613 @@
+---
+// Ficha de Formón: la medida y el plano. Lo que se toca funciona con botones de opción, sin JavaScript.
+import { Image } from "astro:assets";
+import Celular from "../../ejemplos/Celular.astro";
+import { ejemplos } from "../../ejemplos/datos";
+import Ficha from "../../ejemplos/Ficha.astro";
+import Comedor from "../../ejemplos/piezas/Comedor.astro";
+import tablones from "../../imagenes/ejemplos/tablones.webp";
+
+const formon = ejemplos.formon;
+// Las respuestas del mensaje que arma la demo.
+const pedido = [
+  ["¿De qué tamaño?", "180 × 90 × 76 cm, seis puestos"],
+  ["¿En qué madera?", "Nogal cafetero"],
+  ["¿Con qué acabado?", "Tono miel, laca mate"],
+  ["¿Para dónde es?", "Rionegro"],
+  ["¿Hay escaleras?", "No, entra a nivel de la calle"],
+  ["¿Para cuándo?", "En uno o dos meses"],
+];
+const maderas = [
+  { id: "nogal", nombre: "Nogal cafetero" },
+  { id: "cedro", nombre: "Cedro" },
+  { id: "flor", nombre: "Flor morado" },
+];
+---
+
+<Ficha ejemplo={formon}>
+  <section class="abre">
+    <div class="dicho px-5">
+      <h1 class="dice">{formon.titular}</h1>
+      <p class="text-entrada">{formon.entrada}</p>
+    </div>
+    <Celular ejemplo={formon} />
+    <Comedor prioridad />
+  </section>
+
+  <section class="pedido">
+    <div class="max-w-pagina mx-auto px-5">
+      <div>
+        <h2 class="dice">Estas preguntas ya no las hace usted</h2>
+        <p class="parrafo">
+          Alguien escribe «me cotiza un comedor» y empieza el ida y vuelta. En Formón el cliente
+          contesta tocando opciones, y todo sale en un solo mensaje de WhatsApp.
+        </p>
+      </div>
+      <dl>
+        {pedido.map(([pregunta, respuesta]) => (
+          <div>
+            <dt>{pregunta}</dt>
+            <dd>{respuesta}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="parrafo remate">
+        Lo de las escaleras parece un detalle, hasta el día de la entrega.
+        <a href={`${formon.url}cotizar?mueble=comedor-clasico`}>Armar un pedido de prueba</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="cabe">
+    <div class="max-w-pagina mx-auto px-5">
+      <div class="arriba">
+        <div>
+          <h2 class="dice">El cliente ve si le cabe</h2>
+          <p class="parrafo">
+            Cambie el tamaño. La puerta mide 2,10 metros y no se mueve, así que cualquiera entiende
+            qué tan grande es la mesa.
+          </p>
+        </div>
+        <div class="controles">
+          <fieldset>
+            <legend>Tamaño</legend>
+            <input class="sr-only" type="radio" name="puestos" id="seis" checked />
+            <label for="seis">6 puestos</label>
+            <input class="sr-only" type="radio" name="puestos" id="ocho" />
+            <label for="ocho">8 puestos</label>
+          </fieldset>
+          <fieldset>
+            <legend>Madera</legend>
+            {maderas.map(({ id, nombre }, i) => (
+              <>
+                <input class="sr-only" type="radio" name="madera" id={id} checked={i === 0} />
+                <label for={id}>
+                  <i class:list={["veta", id]} />
+                  {nombre}
+                </label>
+              </>
+            ))}
+          </fieldset>
+        </div>
+      </div>
+      <div
+        class="plano"
+        role="img"
+        aria-label="Dibujo a escala: una puerta de 2,10 metros al lado de una mesa de 76 centímetros de alto. La mesa mide 180 centímetros con seis puestos y 220 con ocho."
+      >
+        <div class="puerta">
+          <span>2,10 m</span>
+        </div>
+        <div class="mesa">
+          <i></i>
+          <i></i>
+          <i></i>
+          <b></b>
+        </div>
+        <div class="sillas">
+          {[1, 2, 3].map(() => (
+            <svg viewBox="0 0 46 98" fill="none" stroke="currentColor" stroke-width="1.1">
+              <path d="M3 97V2h4v95M39 97V2h4v95M7 6h32v7H7zM7 20h32v6H7zM7 33h32v6H7zM2 47h42v5H2zM7 72h32" />
+            </svg>
+          ))}
+        </div>
+        <div class="medida">
+          <span class="de-seis">180 cm</span>
+          <span class="de-ocho">220 cm</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tambien">
+    <div class="max-w-pagina mx-auto px-5">
+      <h2 class="dice">¿Usted también cotiza antes de vender?</h2>
+      <p>
+        Sirve igual para cocinas, cortinas, uniformes o tortas: la página pregunta lo que usted
+        necesita saber.
+      </p>
+    </div>
+  </section>
+
+  <Image format="avif" slot="foto" class="tablones" src={tablones} alt="" quality={45} />
+</Ficha>
+
+<style>
+  /* ---------- Primera pantalla: en celular, la foto cruza por detrás del celular ---------- */
+  .abre {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-block: 6rem 3.5rem;
+  }
+
+  .dicho {
+    width: 100%;
+  }
+
+  .abre > :global(.comedor) {
+    grid-area: 2 / 1;
+    align-self: start;
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+
+  /* La foto se recorta arriba: así el celular asoma antes en pantallas bajas. */
+  .abre > :global(.comedor img) {
+    height: 52vw;
+    object-fit: cover;
+    object-position: 50% 58%;
+  }
+
+  .abre > :global(.comedor .cota) {
+    top: 27%;
+  }
+
+  .abre > :global(.celular) {
+    grid-area: 2 / 1;
+    z-index: 1;
+    margin-top: calc(1.5rem + 34vw);
+  }
+
+  @media (min-width: 60rem) {
+    .abre {
+      --alto: min(54rem, 100svh);
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 3rem;
+      align-items: start;
+      min-height: var(--alto);
+      padding: 7rem max(1.25rem, (100vw - 72rem) / 2 + 1.25rem) 0;
+    }
+
+    .dicho {
+      z-index: 1;
+      grid-area: 1 / 1;
+      max-width: 45rem;
+      padding: 0;
+      justify-self: start;
+    }
+
+    .dicho h1 {
+      font-size: clamp(2.75rem, 1.2rem + 3vw, 4rem);
+    }
+
+    .abre > :global(.celular) {
+      grid-area: 1 / 2;
+      margin: 0 0 4rem;
+    }
+
+    .abre > :global(.comedor) {
+      grid-area: auto;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: calc(50% + 25rem);
+      height: calc(var(--alto) - 29rem);
+      min-height: 20rem;
+      margin: 0;
+      overflow: clip;
+    }
+
+    .abre > :global(.comedor picture) {
+      display: block;
+      height: 100%;
+    }
+
+    .abre > :global(.comedor img) {
+      height: 100%;
+      object-position: 50% 74%;
+    }
+
+    .abre > :global(.comedor .cota) {
+      top: 22%;
+    }
+
+    .abre > :global(.comedor .ia) {
+      right: auto;
+      left: 0;
+    }
+  }
+
+  /* ---------- El pedido ---------- */
+  .pedido {
+    padding-block: var(--aire);
+    background: var(--claro);
+  }
+
+  .pedido dl {
+    margin-top: 2rem;
+    border-top: 2px solid var(--color-tinta);
+  }
+
+  .pedido dl > div {
+    display: grid;
+    gap: 0.125rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid #24272b40;
+  }
+
+  .pedido dt {
+    color: var(--color-tinta-suave);
+    font-size: 1.0625rem;
+  }
+
+  .pedido dd {
+    font: var(--letra);
+    font-size: clamp(1.1875rem, 1rem + 0.65vw, 1.625rem);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+
+  .remate a {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 2.75rem;
+    color: var(--acento);
+    font-weight: 600;
+    text-decoration: underline 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  .remate a:focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 60rem) {
+    .pedido > div {
+      display: grid;
+      grid-template-columns: 1fr 1.55fr;
+      gap: 0 5rem;
+    }
+
+    .pedido dl {
+      grid-area: 1 / 2 / 3;
+      margin: 0;
+    }
+
+    .pedido dl > div {
+      grid-template-columns: 11rem 1fr;
+      align-items: baseline;
+      padding-block: 1.125rem;
+    }
+
+    .remate {
+      align-self: end;
+    }
+  }
+
+  /* ---------- El plano ---------- */
+  .cabe {
+    padding-block: var(--aire) 1.5rem;
+    background: #fcfcfa;
+  }
+
+  .arriba {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .controles {
+    display: grid;
+    gap: 1rem;
+    align-content: end;
+  }
+
+  .controles legend {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .controles fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .controles label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding: 0.375rem 1rem;
+    border: 1.5px solid var(--color-tinta-suave);
+    border-radius: 0.375rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .controles input:checked + label {
+    border-color: var(--acento);
+    color: var(--acento);
+    box-shadow: inset 0 0 0 1.5px var(--acento);
+  }
+
+  .controles input:focus-visible + label {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 3px;
+  }
+
+  .veta {
+    width: 2.25rem;
+    height: 1.75rem;
+    margin-left: -0.375rem;
+    border-radius: 2px;
+    background: var(--veta) 50% / cover;
+  }
+
+  .nogal,
+  .cabe {
+    --veta: url("../../imagenes/ejemplos/veta-nogal.webp");
+  }
+
+  .cedro,
+  .cabe:has(#cedro:checked) .mesa {
+    --veta: url("../../imagenes/ejemplos/veta-cedro.webp");
+  }
+
+  .flor,
+  .cabe:has(#flor:checked) .mesa {
+    --veta: url("../../imagenes/ejemplos/veta-flor.webp");
+  }
+
+  /* Todo el dibujo está a la misma escala: --cm es un centímetro. --campo son los que caben a lo ancho. */
+  .plano {
+    --campo: 345;
+    --mesa: 112;
+    --largo: 180;
+    --cm: calc((min(100vw, 72rem) - 2.5rem) / var(--campo));
+    --piso-plano: calc(52 * var(--cm));
+    position: relative;
+    height: calc(275 * var(--cm));
+    margin-top: 2.5rem;
+  }
+
+  .cabe:has(#ocho:checked) .plano {
+    --largo: 220;
+  }
+
+  .plano > * {
+    position: absolute;
+  }
+
+  /* El piso cruza toda la pantalla. */
+  .plano::after {
+    content: "";
+    position: absolute;
+    right: -50vw;
+    bottom: var(--piso-plano);
+    left: -50vw;
+    height: 2px;
+    background: currentColor;
+  }
+
+  .puerta {
+    bottom: var(--piso-plano);
+    left: 0;
+    width: calc(90 * var(--cm));
+    height: calc(210 * var(--cm));
+    border: 2px solid;
+    border-bottom: 0;
+    background: linear-gradient(currentColor, currentColor) 86% 54% / calc(5 * var(--cm)) 2px
+      no-repeat;
+  }
+
+  .puerta::before,
+  .puerta::after {
+    content: "";
+    position: absolute;
+    right: calc(14 * var(--cm));
+    left: calc(14 * var(--cm));
+    height: calc(88 * var(--cm));
+    border: 1.5px solid #24272b80;
+  }
+
+  .puerta::before {
+    top: calc(12 * var(--cm));
+  }
+
+  .puerta::after {
+    bottom: calc(4 * var(--cm));
+  }
+
+  .puerta span,
+  .medida span {
+    position: absolute;
+    left: 50%;
+    z-index: 1;
+    padding: 0.125rem 0.375rem;
+    color: var(--acento);
+    background: #fcfcfa;
+    font:
+      600 clamp(1.25rem, 1rem + 1.4vw, 2.25rem) / 1 "Archivo cotas",
+      "Arial Narrow",
+      sans-serif;
+    white-space: nowrap;
+    translate: -50% -50%;
+  }
+
+  .puerta span {
+    top: 48%;
+  }
+
+  .mesa,
+  .medida,
+  .sillas {
+    left: calc(var(--mesa) * var(--cm));
+    width: calc(var(--largo) * var(--cm));
+    transition: width 500ms var(--ease-viaje);
+  }
+
+  .mesa {
+    bottom: var(--piso-plano);
+    height: calc(76 * var(--cm));
+  }
+
+  .mesa > * {
+    position: absolute;
+    outline: 1px solid #24272b99;
+    background: var(--veta) 0 0 / calc(90 * var(--cm));
+  }
+
+  .mesa b {
+    inset: 0 0 auto;
+    height: calc(5 * var(--cm));
+  }
+
+  .mesa i:nth-child(1) {
+    top: calc(5 * var(--cm));
+    right: calc(12 * var(--cm));
+    left: calc(12 * var(--cm));
+    height: calc(9 * var(--cm));
+    filter: brightness(0.72);
+  }
+
+  .mesa i:nth-child(n + 2) {
+    top: calc(5 * var(--cm));
+    bottom: 0;
+    width: calc(9 * var(--cm));
+    filter: brightness(0.88);
+  }
+
+  .mesa i:nth-child(2) {
+    left: calc(6 * var(--cm));
+  }
+
+  .mesa i:nth-child(3) {
+    right: calc(6 * var(--cm));
+  }
+
+  .sillas {
+    bottom: var(--piso-plano);
+    display: flex;
+    justify-content: center;
+    gap: calc(16 * var(--cm));
+    height: calc(98 * var(--cm));
+  }
+
+  .sillas svg {
+    width: calc(46 * var(--cm));
+    height: 100%;
+  }
+
+  .cabe:not(:has(#ocho:checked)) .sillas svg:last-child {
+    display: none;
+  }
+
+  .medida {
+    bottom: calc(26 * var(--cm));
+    border-top: 2px solid var(--acento);
+  }
+
+  .medida::before,
+  .medida::after {
+    content: "";
+    position: absolute;
+    top: -0.6875rem;
+    width: 2px;
+    height: 1.25rem;
+    background: var(--acento);
+  }
+
+  .medida::after {
+    right: 0;
+  }
+
+  .cabe:has(#ocho:checked) .de-seis,
+  .cabe:not(:has(#ocho:checked)) .de-ocho {
+    visibility: hidden;
+  }
+
+  @media (min-width: 60rem) {
+    .arriba {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .plano {
+      --campo: 440;
+      --mesa: 170;
+      margin-top: 3rem;
+    }
+
+    .puerta {
+      left: calc(8 * var(--cm));
+    }
+  }
+
+  /* ---------- ¿Usted también…?: papel de plano, con su cuadrícula ---------- */
+  .tambien {
+    --color-foco: #fcfcfa;
+    padding-block: var(--aire);
+    color: #fcfcfa;
+    background:
+      linear-gradient(#fff1 1px, #0000 1px) 50% 0 / 2.5rem 2.5rem,
+      linear-gradient(90deg, #fff1 1px, #0000 1px) 50% 0 / 2.5rem 2.5rem,
+      var(--acento);
+  }
+
+  .tambien h2 {
+    max-width: 12em;
+  }
+
+  /* ---------- Cierre, con los tablones ---------- */
+  .tablones {
+    width: 100%;
+    height: 15rem;
+    margin: calc(-1 * var(--aire)) 0 3rem;
+    object-fit: cover;
+    object-position: 50% 40%;
+  }
+
+  @media (min-width: 60rem) {
+    :global(.formon .cierre) {
+      position: relative;
+    }
+
+    .tablones {
+      position: absolute;
+      inset: 0 0 0 62%;
+      width: 38%;
+      height: 100%;
+      margin: 0;
+    }
+
+    :global(.formon .invitacion) {
+      max-width: 40rem;
+    }
+
+    :global(.formon .cierre h2) {
+      font-size: clamp(2.5rem, 1.2rem + 2.4vw, 3.5rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mesa,
+    .medida,
+    .sillas {
+      transition: none;
+    }
+  }
+</style>

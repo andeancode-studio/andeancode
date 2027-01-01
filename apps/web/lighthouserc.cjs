@@ -10,7 +10,8 @@ module.exports = {
     collect: {
       startServerCommand: "pnpm preview --port 4322",
       startServerReadyPattern: "localhost:4322",
-      url: ["http://localhost:4322/"],
+      // El inicio y la ficha más pesada.
+      url: ["http://localhost:4322/", "http://localhost:4322/ejemplos/formon/"],
       numberOfRuns: 3,
       settings: {
         formFactor: "mobile",

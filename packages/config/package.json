@@ -12,8 +12,8 @@
     "@eslint/js": "10.0.1",
     "eslint-plugin-astro": "3.2.3",
     "eslint-plugin-svelte": "3.24.1",
-    "globals": "17.15.0",
-    "typescript-eslint": "8.76.0"
+    "globals": "17.15.1",
+    "typescript-eslint": "8.77.0"
   },
   "peerDependencies": {
     "eslint": "^10.0.0"

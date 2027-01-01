@@ -5,7 +5,7 @@ import { secciones } from "../datos/secciones";
 import Montana from "../portada/Montana.astro";
 import Muro from "../portada/Muro.astro";
 
-// «Ver ejemplos» cuando exista esa sección (W3). Mientras tanto, «Ver servicios».
+// «Ver ejemplos». Si esa sección deja de publicarse, pasa a «Ver servicios».
 const siguiente =
   secciones.find(({ id }) => id === "ejemplos") ?? secciones.find(({ id }) => id === "servicios")!;
 ---

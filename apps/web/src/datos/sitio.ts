@@ -9,4 +9,11 @@ export const indexable = sitio !== undefined;
 export const direccion = (ruta: string) => (sitio ? new URL(ruta, sitio).toString() : undefined);
 
 /** Las páginas que se publican en el mapa del sitio. */
-export const paginas = ["/", "/privacidad/"];
+// `/ejemplos/` no va: solo lleva al inicio y tiene `noindex`.
+export const paginas = [
+  "/",
+  "/ejemplos/musgo/",
+  "/ejemplos/nacar/",
+  "/ejemplos/formon/",
+  "/privacidad/",
+];

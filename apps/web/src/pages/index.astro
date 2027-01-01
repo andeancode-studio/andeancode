@@ -4,6 +4,8 @@ import SeccionProvisional from "../componentes/SeccionProvisional.astro";
 import Servicios from "../componentes/Servicios.astro";
 import { secciones } from "../datos/secciones";
 import Base from "../disenos/Base.astro";
+import Ejemplos from "../ejemplos/Ejemplos.astro";
+import Suya from "../ejemplos/Suya.astro";
 ---
 
 <Base
@@ -12,7 +14,14 @@ import Base from "../disenos/Base.astro";
   descripcion="Hacemos páginas web para negocios del Oriente antioqueño, con las fotos, los colores y la manera de atender de cada uno."
 >
   <Portada />
-  {secciones.map((seccion) =>
-    seccion.id === "servicios" ? <Servicios /> : <SeccionProvisional {...seccion} />,
-  )}
+  {secciones.map((seccion) => {
+    if (seccion.id === "servicios") return <Servicios />;
+    if (seccion.id !== "ejemplos") return <SeccionProvisional {...seccion} />;
+    return (
+      <>
+        <Ejemplos />
+        <Suya />
+      </>
+    );
+  })}
 </Base>

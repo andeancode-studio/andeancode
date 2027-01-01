@@ -1,0 +1,478 @@
+---
+// Ficha de Musgo: el paisaje a todo el ancho, un calendario que se toca y las preguntas de noche.
+import { Image } from "astro:assets";
+import Celular from "../../ejemplos/Celular.astro";
+import { ejemplos } from "../../ejemplos/datos";
+import Ficha from "../../ejemplos/Ficha.astro";
+import Calendario from "../../ejemplos/piezas/Calendario.astro";
+import cielo from "../../imagenes/ejemplos/cielo.webp";
+import embalse from "../../imagenes/ejemplos/embalse.webp";
+import PorAncho from "../../ejemplos/PorAncho.astro";
+
+const musgo = ejemplos.musgo;
+// Tres de las ocho preguntas de la demo, con sus respuestas en los dos idiomas.
+const idiomas = [
+  {
+    id: "es",
+    nombre: "Español",
+    preguntas: [
+      [
+        "¿Puedo llevar a mi mascota?",
+        "Sí, en la Cabaña Roble recibimos perros y gatos con aviso previo al reservar. Los domos no admiten mascotas.",
+      ],
+      [
+        "¿Hay parqueadero?",
+        "Sí, tenemos parqueadero gratuito para un vehículo por unidad, a pocos pasos de la recepción.",
+      ],
+      [
+        "¿Cómo llego sin carro?",
+        "Desde la Terminal del Norte de Medellín salen buses hacia Guatapé durante todo el día. Desde el pueblo, un taxi le trae hasta Musgo en pocos minutos.",
+      ],
+    ],
+  },
+  {
+    id: "en",
+    nombre: "English",
+    preguntas: [
+      [
+        "Can I bring my pet?",
+        "Yes, Cabaña Roble welcomes dogs and cats with prior notice when booking. The domes do not allow pets.",
+      ],
+      [
+        "Is there parking?",
+        "Yes, there is free parking for one vehicle per unit, a few steps from reception.",
+      ],
+      [
+        "How do I get there without a car?",
+        "Buses to Guatapé leave Medellín's North Bus Terminal throughout the day. From town, a taxi brings you to Musgo in a few minutes.",
+      ],
+    ],
+  },
+];
+---
+
+<Ficha ejemplo={musgo}>
+  <section class="abre oscura">
+    <PorAncho
+      src={embalse}
+      alt="El embalse entre montañas con niebla."
+      quality={45}
+      ancha={{ width: 2000, height: Math.round((2000 * embalse.height) / embalse.width) }}
+      angosta={{ width: 900, height: 968, position: "left" }}
+      prioridad
+    />
+    <div class="escena max-w-pagina mx-auto px-5">
+      <div class="dicho">
+        <h1 class="dice">{musgo.titular}</h1>
+        <p class="text-entrada">{musgo.entrada}</p>
+      </div>
+      <Celular ejemplo={musgo} />
+    </div>
+    <div class="friso"></div>
+  </section>
+
+  <section class="reserva">
+    <div class="max-w-pagina mx-auto px-5">
+      <div class="fechas">
+        <h2 class="dice">Lo ocupado sale tachado</h2>
+        <p class="parrafo">
+          El huésped toca el día que llega y el día que se va. La página cuenta las noches y no lo
+          deja escoger una fecha ocupada.
+        </p>
+        <p class="mes">
+          <b class="dice">Enero</b>
+          <output class="dice" data-noches>
+            3 noches
+          </output>
+        </p>
+        <Calendario desde={3} hasta={30} vivo />
+        <p class="aclara">
+          Los días de este ejemplo son inventados. En la suya, el calendario se puede conectar con
+          Airbnb o Booking para que lo ocupado se actualice. Esa conexión se cotiza según lo que use
+          su negocio.
+        </p>
+      </div>
+      <div class="llega">
+        <h2 class="dice">El mensaje trae todo</h2>
+        <p class="parrafo">
+          Domo, llegada, salida, noches y personas. Usted lee una vez y confirma, sin perseguir los
+          datos que faltan.
+        </p>
+        <div class="mensaje">
+          <p>Buen día. Me gustaría reservar en Musgo:</p>
+          <p>
+            Domo Liquen
+            <br />
+            Llegada: <b data-llegada>dom 24 ene</b>
+            <br />
+            Salida: <b data-salida>mié 27 ene</b> <span data-estadia>(3 noches)</span>
+            <br />2 adultos
+          </p>
+          <p>¿Me confirman la disponibilidad, por favor? Muchas gracias.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="noche oscura">
+    <Image format="avif" class="cielo" src={cielo} alt="" quality={40} />
+    <div class="max-w-pagina mx-auto px-5">
+      <div>
+        <h2 class="dice">Contesta mientras usted atiende</h2>
+        <p class="parrafo">
+          Si reciben mascotas, si hay parqueadero, cómo se llega sin carro. Está escrito en la
+          página, y también en inglés para el que viene de lejos.
+        </p>
+      </div>
+      <div class="charla">
+        <fieldset>
+          <legend class="sr-only">Idioma de las preguntas</legend>
+          {idiomas.map(({ id, nombre }, i) => (
+            <>
+              <input class="sr-only" type="radio" name="idioma" id={`en-${id}`} checked={i === 0} />
+              <label for={`en-${id}`} lang={id}>
+                {nombre}
+              </label>
+            </>
+          ))}
+        </fieldset>
+        {idiomas.map(({ id, preguntas }) => (
+          <div class={`preguntas ${id}`} lang={id}>
+            {preguntas.map(([pregunta, respuesta], i) => (
+              <details open={i === 0}>
+                <summary>{pregunta}</summary>
+                <p>{respuesta}</p>
+              </details>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tambien">
+    <div class="friso"></div>
+    <div class="max-w-pagina mx-auto px-5">
+      <h2 class="dice">¿Lo suyo también va por fechas?</h2>
+      <p>Una finca, una cancha o un salón de eventos tienen la misma pregunta todos los días.</p>
+    </div>
+  </section>
+</Ficha>
+
+<style>
+  /* ---------- El paisaje ---------- */
+  .abre {
+    isolation: isolate;
+    display: grid;
+  }
+
+  .abre > :global(picture) {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 46rem;
+  }
+
+  .abre > :global(picture img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Oscurece la foto lo justo para que el texto se lea (AA medido). */
+  .abre > :global(picture)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#262b29b3, #262b2999 45%, #262b2959 70%, #262b29);
+  }
+
+  .escena {
+    display: grid;
+    gap: 2rem;
+    justify-items: center;
+    width: 100%;
+    padding-block: 6.5rem 3rem;
+  }
+
+  .escena .text-entrada {
+    text-shadow: 0 1px 12px #262b29;
+  }
+
+  .abre .friso {
+    height: 4rem;
+  }
+
+  @media (min-width: 60rem) {
+    .abre {
+      align-items: end;
+      min-height: min(60rem, 100svh);
+    }
+
+    .abre > :global(picture) {
+      height: 100%;
+    }
+
+    .abre > :global(picture)::after {
+      background:
+        linear-gradient(90deg, #262b29b3, #262b2999 45%, #262b2900 78%),
+        linear-gradient(#262b2966, #262b2900 30%, #262b2966);
+    }
+
+    .escena {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 4rem;
+      align-items: end;
+      padding-block: 6.5rem 2.5rem;
+    }
+
+    .escena > :global(.celular) {
+      --w: clamp(14.75rem, (100svh - 13.5rem) / 2.144, 19rem);
+    }
+
+    .dicho {
+      padding-bottom: 2rem;
+    }
+
+    .dicho h1 {
+      max-width: 10em;
+      font-size: clamp(3rem, 1rem + 5vw, 5.25rem);
+    }
+
+    .abre .friso {
+      height: 4.5rem;
+    }
+  }
+
+  /* ---------- El calendario y el mensaje que sale de él ---------- */
+  .reserva {
+    padding-block: var(--aire);
+  }
+
+  .reserva > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .mes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 1rem;
+    margin-top: 2rem;
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  }
+
+  .mes output {
+    color: var(--acento);
+  }
+
+  .fechas :global(.calendario) {
+    margin-top: 0.75rem;
+    font-size: clamp(1.0625rem, 0.9rem + 0.8vw, 1.5rem);
+  }
+
+  .fechas :global(.calendario > *) {
+    min-height: max(2.75rem, 2.4em);
+  }
+
+  .fechas :global(.calendario button:not(:disabled)) {
+    cursor: pointer;
+  }
+
+  .fechas :global(.calendario button:focus-visible) {
+    z-index: 1;
+    outline: 3px solid var(--color-foco);
+    outline-offset: 1px;
+  }
+
+  @media (hover: hover) {
+    .fechas :global(.calendario button:not(:disabled):hover) {
+      box-shadow: inset 0 0 0 2px var(--acento);
+    }
+  }
+
+  .mensaje {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 30rem;
+    margin-top: 2rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+    background: var(--claro);
+    font-size: 1.1875rem;
+    line-height: 1.6;
+  }
+
+  .mensaje b {
+    font-weight: 600;
+  }
+
+  @media (min-width: 60rem) {
+    .reserva > div {
+      grid-template-columns: 1.35fr 1fr;
+      gap: 6rem;
+    }
+
+    /* El mensaje queda a la altura del calendario: se ve cambiar al tocar un día. */
+    .llega {
+      display: flex;
+      flex-direction: column;
+      padding-top: 7rem;
+    }
+  }
+
+  /* ---------- De noche ---------- */
+  .noche {
+    position: relative;
+    isolation: isolate;
+    padding-block: var(--aire);
+    background: #0b1418;
+  }
+
+  .cielo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 30%;
+    opacity: 0.8;
+  }
+
+  /* Baja las estrellas detrás del texto. */
+  .noche::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #0b141873;
+  }
+
+  .noche > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .charla fieldset {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .charla label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .charla input:checked + label {
+    text-decoration: underline 3px var(--amarillo);
+    text-underline-offset: 0.4em;
+  }
+
+  .charla input:focus-visible + label {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 3px;
+  }
+
+  .preguntas {
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .noche:has(#en-es:checked) .en,
+  .noche:has(#en-en:checked) .es {
+    display: none;
+  }
+
+  .preguntas summary,
+  .preguntas p {
+    width: fit-content;
+    max-width: 88%;
+    padding: 0.75rem 1.125rem;
+    font-size: 1.125rem;
+    line-height: 1.45;
+  }
+
+  /* La pregunta llega por la izquierda; la respuesta de la página sale por la derecha. */
+  .preguntas summary {
+    display: block;
+    border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+    color: #262b29;
+    background: #fafbf8;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .preguntas summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .preguntas summary:focus-visible {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 3px;
+  }
+
+  .preguntas p {
+    margin: 0.625rem 0 0 auto;
+    border-radius: 1.25rem 1.25rem 0.25rem;
+    color: #fafbf8;
+    background: var(--acento);
+  }
+
+  @media (max-width: 17.9em) {
+    .preguntas summary,
+    .preguntas p {
+      max-width: 100%;
+      padding-inline: 0.75rem;
+      font-size: 1rem;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .noche::after {
+      background: linear-gradient(90deg, #0b1418cc 25%, #0b141800 65%);
+    }
+
+    .noche > div {
+      grid-template-columns: 1fr 1.25fr;
+      gap: 5rem;
+      align-items: center;
+      min-height: 32rem;
+    }
+  }
+
+  /* ---------- ¿Lo suyo también…? ---------- */
+  .tambien {
+    background: var(--amarillo);
+  }
+
+  .tambien > div:last-child {
+    padding-block: var(--aire);
+  }
+
+  @media (min-width: 60rem) {
+    .tambien > div:last-child {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 4rem;
+      align-items: end;
+    }
+
+    .tambien .friso {
+      height: 4.5rem;
+    }
+  }
+</style>
+
+<script>
+  import "../../ejemplos/fechas";
+</script>

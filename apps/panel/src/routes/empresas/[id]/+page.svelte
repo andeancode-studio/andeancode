@@ -32,6 +32,107 @@
   {/if}
 {/snippet}
 
+{#snippet suprimirPersona(contacto: (typeof data.contactos)[number])}
+  <summary class="cursor-pointer text-tinta-suave"> Suprimir los datos de esta persona </summary>
+  <form method="POST" action="?/persona" class="mt-3 grid gap-3">
+    <p class="text-tinta-suave">
+      Borra el contacto y quita sus datos de la auditoría. La empresa se queda. No se puede
+      deshacer.
+    </p>
+    {#if contacto.supresion.solicitudes.length > 0}
+      <div>
+        <p class="font-semibold">
+          También se borran estas solicitudes con su mismo correo o WhatsApp:
+        </p>
+        <ul class="mt-1 list-disc pl-6">
+          {#each contacto.supresion.solicitudes as solicitud (solicitud.id)}
+            <li>
+              {solicitud.nombre} · {solicitud.negocio} · {ESTADOS_TEXTO[solicitud.estado]} · {solicitud.recibida}
+            </li>
+          {/each}
+        </ul>
+        <p class="mt-1 text-tinta-suave">
+          Si alguna es de otra persona con el mismo número, conviértala antes en su propia empresa:
+          así se conserva y no se borra.
+        </p>
+      </div>
+    {/if}
+    {#if contacto.supresion.enOtrasEmpresas > 0}
+      <p class="text-arcilla" role="note">
+        Hay {contacto.supresion.enOtrasEmpresas === 1
+          ? "1 registro"
+          : `${contacto.supresion.enOtrasEmpresas} registros`} con su mismo correo o WhatsApp en otras
+        empresas. No se borran: revíselos allá.
+      </p>
+    {/if}
+    <input type="hidden" name="contacto" value={contacto.id} />
+    <label class="block">
+      <span class="font-semibold">Escriba «{contacto.nombre}» para confirmar</span>
+      <input
+        class={CAMPO}
+        name="confirmacion"
+        required
+        autocomplete="off"
+        aria-invalid={falloPersona(contacto.id) ? "true" : undefined}
+        aria-describedby={falloPersona(contacto.id) ? `error-persona-${contacto.id}` : undefined}
+      />
+      {#if falloPersona(contacto.id)}
+        <span id={`error-persona-${contacto.id}`} class="text-arcilla">
+          {errores("persona").confirmacion?.[0] ?? errores("persona").contacto?.[0]}
+        </span>
+      {/if}
+    </label>
+    <div><button class={BOTON_SECUNDARIO}>Suprimir a esta persona</button></div>
+  </form>
+{/snippet}
+
+{#snippet agregarContacto()}
+  <summary class="cursor-pointer font-semibold text-monte">Agregar contacto</summary>
+  <form method="POST" action="?/contacto" class="mt-4 grid gap-4">
+    <label class="block">
+      <span class="font-semibold">Nombre</span>
+      <input
+        class={CAMPO}
+        name="nombre"
+        required
+        maxlength="100"
+        value={escrito("contacto", "nombre")}
+      />
+      {@render error("contacto", "nombre")}
+    </label>
+    <label class="block">
+      <span class="font-semibold">Cargo</span>
+      <input class={CAMPO} name="cargo" maxlength="80" value={escrito("contacto", "cargo")} />
+    </label>
+    <label class="block">
+      <span class="font-semibold">Correo</span>
+      <input
+        class={CAMPO}
+        type="email"
+        name="correo"
+        maxlength="254"
+        value={escrito("contacto", "correo")}
+      />
+      {@render error("contacto", "correo")}
+    </label>
+    <label class="block">
+      <span class="font-semibold">WhatsApp</span>
+      <input class={CAMPO} type="tel" name="whatsapp" value={escrito("contacto", "whatsapp")} />
+      {@render error("contacto", "whatsapp")}
+    </label>
+    <label class="flex items-start gap-2">
+      <input
+        type="checkbox"
+        name="autoriza"
+        class="mt-1 size-5"
+        checked={escrito("contacto", "autoriza") === "on"}
+      />
+      <span>La persona autorizó el tratamiento de sus datos (Ley 1581)</span>
+    </label>
+    <div><button class={BOTON}>Agregar contacto</button></div>
+  </form>
+{/snippet}
+
 <svelte:head>
   <title>{empresa.nombre} · Empresas</title>
 </svelte:head>
@@ -136,115 +237,21 @@
                 "Sin datos de contacto"}
               · {contacto.autorizaDatosEn ? "Autorizó sus datos" : "Sin autorización de datos"}
             </p>
-            <details class="mt-2 max-w-xl" open={falloPersona(contacto.id)}>
-              <summary class="cursor-pointer text-tinta-suave">
-                Suprimir los datos de esta persona
-              </summary>
-              <form method="POST" action="?/persona" class="mt-3 grid gap-3">
-                <p class="text-tinta-suave">
-                  Borra el contacto y quita sus datos de la auditoría. La empresa se queda. No se
-                  puede deshacer.
-                </p>
-                {#if contacto.supresion.solicitudes.length > 0}
-                  <div>
-                    <p class="font-semibold">
-                      También se borran estas solicitudes con su mismo correo o WhatsApp:
-                    </p>
-                    <ul class="mt-1 list-disc pl-6">
-                      {#each contacto.supresion.solicitudes as solicitud (solicitud.id)}
-                        <li>
-                          {solicitud.nombre} · {solicitud.negocio} · {ESTADOS_TEXTO[
-                            solicitud.estado
-                          ]} · {solicitud.recibida}
-                        </li>
-                      {/each}
-                    </ul>
-                    <p class="mt-1 text-tinta-suave">
-                      Si alguna es de otra persona con el mismo número, suprímala primero desde su
-                      página.
-                    </p>
-                  </div>
-                {/if}
-                {#if contacto.supresion.enOtrasEmpresas > 0}
-                  <p class="text-arcilla" role="note">
-                    Hay {contacto.supresion.enOtrasEmpresas === 1
-                      ? "1 registro"
-                      : `${contacto.supresion.enOtrasEmpresas} registros`} con su mismo correo o WhatsApp
-                    en otras empresas. No se borran: revíselos allá.
-                  </p>
-                {/if}
-                <input type="hidden" name="contacto" value={contacto.id} />
-                <label class="block">
-                  <span class="font-semibold">Escriba «{contacto.nombre}» para confirmar</span>
-                  <input
-                    class={CAMPO}
-                    name="confirmacion"
-                    required
-                    autocomplete="off"
-                    aria-invalid={falloPersona(contacto.id) ? "true" : undefined}
-                    aria-describedby={falloPersona(contacto.id)
-                      ? `error-persona-${contacto.id}`
-                      : undefined}
-                  />
-                  {#if falloPersona(contacto.id)}
-                    <span id={`error-persona-${contacto.id}`} class="text-arcilla">
-                      {errores("persona").confirmacion?.[0] ?? errores("persona").contacto?.[0]}
-                    </span>
-                  {/if}
-                </label>
-                <div><button class={BOTON_SECUNDARIO}>Suprimir a esta persona</button></div>
-              </form>
-            </details>
+            <!-- Sin open={...}: al hidratar, Svelte cerraría lo que la persona ya abrió. -->
+            {#if falloPersona(contacto.id)}
+              <details class="mt-2 max-w-xl" open>{@render suprimirPersona(contacto)}</details>
+            {:else}
+              <details class="mt-2 max-w-xl">{@render suprimirPersona(contacto)}</details>
+            {/if}
           </li>
         {/each}
       </ul>
     {/if}
-    <details class="mt-4 max-w-xl" open={form?.formulario === "contacto" && !form.ok}>
-      <summary class="cursor-pointer font-semibold text-monte">Agregar contacto</summary>
-      <form method="POST" action="?/contacto" class="mt-4 grid gap-4">
-        <label class="block">
-          <span class="font-semibold">Nombre</span>
-          <input
-            class={CAMPO}
-            name="nombre"
-            required
-            maxlength="100"
-            value={escrito("contacto", "nombre")}
-          />
-          {@render error("contacto", "nombre")}
-        </label>
-        <label class="block">
-          <span class="font-semibold">Cargo</span>
-          <input class={CAMPO} name="cargo" maxlength="80" value={escrito("contacto", "cargo")} />
-        </label>
-        <label class="block">
-          <span class="font-semibold">Correo</span>
-          <input
-            class={CAMPO}
-            type="email"
-            name="correo"
-            maxlength="254"
-            value={escrito("contacto", "correo")}
-          />
-          {@render error("contacto", "correo")}
-        </label>
-        <label class="block">
-          <span class="font-semibold">WhatsApp</span>
-          <input class={CAMPO} type="tel" name="whatsapp" value={escrito("contacto", "whatsapp")} />
-          {@render error("contacto", "whatsapp")}
-        </label>
-        <label class="flex items-start gap-2">
-          <input
-            type="checkbox"
-            name="autoriza"
-            class="mt-1 size-5"
-            checked={escrito("contacto", "autoriza") === "on"}
-          />
-          <span>La persona autorizó el tratamiento de sus datos (Ley 1581)</span>
-        </label>
-        <div><button class={BOTON}>Agregar contacto</button></div>
-      </form>
-    </details>
+    {#if form?.formulario === "contacto" && !form.ok}
+      <details class="mt-4 max-w-xl" open>{@render agregarContacto()}</details>
+    {:else}
+      <details class="mt-4 max-w-xl">{@render agregarContacto()}</details>
+    {/if}
   </section>
 
   <section class="mt-10" aria-labelledby="titulo-actividades">
