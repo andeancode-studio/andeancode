@@ -20,6 +20,7 @@ interface Props {
 
 const { titulo, descripcion, indexar = true, organizacion = false, solido } = Astro.props;
 const canonica = indexar ? direccion(Astro.url.pathname) : undefined;
+const imagen = direccion("/compartir.jpg");
 const datosOrganizacion = sitio && {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -51,6 +52,20 @@ const datosOrganizacion = sitio && {
     <meta property="og:description" content={descripcion} />
     {canonica && <link rel="canonical" href={canonica} />}
     {canonica && <meta property="og:url" content={canonica} />}
+    {/* La imagen para compartir (WhatsApp y redes) necesita una dirección completa: solo con dominio. */}
+    {imagen && (
+      <>
+        <meta property="og:image" content={imagen} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+          property="og:image:alt"
+          content="Logo de AndeanCode y el titular «Una página web que se parece a su negocio», junto a una montaña de curvas de nivel."
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     {/* Sin dominio (PUBLIC_SITIO) la página no se indexa (D-037). */}
     {!(indexable && indexar) && <meta name="robots" content="noindex" />}
     {organizacion && datosOrganizacion && (

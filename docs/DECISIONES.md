@@ -341,6 +341,9 @@ Decidido en el bloque W6.
   `noindex` y `robots.txt` no deja indexar nada: así las vistas previas y `workers.dev` no llegan a
   los buscadores. Con dominio salen la dirección canónica, el mapa del sitio y los datos de la
   organización en el inicio. La 404 y `/ejemplos/`, que solo lleva al inicio, nunca se indexan.
+- **Imagen para compartir:** `public/compartir.jpg` (1200 × 630), una captura de la portada sin menú ni
+  botones. Se anuncia solo con dominio, porque WhatsApp y las redes piden la dirección completa. Si
+  cambia la portada, se vuelve a tomar.
 - Si cambia lo que se recoge o para qué, se actualizan la política y su fecha de vigencia antes del
   cambio.
 
