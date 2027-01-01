@@ -234,6 +234,9 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
+      '@andeancode/captura':
+        specifier: workspace:*
+        version: link:../../workers/captura
       '@andeancode/config':
         specifier: workspace:*
         version: link:../../packages/config
