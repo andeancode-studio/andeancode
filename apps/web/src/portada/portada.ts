@@ -30,6 +30,7 @@ const [fondo, muro, escena, texto, montana] = [
   ".montana",
 ].map(buscar) as [HTMLElement, HTMLElement, HTMLElement, HTMLElement, HTMLElement];
 const lienzo = buscar<HTMLCanvasElement>("canvas");
+const enero = portada.querySelector<SVGElement>(".enero")!;
 const pincel = lienzo.getContext("2d");
 /** Se apaga si la persona pide movimiento reducido con la página abierta. */
 let activa = true;
@@ -302,6 +303,7 @@ function pintar(ahora: number) {
   const visible = 1 - (ladoALado.matches ? tramo(avance, 0.04, 0.2) : tramo(avance, 0.3, 0.45));
   texto.style.opacity = String(visible);
   texto.style.pointerEvents = visible ? "" : "none";
+  enero.style.opacity = String(1 - tramo(avance, 0, 0.08));
   if (avance) muro.style.setProperty("--avance", avance.toFixed(3));
   muro.style.translate = `0 ${corrido}px`;
   if (avance < 1) dibujar(avance);
@@ -343,7 +345,7 @@ function apagar() {
   cuadro = 0;
   delete raiz.dataset["montana"];
   delete portada.dataset["retiene"];
-  for (const parte of [lienzo, muro, texto]) parte.removeAttribute("style");
+  for (const parte of [lienzo, muro, texto, enero]) parte.removeAttribute("style");
 }
 
 if (!pincel) apagar();

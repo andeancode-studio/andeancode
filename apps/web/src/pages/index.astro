@@ -1,11 +1,12 @@
 ---
+import Nosotros from "../componentes/Nosotros.astro";
 import Portada from "../componentes/Portada.astro";
+import Proceso from "../componentes/Proceso.astro";
 import SeccionProvisional from "../componentes/SeccionProvisional.astro";
-import Servicios from "../componentes/Servicios.astro";
 import { secciones } from "../datos/secciones";
 import Base from "../disenos/Base.astro";
 import Ejemplos from "../ejemplos/Ejemplos.astro";
-import Suya from "../ejemplos/Suya.astro";
+import Servicios from "../servicios/Servicios.astro";
 ---
 
 <Base
@@ -15,12 +16,12 @@ import Suya from "../ejemplos/Suya.astro";
   <Portada />
   {secciones.map((seccion) => {
     if (seccion.id === "servicios") return <Servicios />;
-    if (seccion.id !== "ejemplos") return <SeccionProvisional {...seccion} />;
-    return (
-      <>
-        <Ejemplos />
-        <Suya />
-      </>
-    );
+    if (seccion.id === "ejemplos") return <Ejemplos />;
+    if (seccion.id === "proceso") return <Proceso />;
+    if (seccion.id === "nosotros") return <Nosotros />;
+    return <SeccionProvisional {...seccion} />;
   })}
+  <script>
+    import "../sin-salto";
+  </script>
 </Base>
