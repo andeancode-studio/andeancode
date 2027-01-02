@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { conTodasLasSecciones } from "./ayudas";
+import { buscarMenu, conTodasLasSecciones, dondeVa } from "./ayudas";
 
 test.use({
   viewport: { width: 320, height: 640 },
@@ -25,27 +25,34 @@ test("abre con el teclado, el foco entra y vuelve al botón con Escape", async (
   await expect(boton).toBeFocused();
 });
 
-test("se cierra al tocar afuera y con «Cerrar»", async ({ page }) => {
+test("se cierra con «Atrás» y con «Cerrar», y la página queda donde estaba", async ({ page }) => {
   const abrir = page.getByRole("button", { name: "Menú" });
   const menu = page.getByRole("dialog");
-  await abrir.click();
-  await page.mouse.click(160, 620);
-  await expect(menu).toBeHidden();
-  await abrir.click();
-  await menu.getByRole("button", { name: "Cerrar" }).click();
-  await expect(menu).toBeHidden();
-  await expect(abrir).toBeFocused();
+  await buscarMenu(page, 1900);
+  for (const cerrar of [
+    () => page.goBack(),
+    () => menu.getByRole("button", { name: "Cerrar" }).click(),
+  ]) {
+    await abrir.click();
+    await expect(menu).toBeVisible();
+    await cerrar();
+    await expect(menu).toBeHidden();
+    await expect(abrir).toBeFocused();
+    expect(await dondeVa(page)).toBe(1900);
+  }
+  // «Cerrar» también quitó su entrada: no quedan «Atrás» de más.
+  expect(await page.evaluate(() => history.state)).toBeNull();
 });
 
 test("al elegir una sección se cierra y llega a ella", async ({ page }) => {
   await page.getByRole("button", { name: "Menú" }).click();
   await page.getByRole("dialog").getByRole("link", { name: "Nosotros" }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
-  await expect(page.getByRole("heading", { name: "Somos dos y vivimos aquí" })).toBeInViewport();
+  await expect(page.getByText("Si escribo, ¿quién me contesta?")).toBeInViewport();
   await expect(page.locator(".encabezado")).not.toBeInViewport();
 });
 
-test("cabe completo a 320 x 640, crece desde su botón y no tiene errores de axe", async ({
+test("cabe completo a 320 x 640, «Cerrar» queda donde estaba «Menú» y no tiene errores de axe", async ({
   page,
 }) => {
   const boton = (await page.getByRole("button", { name: "Menú" }).boundingBox())!;
@@ -60,6 +67,22 @@ test("cabe completo a 320 x 640, crece desde su botón y no tiene errores de axe
   await page.waitForTimeout(500);
   const { violations } = await new AxeBuilder({ page }).include(".menu").analyze();
   expect(violations).toEqual([]);
+});
+
+test("dice qué hay en cada sección, el precio más bajo y en cuál está la persona", async ({
+  page,
+}) => {
+  const proceso = await page
+    .locator("#proceso")
+    .evaluate((seccion) => seccion.getBoundingClientRect().top + scrollY);
+  await buscarMenu(page, Math.round(proceso));
+  const abrir = page.getByRole("button", { name: "Menú" });
+  await abrir.click();
+  const menu = page.getByRole("dialog");
+  await expect(menu.getByRole("link", { name: "Páginas y precios" })).toContainText(
+    "Desde $1.111.000, según lo que necesite",
+  );
+  await expect(menu.locator("[aria-current]")).toHaveText(/^\s*Proceso/);
 });
 
 test("si la pantalla se ensancha, el menú se cierra", async ({ page }) => {

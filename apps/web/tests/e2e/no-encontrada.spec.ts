@@ -14,9 +14,7 @@ test("una dirección que no existe muestra la 404 y lleva al inicio", async ({ p
 
 test("desde la 404, el pie lleva a las secciones del inicio", async ({ page }) => {
   await page.goto("/no-existe/");
-  await page.locator("#pie").getByRole("link", { name: "Servicios" }).click();
+  await page.locator("#pie").getByRole("link", { name: "Páginas y precios" }).click();
   await expect(page).toHaveURL("/#servicios");
-  await expect(
-    page.getByRole("heading", { name: "Lo que su página puede hacer por usted" }),
-  ).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "¿Para qué quiere su página?" })).toBeInViewport();
 });
