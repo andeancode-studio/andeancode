@@ -17,7 +17,7 @@ interface Props {
 }
 
 const { tipo } = Astro.props;
-const { id, nombre, frase, llega, incluye, noIncluye, panel, sirve, masNegocios } = tipo;
+const { id, nombre, frase, llega, muestra, incluye, noIncluye, panel, sirve, masNegocios } = tipo;
 const capturas = { musgo: capturaMusgo, nacar: capturaNacar, formon: capturaFormon };
 const enumerar = (lista: string[]) => `${lista.slice(0, -1).join(", ")} y ${lista.at(-1)}`;
 const mensaje = `Hola. Me interesa una página ${nombre.charAt(0).toLowerCase()}${nombre.slice(1)}. Mi negocio es: `;
@@ -31,7 +31,9 @@ const mensaje = `Hola. Me interesa una página ${nombre.charAt(0).toLowerCase()}
           {nombre}
         </h3>
         <p class="vale">{desde(precios[id])}</p>
-        <p class="frase">{frase}</p>
+        <p class="frase">
+          {frase} <span>A usted le llega:</span>
+        </p>
         <div class="globo">
           {llega.map((linea) => (
             <p>{linea}</p>
@@ -42,7 +44,7 @@ const mensaje = `Hola. Me interesa una página ${nombre.charAt(0).toLowerCase()}
         <div class="aparato" aria-hidden="true">
           <Pantalla tipo={id} />
         </div>
-        <p class="asi">Así se vería</p>
+        <p class="asi">Así se vería {muestra}</p>
       </div>
     </div>
     <div class="listas">
@@ -151,6 +153,10 @@ const mensaje = `Hola. Me interesa una página ${nombre.charAt(0).toLowerCase()}
     text-wrap: pretty;
   }
 
+  .frase span {
+    display: block;
+  }
+
   /* Sale de la pantalla: por eso la tapa un poco. */
   .globo {
     position: relative;
@@ -173,12 +179,12 @@ const mensaje = `Hola. Me interesa una página ${nombre.charAt(0).toLowerCase()}
 
   /* En el celular, la pantalla asoma por arriba y se pierde hacia abajo: su proporción no cambia. */
   .escena {
-    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
     height: 14.25rem;
   }
 
   .aparato {
-    height: 100%;
     margin: -0.25rem -0.625rem 0;
     padding: 0.25rem 0.625rem 0;
     overflow: clip;
@@ -190,14 +196,11 @@ const mensaje = `Hola. Me interesa una página ${nombre.charAt(0).toLowerCase()}
   }
 
   .asi {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
     color: var(--color-noche-suave);
     font-size: 0.875rem;
     line-height: 1.2;
     text-align: center;
+    text-wrap: balance;
   }
 
   /* ---------- Incluye, no incluye y se le puede sumar ---------- */
@@ -224,7 +227,8 @@ const mensaje = `Hola. Me interesa una página ${nombre.charAt(0).toLowerCase()}
   .listas li {
     position: relative;
     padding-left: 1.375rem;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
   }
 
   .no {
@@ -373,11 +377,11 @@ const mensaje = `Hola. Me interesa una página ${nombre.charAt(0).toLowerCase()}
     .escena {
       grid-row: 1 / span 7;
       grid-column: 1;
+      display: block;
       height: auto;
     }
 
     .aparato {
-      height: auto;
       margin: 0;
       padding: 0;
       overflow: visible;
@@ -385,7 +389,6 @@ const mensaje = `Hola. Me interesa una página ${nombre.charAt(0).toLowerCase()}
     }
 
     .asi {
-      position: static;
       margin-top: 0.875rem;
       font-size: 1rem;
     }
@@ -441,6 +444,32 @@ const mensaje = `Hola. Me interesa una página ${nombre.charAt(0).toLowerCase()}
     .pedir {
       order: 0;
       padding: 0;
+    }
+  }
+
+  @media (max-width: 22.75em) {
+    .listas {
+      column-gap: 0.625rem;
+    }
+
+    .listas ul {
+      font-size: 0.875rem;
+    }
+
+    .listas li {
+      padding-left: 1.1875rem;
+    }
+
+    .probar a {
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: 0.5rem;
+      padding-right: 0.25rem;
+    }
+  }
+
+  @media (max-width: 21em) {
+    .globo {
+      max-width: 100%;
     }
   }
 

@@ -135,6 +135,22 @@ test.describe("la hoja del celular", () => {
     }
   });
 
+  test("al recargar con la hoja abierta sigue ahí, y «Atrás» la cierra y devuelve el foco", async ({
+    page,
+  }) => {
+    await abrir(page, "catalogo");
+    await page.reload();
+    await expect(hoja(page)).toBeVisible();
+    await page.goBack();
+    await expect(hoja(page)).toBeHidden();
+    await expect(fila(page, "catalogo")).toBeFocused();
+    expect(await page.evaluate(() => history.state)).toBeNull();
+    // «Adelante» no deja un paso muerto.
+    await page.goForward();
+    await expect.poll(() => page.evaluate(() => history.state)).toBeNull();
+    await expect(hoja(page)).toBeHidden();
+  });
+
   test("«Siguiente» y «Anterior» pasan de una en una, también con toques seguidos", async ({
     page,
   }) => {
@@ -183,6 +199,14 @@ test.describe("la hoja del celular", () => {
       await quieta(page);
       await expect(actual(page)).toHaveId("pagina-catalogo");
       expect((await actual(page).boundingBox())!.x).toBe(0);
+    });
+
+    test("dos deslizadas seguidas avanzan dos tarjetas", async ({ page }) => {
+      await abrir(page, "conozcan");
+      await deslizar(page, [320, 300], [-220, 2]);
+      await deslizar(page, [320, 300], [-220, 2]);
+      await quieta(page);
+      await expect(actual(page)).toHaveId("pagina-reservas");
     });
 
     test("deslizar sobre el botón o un ejemplo no los abre, y hacia abajo baja la tarjeta", async ({
@@ -298,6 +322,32 @@ test.describe("el buscador", () => {
     }
   });
 
+  test("si no está seguro, pregunta: contesta por el que se toque o por ninguno", async ({
+    page,
+  }) => {
+    const campo = page.getByRole("textbox", { name: /^Escriba qué negocio/ });
+    await campo.fill("taller");
+    await campo.press("Enter");
+    await expect(opciones(page)).toHaveCount(0);
+    await expect(buscador(page).locator("[data-negocio]").first()).toBeFocused();
+    await buscador(page).getByRole("button", { name: "Taller de motos" }).click();
+    await expect(opciones(page)).toHaveCount(2);
+    await campo.fill("taller");
+    await buscador(page).getByRole("button", { name: "Otro negocio" }).click();
+    await expect(opciones(page)).toHaveCount(4);
+    // Si lo llama de otra manera, se dice por cuál contesta.
+    await campo.fill("odontólogo");
+    await expect(buscador(page).getByText("Negocio: Dentista")).toBeVisible();
+  });
+
+  test("a medio escribir no dice que el negocio no está", async ({ page }) => {
+    await page.getByRole("textbox", { name: /^Escriba qué negocio/ }).fill("submari");
+    await page.waitForTimeout(300);
+    const noEsta = buscador(page).getByRole("heading", { name: "No lo tenemos en la lista" });
+    await expect(noEsta).toBeHidden();
+    await expect(noEsta).toBeVisible();
+  });
+
   test("si no conoce el negocio, muestra los cuatro y cómo escribirnos", async ({ page }) => {
     await page.getByRole("textbox", { name: /^Escriba qué negocio/ }).fill("submarinos");
     await expect(opciones(page)).toHaveCount(4);
@@ -342,6 +392,30 @@ test("tocar lo que se abre o se cambia nunca mueve la página", async ({ page })
     await page.mouse.click(x + width / 2, y + height - 6);
     await page.waitForTimeout(500);
     expect(await dondeVa(page), parte).toBe(antes);
+  }
+});
+
+test("si se llegó por el enlace de la portada, abrir y cerrar tampoco la mueve", async ({
+  page,
+}) => {
+  await conConstruccion(page, "todas");
+  await page.goto("/");
+  await page.getByRole("link", { name: "Ver páginas y precios" }).first().click();
+  await asentada(page);
+  await page.mouse.move(100, 300);
+  await page.evaluate(() => scrollBy({ top: 230, behavior: "instant" }));
+  const antes = await dondeVa(page);
+  const abridores = [page.getByRole("button", { name: /Díganos qué negocio tiene/ })];
+  if (esCelular(page)) abridores.push(fila(page, "tienda"));
+  for (const abridor of abridores) {
+    for (const cerrar of [() => page.goBack(), () => page.keyboard.press("Escape")]) {
+      await abridor.click();
+      await expect(page.locator("dialog[open]")).toBeVisible();
+      await cerrar();
+      await expect(page.locator("dialog[open]")).toHaveCount(0);
+      await page.waitForTimeout(400);
+      expect(await dondeVa(page)).toBe(antes);
+    }
   }
 });
 

@@ -9,8 +9,10 @@ export interface Tipo {
   nombre: string;
   /** Lo que logra, para quien no encuentra su negocio en el buscador. */
   logra: string;
+  /** Lo que hace el cliente. Sigue «A usted le llega:» y el mensaje. */
   frase: string;
-  /** El mensaje que le llega al dueño. */
+  /** El negocio de la pantalla dibujada: «Así se vería…». */
+  muestra: string;
   llega: string[];
   incluye: string[];
   noIncluye: string[];
@@ -21,7 +23,7 @@ export interface Tipo {
   masNegocios: string[];
 }
 
-const DOMINIO = "Dominio (sunegocio.com) por un año";
+const DOMINIO = "Dominio por un año (sunegocio.com)";
 const RENOVAR = "Renovar el dominio cada año";
 
 export const tipos: Tipo[] = [
@@ -29,8 +31,9 @@ export const tipos: Tipo[] = [
     id: "conozcan",
     nombre: "Para que lo conozcan",
     logra: "Que lo encuentren y le escriban",
-    frase: "El cliente conoce su negocio, y a usted le llega:",
-    llega: ["¿Me atienden el sábado?"],
+    frase: "El cliente ve su negocio.",
+    muestra: "un restaurante",
+    llega: ["¿Atienden el sábado?"],
     incluye: ["Fotos, horario y mapa", "Botón para escribirle o llamarlo", DOMINIO],
     noIncluye: ["Pedidos, reservas ni pagos", RENOVAR],
     sirve: ["restaurantes", "ferreterías", "electricistas", "abogados", "colegios"],
@@ -55,7 +58,8 @@ export const tipos: Tipo[] = [
     id: "catalogo",
     nombre: "Para mostrar lo que vende",
     logra: "Que escojan y le manden el pedido completo",
-    frase: "El cliente escoge, y a usted le llega:",
+    frase: "El cliente escoge.",
+    muestra: "un vivero",
     llega: ["Quiero la suculenta", "En matera gris"],
     incluye: ["Hasta 20 productos con fotos", DOMINIO],
     noIncluye: ["Pagos en línea", RENOVAR],
@@ -76,17 +80,19 @@ export const tipos: Tipo[] = [
       "artesanías",
       "queserías",
       "tiendas de mascotas",
+      "inmobiliarias",
     ],
   },
   {
     id: "reservas",
     nombre: "Para recibir reservas o citas",
     logra: "Que le pidan el día o la hora",
-    frase: "El cliente escoge cuándo, y a usted le llega:",
+    frase: "El cliente escoge cuándo.",
+    muestra: "una finca",
     llega: ["Del 24 al 27", "Dos personas"],
     incluye: ["Calendario u horarios", DOMINIO],
     noIncluye: ["Pagos en línea", RENOVAR],
-    panel: "Usted marca los días ocupados",
+    panel: "Usted marca días ocupados",
     ejemplos: [
       { id: "musgo", nombre: "Musgo", que: "glamping" },
       { id: "nacar", nombre: "Nácar", que: "dentista" },
@@ -107,13 +113,15 @@ export const tipos: Tipo[] = [
       "fotógrafos",
       "paseos en lancha",
       "cabalgatas",
+      "inmobiliarias",
     ],
   },
   {
     id: "tienda",
     nombre: "Para vender y cobrar en línea",
     logra: "Que compren y paguen en la página",
-    frase: "El cliente paga en línea, y a usted le llega:",
+    frase: "El cliente paga en línea.",
+    muestra: "una tienda de café",
     llega: ["Pedido pagado", "2 bolsas de café"],
     incluye: [
       "Hasta 20 productos",
@@ -122,7 +130,7 @@ export const tipos: Tipo[] = [
       DOMINIO,
     ],
     noIncluye: ["Comisión de cada pago", "Alojamiento en internet", RENOVAR],
-    sirve: ["ropa", "café", "joyerías", "cosméticos", "regalos"],
+    sirve: ["tiendas de ropa", "marcas de café", "joyerías", "cosméticos", "regalos"],
     masNegocios: [
       "Zapatos",
       "bolsos",

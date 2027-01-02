@@ -161,18 +161,18 @@ configuración privada, nunca en este repositorio.
 
 > **¿Para qué quiere su página?**
 
-| Tipo | Frase | Le llega | Incluye | No incluye |
+| Tipo | Frase | «A usted le llega:» | Incluye | No incluye |
 | --- | --- | --- | --- | --- |
-| Para que lo conozcan | El cliente conoce su negocio, y a usted le llega: | ¿Me atienden el sábado? | Fotos, horario y mapa. Botón para escribirle o llamarlo. Dominio (sunegocio.com) por un año. | Pedidos, reservas ni pagos. Renovar el dominio cada año. |
-| Para mostrar lo que vende | El cliente escoge, y a usted le llega: | Quiero la suculenta / En matera gris | Hasta 20 productos con fotos. Dominio por un año. | Pagos en línea. Renovar el dominio cada año. |
-| Para recibir reservas o citas | El cliente escoge cuándo, y a usted le llega: | Del 24 al 27 / Dos personas | Calendario u horarios. Dominio por un año. | Pagos en línea. Renovar el dominio cada año. |
-| Para vender y cobrar en línea | El cliente paga en línea, y a usted le llega: | Pedido pagado / 2 bolsas de café | Hasta 20 productos. Pagos con tarjeta, PSE o Nequi. Panel de productos y pedidos. Dominio por un año. | Comisión de cada pago. Alojamiento en internet. Renovar el dominio cada año. |
+| Para que lo conozcan | El cliente ve su negocio. | ¿Atienden el sábado? | Fotos, horario y mapa. Botón para escribirle o llamarlo. Dominio por un año (sunegocio.com). | Pedidos, reservas ni pagos. Renovar el dominio cada año. |
+| Para mostrar lo que vende | El cliente escoge. | Quiero la suculenta / En matera gris | Hasta 20 productos con fotos. Dominio por un año. | Pagos en línea. Renovar el dominio cada año. |
+| Para recibir reservas o citas | El cliente escoge cuándo. | Del 24 al 27 / Dos personas | Calendario u horarios. Dominio por un año. | Pagos en línea. Renovar el dominio cada año. |
+| Para vender y cobrar en línea | El cliente paga en línea. | Pedido pagado / 2 bolsas de café | Hasta 20 productos. Pagos con tarjeta, PSE o Nequi. Panel de productos y pedidos. Dominio por un año. | Comisión de cada pago. Alojamiento en internet. Renovar el dominio cada año. |
 
 - Precio: «Desde $___». Sin cifra: «Precio por escrito».
 - Junto a los precios, siempre: «El precio exacto se lo damos por escrito antes de que pague.» Sin ninguna cifra:
   «El precio se lo damos por escrito antes de que pague.»
-- Debajo de la pantalla: «Así se vería».
-- En catálogo y reservas: **Se le puede sumar un panel.** «Usted cambia los productos» o «Usted marca los días
+- Debajo de la pantalla: «Así se vería un restaurante», «un vivero», «una finca» o «una tienda de café».
+- En catálogo y reservas: **Se le puede sumar un panel.** «Usted cambia los productos» o «Usted marca días
   ocupados». «Suma desde $___. Usted paga el alojamiento en internet.» Sin cifra: «Tiene un costo
   adicional.»
 - Ejemplos: «Abrir Formón, taller de muebles», «Abrir Musgo, glamping» y «Abrir Nácar, dentista».
@@ -188,9 +188,12 @@ configuración privada, nunca en este repositorio.
 >
 > O toque uno parecido:
 
-La respuesta se titula **¿Qué quiere lograr con su página?** y muestra de una a tres páginas, cada una con lo que
-logra y su «desde». Las razones de cada negocio están en `apps/web/src/servicios/negocios.ts`. Debajo: «Si necesita
+La respuesta se titula **¿Qué quiere lograr con su página?** y muestra dos o tres páginas, cada una con lo que
+logra y su «desde». Si la persona lo llamó de otra manera, dice por cuál contesta: «Negocio: Dentista». Las razones de cada negocio están en `apps/web/src/servicios/negocios.ts`. Debajo: «Si necesita
 varias cosas, se las cotizamos juntas.»
+
+Solo contesta de una vez cuando no hay duda. Si varios se parecen, pregunta: «Toque el suyo:», con cinco negocios como
+máximo y **Otro negocio** al final.
 
 Si el negocio no está:
 

@@ -386,6 +386,8 @@ const curvas = lineas({
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     overflow: clip;
+    /* También entre una tarjeta y otra: si no, la segunda de dos deslizadas seguidas se pierde. */
+    touch-action: pan-y pinch-zoom;
   }
 
   .hoja-tipo :global(.detalle) {
@@ -393,6 +395,8 @@ const curvas = lineas({
     grid-area: 1 / 1;
     overflow: hidden auto;
     overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-noche-suave) transparent;
     touch-action: pan-y pinch-zoom;
     overflow-anchor: none;
   }
@@ -416,7 +420,7 @@ const curvas = lineas({
     inset: 0.75rem calc(var(--viene) * 100%) 0.75rem calc((1 - var(--va)) * 100%);
     display: block;
     border-radius: 1.5rem;
-    background: var(--color-ladera);
+    background: color-mix(in srgb, var(--color-ladera) 40%, var(--color-noche));
   }
 
   .hoja-tipo[data-hacia="anterior"] .franja {
@@ -424,7 +428,8 @@ const curvas = lineas({
   }
 
   .hoja-tipo :global(.dentro) {
-    grid-template-rows: auto auto auto auto 1fr;
+    display: flex;
+    flex-direction: column;
     min-height: 100%;
   }
 
@@ -432,8 +437,7 @@ const curvas = lineas({
     position: sticky;
     bottom: 0;
     z-index: 2;
-    align-self: end;
-    margin-inline: -1.25rem;
+    margin: auto -1.25rem 0;
     padding: 0.625rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
     background: linear-gradient(transparent, var(--color-noche) 0.625rem);
   }
@@ -447,39 +451,41 @@ const curvas = lineas({
     min-height: 3.25rem;
   }
 
+  .hoja-tipo :global(.arriba) {
+    --w: 7.5rem;
+  }
+
+  @media (max-width: 22.75em) {
+    .hoja-tipo :global(.arriba) {
+      gap: 0.75rem;
+    }
+
+    .hoja-tipo :global(.escena) {
+      height: 12.75rem;
+    }
+  }
+
   @media (min-height: 45rem) {
     .hoja-tipo :global(.dentro) {
       gap: 1.25rem;
     }
 
     .hoja-tipo :global(.arriba) {
-      --w: 8.75rem;
+      --w: 8rem;
     }
 
     .hoja-tipo :global(.escena) {
-      height: 19.25rem;
+      row-gap: 0.375rem;
+      height: auto;
     }
 
     .hoja-tipo :global(.aparato) {
+      padding-bottom: 0.125rem;
       mask: none;
     }
 
-    .hoja-tipo :global(.asi) {
-      bottom: -0.5rem;
-      translate: 0 100%;
-    }
-
-    .hoja-tipo :global(.listas) {
-      margin-top: 0.75rem;
-    }
-
     .hoja-tipo :global(.frase) {
-      font-size: 1.125rem;
-    }
-
-    .hoja-tipo :global(.listas ul),
-    .hoja-tipo :global(.sumar) {
-      font-size: 1rem;
+      font-size: 1.0625rem;
     }
   }
 
