@@ -3,16 +3,34 @@ import geologica from "@andeancode/tokens/geologica.woff2?url";
 import Encabezado from "../componentes/Encabezado.astro";
 import Menu from "../componentes/Menu.astro";
 import Pie from "../componentes/Pie.astro";
+import { correo } from "../datos/contacto";
+import { direccion, indexable, sitio } from "../datos/sitio";
 import "../estilos/global.css";
 
 interface Props {
   titulo: string;
   descripcion: string;
+  /** false en páginas que nunca deben aparecer en buscadores, como la 404. */
+  indexar?: boolean;
+  /** Solo en el inicio: describe a AndeanCode para los buscadores. */
+  organizacion?: boolean;
   /** El encabezado lleva fondo desde el principio: las fichas de los ejemplos no empiezan en noche. */
   solido?: boolean;
 }
 
-const { titulo, descripcion, solido } = Astro.props;
+const { titulo, descripcion, indexar = true, organizacion = false, solido } = Astro.props;
+const canonica = indexar ? direccion(Astro.url.pathname) : undefined;
+const imagen = direccion("/compartir.jpg");
+const datosOrganizacion = sitio && {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "AndeanCode",
+  description: descripcion,
+  url: sitio.toString(),
+  email: correo,
+  areaServed: "Oriente antioqueño, Colombia",
+  address: { "@type": "PostalAddress", addressRegion: "Antioquia", addressCountry: "CO" },
+};
 ---
 
 <!doctype html>
@@ -27,8 +45,32 @@ const { titulo, descripcion, solido } = Astro.props;
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={geologica} as="font" type="font/woff2" crossorigin />
-    {/* Hasta la publicación del 10 de enero la página no se indexa. Se quita en W6. */}
-    <meta name="robots" content="noindex" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AndeanCode" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    {canonica && <link rel="canonical" href={canonica} />}
+    {canonica && <meta property="og:url" content={canonica} />}
+    {/* La imagen para compartir (WhatsApp y redes) necesita una dirección completa: solo con dominio. */}
+    {imagen && (
+      <>
+        <meta property="og:image" content={imagen} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+          property="og:image:alt"
+          content="Logo de AndeanCode y el titular «Una página web que se parece a su negocio», junto a una montaña de curvas de nivel."
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+    {/* Sin dominio (PUBLIC_SITIO) la página no se indexa (D-037). */}
+    {!(indexable && indexar) && <meta name="robots" content="noindex" />}
+    {organizacion && datosOrganizacion && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(datosOrganizacion)} />
+    )}
   </head>
   <body>
     <Encabezado solido={solido} />

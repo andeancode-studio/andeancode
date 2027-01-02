@@ -53,6 +53,9 @@ Los dos. Se cambia la simulación por el Worker real, se corren las pruebas y se
 - [ ] Probada en un celular real, con datos móviles y solo con teclado en el computador.
 - [ ] Pruebas, axe y Lighthouse en verde.
 - [ ] Juan Camilo recorre la página como si fuera un prospecto.
+- [x] Imagen para compartir (`og:image`), porque el enlace se va a mandar por WhatsApp.
+- [ ] Los socios acuerdan qué datos del responsable publica la política (domicilio, dirección,
+      teléfono; artículo 13 del Decreto 1377 de 2013). No se escriben hasta acordarlo.
 
 ## Publicación y ventas
 

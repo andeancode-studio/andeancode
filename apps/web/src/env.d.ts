@@ -9,6 +9,7 @@ interface ImportMetaEnv {
   readonly PUBLIC_PRECIO_PANEL?: string;
   readonly PUBLIC_PRECIO_ESENCIAL_MES?: string;
   readonly PUBLIC_PRECIO_PRIORITARIO_MES?: string;
+  readonly PUBLIC_SITIO?: string;
 }
 
 interface ImportMeta {
