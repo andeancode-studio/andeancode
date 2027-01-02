@@ -48,6 +48,9 @@ Antes de empezar hacen falta el dominio y el número de WhatsApp (límite: 6 de 
    - `PUBLIC_WHATSAPP`: el número, con formato internacional y sin «+» (D-012).
    - `PUBLIC_SITIO`: `https://<dominio>`, sin barra al final (D-037). Con ella se quita el
      `noindex`, `robots.txt` deja entrar y el mapa del sitio lleva las páginas.
+   - `PUBLIC_PRECIO_CONOZCAN`, `PUBLIC_PRECIO_CATALOGO`, `PUBLIC_PRECIO_RESERVAS`, `PUBLIC_PRECIO_TIENDA`,
+     `PUBLIC_PRECIO_PANEL`, `PUBLIC_PRECIO_ESENCIAL_MES` y `PUBLIC_PRECIO_PRIORITARIO_MES`: los «desde», en pesos y solo con
+     dígitos (D-039). Las cifras nunca van en el repositorio. La que falte o esté mal escrita sale sin precio.
    - La clave pública de Turnstile, cuando el formulario (W5) la pida.
 2. Construir con esas variables y publicar `andeancode-web` con su dominio.
 3. Comprobar: `https://<dominio>/robots.txt` trae `Allow` y `Sitemap`, y la página no tiene

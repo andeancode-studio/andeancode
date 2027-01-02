@@ -18,8 +18,8 @@ Los dos carriles avanzan sin esperarse: el contrato y la simulación los separan
 | --- | --- |
 | W1 | Sistema de diseño: tokens definitivos, tipografía y modo oscuro |
 | W2 | Portada con el trazo topográfico animado en canvas, sin 3D, con la montaña quieta en SVG para movimiento reducido (D-033). Encabezado, menú del celular, pie de página y página 404 |
-| W3 | Ejemplos en celulares, «La suya sale de su negocio» y las fichas de Musgo, Nácar y Formón (D-038) |
-| W4 | Servicios (planes Esencial y Prioritario), Proceso y Nosotros |
+| W3 | Ejemplos en celulares y las fichas de Musgo, Nácar y Formón (D-038) |
+| W4 | Páginas y precios (D-039), Proceso, Nosotros y cierre, y el menú del celular |
 | W5 | Formulario de contacto y botón de WhatsApp, probados contra la simulación |
 
 ### Juan Camilo: datos, captura y CRM
