@@ -36,6 +36,8 @@ export async function asentada(page: Page) {
 export async function buscarMenu(page: Page, donde: number) {
   const encabezado = page.locator(".encabezado");
   await bajarA(page, donde + 100);
+  // Si ya estaba escondido no hay qué esperar, y bajar y subir en el mismo cuadro sería solo bajar.
+  await page.waitForTimeout(100);
   await expect(encabezado).toHaveAttribute("data-oculto");
   await bajarA(page, donde);
   await expect(encabezado).not.toHaveAttribute("data-oculto");

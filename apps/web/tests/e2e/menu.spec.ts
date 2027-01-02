@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { buscarMenu, conTodasLasSecciones, dondeVa } from "./ayudas";
+import { asentada, buscarMenu, conTodasLasSecciones, dondeVa } from "./ayudas";
 
 test.use({
   viewport: { width: 320, height: 640 },
@@ -45,11 +45,21 @@ test("se cierra con «Atrás» y con «Cerrar», y la página queda donde estaba
 });
 
 test("al elegir una sección se cierra y llega a ella", async ({ page }) => {
-  await page.getByRole("button", { name: "Menú" }).click();
+  const boton = page.getByRole("button", { name: "Menú" });
+  await boton.click();
   await page.getByRole("dialog").getByRole("link", { name: "Nosotros" }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
   await expect(page.getByText("Si escribo, ¿quién me contesta?")).toBeInViewport();
   await expect(page.locator(".encabezado")).not.toBeInViewport();
+  expect(await page.evaluate(() => history.state)).toBeNull();
+  // La dirección quedó en `#nosotros`: volver a abrir y cerrar el menú no regresa a la sección.
+  await asentada(page);
+  const donde = (await dondeVa(page)) + 150;
+  await buscarMenu(page, donde);
+  await boton.click();
+  await page.getByRole("dialog").getByRole("button", { name: "Cerrar" }).click();
+  await page.waitForTimeout(400);
+  expect(await dondeVa(page)).toBe(donde);
 });
 
 test("cabe completo a 320 x 640, «Cerrar» queda donde estaba «Menú» y no tiene errores de axe", async ({

@@ -47,7 +47,11 @@ export function abrirCapa(
   abridores.set(dialogo, abridor ?? document.body);
   abiertas.push([nombre, dialogo]);
   const capas = enHistorial();
-  if (!capas.includes(nombre)) history.pushState({ ...datos, capas: [...capas, nombre] }, "");
+  if (!capas.includes(nombre)) {
+    // Si se llegó por un enlace como `#servicios`, volver a esa entrada movería la página hasta la sección.
+    history.replaceState(history.state, "", location.pathname + location.search);
+    history.pushState({ ...datos, capas: [...capas, nombre] }, "");
+  }
   dialogo.showModal();
 }
 
@@ -58,6 +62,7 @@ export const anotarEnCapa = (datos: object) => history.replaceState({ ...estado(
 export function irDesdeCapa(enlace: string) {
   saliendo = true;
   for (const [, dialogo] of abiertas.splice(0).reverse()) dialogo.close();
+  history.replaceState(null, ""); // Safari le dejaría a la sección el estado de la capa.
   location.replace(enlace);
   setTimeout(() => (saliendo = false));
 }
@@ -72,4 +77,12 @@ addEventListener("popstate", () => {
     );
     dialogo.close();
   }
+  saltarVacias();
 });
+
+/** Al recargar o al ir hacia adelante puede quedar la entrada de una capa que ya no está: se pasa de largo. */
+function saltarVacias() {
+  const encima = enHistorial().at(-1);
+  if (encima && encima !== abiertas.at(-1)?.[0]) history.back();
+}
+addEventListener("load", saltarVacias);

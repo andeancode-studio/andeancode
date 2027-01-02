@@ -202,8 +202,10 @@ const traer = (suave: boolean) =>
     behavior: suave && !quieto.matches ? "smooth" : "instant",
   });
 
+const filaDe = (id: string) => filas.querySelector<HTMLElement>(`[data-abre="${id}"]`) ?? undefined;
+
 /** Abre un tipo donde corresponde. `lejos` es desde otra parte de la página: en PC hay que llegar a él. */
-function abrirTipo(id: string, lejos = false, abridor?: HTMLElement) {
+function abrirTipo(id: string, lejos = false, abridor = filaDe(id)) {
   const cual = ids.indexOf(id);
   if (cual < 0) return;
   if (!ancha.matches) return abrirHoja(cual, abridor);
