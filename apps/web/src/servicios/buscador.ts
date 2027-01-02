@@ -18,12 +18,17 @@ const lista = sugeridos.querySelector("ul")!;
 const comunes = [...lista.children];
 const opciones = [...respuesta.querySelectorAll<HTMLElement>("[data-opcion]")];
 
+const sinNegocio = pregunta.textContent!;
+/** Mientras la persona escribe no se le dice que su negocio no está. */
+let pausa = 0;
+
 // La lista de negocios se descarga al abrir, no con la página.
 let datos: typeof import("./negocios") | undefined;
 const traer = async () => (datos ??= await import("./negocios"));
 
 /** Muestra las páginas de un negocio, o las cuatro si no lo conocemos. */
 function responder(negocio?: Negocio) {
+  clearTimeout(pausa);
   sugeridos.hidden = true;
   const orden = negocio?.opciones.map(({ tipo }) => tipo) ?? [];
   for (const [i, opcion] of opciones.entries()) {
@@ -38,7 +43,9 @@ function responder(negocio?: Negocio) {
   const enOrden = negocio ? [...opciones].sort((a, b) => puesto(a) - puesto(b)) : opciones;
   respuesta.querySelector("ul")!.append(...enOrden);
   titulo.textContent = negocio ? "¿Qué quiere lograr con su página?" : "No lo tenemos en la lista";
-  pregunta.hidden = Boolean(negocio);
+  // Si lo llamó de otra manera, se dice por cuál negocio contestamos.
+  pregunta.textContent = negocio ? `Negocio: ${negocio.nombre}` : sinNegocio;
+  pregunta.hidden = negocio?.nombre === campo.value;
   parte("escribanos").hidden = Boolean(negocio);
   respuesta.hidden = false;
   borrar.hidden = false;
@@ -53,17 +60,19 @@ function volverAlInicio() {
   lista.replaceChildren(...comunes);
 }
 
+const OTRO = "Otro negocio";
+
 function sugerir(encontrados: Negocio[]) {
   respuesta.hidden = true;
   sugeridos.hidden = false;
   borrar.hidden = false;
   sugeridos.querySelector("p")!.textContent = "Toque el suyo:";
   lista.replaceChildren(
-    ...encontrados.map((negocio) => {
+    ...[...encontrados.map(({ nombre }) => nombre), OTRO].map((nombre) => {
       const boton = document.createElement("button");
       boton.type = "button";
-      boton.dataset["negocio"] = negocio.nombre;
-      boton.textContent = negocio.nombre;
+      boton.dataset["negocio"] = nombre;
+      boton.textContent = nombre;
       const item = comunes[0]!.cloneNode() as HTMLElement;
       // Lleva la clase con la que Astro limita los estilos.
       for (const { name } of comunes[0]!.querySelector("button")!.attributes)
@@ -74,21 +83,25 @@ function sugerir(encontrados: Negocio[]) {
   );
 }
 
-/** Mientras se escribe salen los que se parecen; si no hay ninguno, las cuatro páginas. */
+/** Mientras se escribe salen los que se parecen; si no hay ninguno, al terminar salen las cuatro páginas. */
 async function escribir(termino: boolean) {
-  const { buscar } = await traer();
+  clearTimeout(pausa);
+  const { buscar, seguro } = await traer();
   const texto = campo.value;
   const encontrados = buscar(texto);
   if (!texto.trim()) volverAlInicio();
-  else if (encontrados.length === 1 || (termino && encontrados.length)) responder(encontrados[0]);
+  else if (seguro(texto, termino)) responder(seguro(texto, termino));
   else if (encontrados.length) sugerir(encontrados);
-  else if (termino || texto.trim().length > 4) responder();
-  else volverAlInicio();
-  aviso.textContent = !texto.trim()
-    ? ""
-    : respuesta.hidden
-      ? `${encontrados.length} negocios parecidos`
-      : `${titulo.textContent}. ${opciones.filter(({ hidden }) => !hidden).length} páginas`;
+  else if (termino) responder();
+  else {
+    volverAlInicio();
+    pausa = window.setTimeout(() => escribir(true), 900);
+  }
+  aviso.textContent = respuesta.hidden
+    ? encontrados.length
+      ? `Negocios parecidos: ${encontrados.length}`
+      : ""
+    : `${opciones.filter(({ hidden }) => !hidden).length} páginas. ${titulo.textContent}`;
 }
 
 campo.addEventListener("input", () => escribir(false));
@@ -96,25 +109,28 @@ campo.addEventListener("keydown", async (evento) => {
   if (evento.key !== "Enter") return;
   evento.preventDefault();
   await escribir(true);
-  // Se va el teclado del celular y quedan a la vista las páginas.
+  // Se va el teclado del celular y quedan a la vista las páginas, o los negocios para escoger.
   if (!respuesta.hidden) titulo.focus({ preventScroll: true });
+  else if (campo.value.trim()) lista.querySelector("button")!.focus({ preventScroll: true });
 });
 
 lista.addEventListener("click", async ({ target }) => {
   const elegido = (target as Element).closest<HTMLElement>("[data-negocio]")?.dataset["negocio"];
   if (!elegido) return;
   const { negocios } = await traer();
-  campo.value = elegido;
+  if (elegido !== OTRO) campo.value = elegido;
   responder(negocios.find((negocio) => negocio.nombre === elegido));
   titulo.focus({ preventScroll: true });
 });
 
 borrar.addEventListener("click", () => {
+  clearTimeout(pausa);
   campo.value = "";
   volverAlInicio();
   campo.focus();
 });
 
+capa.addEventListener("close", () => clearTimeout(pausa));
 parte("cerrar").addEventListener("click", () => capa.close());
 // En PC, tocar afuera cierra.
 capa.addEventListener("click", ({ target }) => {

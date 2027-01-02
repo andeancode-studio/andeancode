@@ -24,14 +24,23 @@ const grupos: [Logros, string[]][] = [
       catalogo: "Que escojan los platos y le manden el pedido",
       reservas: "Que le pidan mesa con día y hora",
     },
-    ["Restaurante|comida|cevichería|comida china", "Asadero|pollos|parrilla", "Pizzería|pizzas"],
+    [
+      "Restaurante|comida|cevichería|comida china|sushi",
+      "Asadero|pollos|parrilla",
+      "Pizzería|pizzas",
+    ],
   ],
   [
     {
       conozcan: "Que vean la carta, el horario y cómo llegar",
       reservas: "Que le pidan mesa con día y hora",
     },
-    ["Bar|cervecería", "Fonda|cantina|estadero"],
+    [
+      "Bar|cervecería",
+      "Discoteca|rumba",
+      "Fonda|cantina|estadero",
+      "Truchera|pesca deportiva|truchas",
+    ],
   ],
   [
     {
@@ -42,7 +51,7 @@ const grupos: [Logros, string[]][] = [
       "Cafetería|café|tintos",
       "Panadería|pan|pandebonos",
       "Heladería|helados",
-      "Comidas rápidas|hamburguesas|perros calientes|salchipapas",
+      "Comidas rápidas|hamburguesería|hamburguesas|perros calientes|salchipapas",
       "Arepas",
       "Empanadas|buñuelos|fritos",
       "Jugos|frutería|fruver",
@@ -75,7 +84,10 @@ const grupos: [Logros, string[]][] = [
       catalogo: "Que escojan qué necesitan y cuántos",
       reservas: "Que aparten la fecha",
     },
-    ["Alquiler de mesas y sillas|carpas|inflables|menaje"],
+    [
+      "Alquiler de mesas y sillas|carpas|inflables|menaje",
+      "Alquiler de maquinaria|arriendo de maquinaria|andamios|equipos de construcción",
+    ],
   ],
   [
     {
@@ -90,10 +102,19 @@ const grupos: [Logros, string[]][] = [
       "Pintor|pintura de casas",
       "Técnico de neveras y lavadoras|electrodomésticos|refrigeración",
       "Fumigación|control de plagas",
-      "Acarreos|trasteos|mudanzas|transporte|fletes",
       "Aseo|limpieza|lavado de muebles",
       "Albañil|maestro de obra|remodelaciones|construcción",
-      "Cámaras de seguridad|alarmas|internet",
+      "Cámaras de seguridad|alarmas",
+    ],
+  ],
+  [
+    {
+      conozcan: "Que lo encuentren y lo llamen cuando lo necesiten",
+      reservas: "Que le pidan el viaje con día y hora",
+    },
+    [
+      "Acarreos|trasteos|mudanzas|transporte|fletes",
+      "Taxi|transporte de pasajeros|conductor|transporte escolar",
     ],
   ],
   [
@@ -131,7 +152,21 @@ const grupos: [Logros, string[]][] = [
       conozcan: "Que vean sus trabajos y le escriban",
       reservas: "Que le pidan una visita con día y hora",
     },
-    ["Arquitecto|arquitecta|diseño de interiores", "Ingeniero|ingeniera", "Topógrafo|topografía"],
+    [
+      "Arquitecto|arquitecta|diseño de interiores",
+      "Ingeniero|ingeniera",
+      "Topógrafo|topografía",
+      "Techos y pisos|techos|pisos|enchapes|drywall",
+      "Piscinas|jacuzzis|mantenimiento de piscinas",
+      "Paneles solares|energía solar",
+    ],
+  ],
+  [
+    {
+      conozcan: "Que vean sus trabajos y le escriban",
+      reservas: "Que le pidan una reunión con día y hora",
+    },
+    ["Diseño gráfico|diseñador gráfico|logos|ilustrador", "Publicidad en redes|redes sociales"],
   ],
   [
     {
@@ -156,11 +191,26 @@ const grupos: [Logros, string[]][] = [
     },
     [
       "Dentista|odontólogo|odontología|ortodoncia",
-      "Médico|médica|doctor|doctora|consultorio",
+      "Médico|médica|doctor|doctora|consultorio|pediatra|dermatólogo|ginecólogo",
+      "Clínica|centro médico",
       "Psicólogo|psicóloga|terapeuta|terapias",
       "Fisioterapeuta|fisioterapia",
       "Nutricionista|dietas",
     ],
+  ],
+  [
+    {
+      reservas: "Que pidan el examen con día y hora",
+      conozcan: "Que sepan qué exámenes hace y a qué hora abre",
+    },
+    ["Laboratorio clínico|laboratorio|exámenes médicos"],
+  ],
+  [
+    {
+      conozcan: "Que vean el lugar y cómo cuidan a los abuelos",
+      reservas: "Que le pidan una visita para conocerlo",
+    },
+    ["Hogar geriátrico|geriátrico|hogar de ancianos|adulto mayor"],
   ],
   [
     {
@@ -183,7 +233,10 @@ const grupos: [Logros, string[]][] = [
       reservas: "Que aparten el día y la hora",
       conozcan: "Que vean cómo trabaja y dónde queda",
     },
-    ["Peluquería de mascotas|peluquería canina|baño de perros|guardería de perros"],
+    [
+      "Peluquería de mascotas|peluquería canina|baño de perros",
+      "Guardería de mascotas|guardería de perros|cuido de perros|hotel de mascotas|paseo de perros",
+    ],
   ],
   [
     {
@@ -209,7 +262,7 @@ const grupos: [Logros, string[]][] = [
       "Finca de recreo|finca para alquilar|finca|casa de campo",
       "Cabaña|chalet",
       "Glamping|domos",
-      "Hotel|ecohotel|posada",
+      "Hotel|ecohotel|posada|hostería",
       "Hostal|hospedaje|alojamiento|Airbnb",
       "Zona de camping|camping",
     ],
@@ -231,6 +284,7 @@ const grupos: [Logros, string[]][] = [
       "Cabalgatas|caballos",
       "Caminatas con guía|guía turístico|turismo|tours",
       "Parapente|deportes extremos",
+      "Agencia de viajes|viajes|excursiones",
     ],
   ],
   [
@@ -242,6 +296,7 @@ const grupos: [Logros, string[]][] = [
       "Fotógrafo|fotografía|fotos|videos",
       "Músico|serenatas|mariachis|DJ|orquesta",
       "Decoración de fiestas|decoración|recreación|globos",
+      "Organización de bodas|bodas|matrimonios|quinceañeras",
     ],
   ],
   [
@@ -264,7 +319,12 @@ const grupos: [Logros, string[]][] = [
       reservas: "Que aparten su clase con día y hora",
       conozcan: "Que vean los horarios y dónde queda",
     },
-    ["Gimnasio|crossfit|entrenador", "Yoga|pilates", "Clases particulares|profesor|tareas"],
+    [
+      "Gimnasio|gym|crossfit|entrenador",
+      "Artes marciales|karate|taekwondo|boxeo",
+      "Yoga|pilates",
+      "Clases particulares|profesor|tareas",
+    ],
   ],
   [
     {
@@ -279,6 +339,7 @@ const grupos: [Logros, string[]][] = [
       "Vidriería|vidrios|espejos|ventanas|aluminio",
       "Taller de forja|rejas|soldador|soldadura|metalmecánica|ornamentación",
       "Tapicería|tapizar|colchones",
+      "Mármol y granito|mesones|lápidas|marmolería",
     ],
   ],
   [
@@ -296,9 +357,9 @@ const grupos: [Logros, string[]][] = [
     [
       "Uniformes|dotaciones",
       "Estampados|camisetas estampadas|sublimación|bordados",
-      "Confecciones|confección|modista|costura|sastre",
+      "Confecciones|confección|modista|modistería|costura|sastre",
       "Imprenta|litografía|tarjetas|impresiones",
-      "Avisos y publicidad|publicidad|letreros|vallas",
+      "Avisos y letreros|publicidad|avisos|letreros|vallas",
       "Empaques|cajas|bolsas",
       "Detalles para empresas|regalos empresariales|agendas",
     ],
@@ -313,6 +374,7 @@ const grupos: [Logros, string[]][] = [
       "Vivero|matas|plantas|suculentas|orquídeas",
       "Floristería|flores|ramos|arreglos florales",
       "Artesanías|artesano|recuerdos",
+      "Piñatería|piñatas|artículos para fiestas",
       "Tienda de mascotas|comida para perros|acuario",
     ],
   ],
@@ -326,7 +388,11 @@ const grupos: [Logros, string[]][] = [
       "Depósito de materiales|materiales de construcción|cemento|adobes",
       "Droguería|farmacia",
       "Supermercado|minimercado|mercado|tienda de barrio|abarrotes",
-      "Papelería|fotocopias|miscelánea|cacharrería",
+      "Papelería|fotocopias|miscelánea|cacharrería|variedades",
+      "Tienda naturista|productos naturales",
+      "Salsamentaria|carnes frías",
+      "Estanco|trago",
+      "Compraventa|prendería|casa de empeño",
       "Carnicería|carnes|pescadería",
       "Repuestos|repuestos de moto|repuestos de carro|autopartes",
       "Agropecuaria|insumos agrícolas|concentrados|abonos",
@@ -360,6 +426,7 @@ const grupos: [Logros, string[]][] = [
       "Librería|libros",
       "Regalos|detalles|peluches",
       "Artículos deportivos|deportes|camping y pesca",
+      "Repuestos de bicicleta|accesorios de bicicleta",
       "Antigüedades|coleccionables",
     ],
   ],
@@ -394,7 +461,35 @@ const grupos: [Logros, string[]][] = [
       conozcan: "Que lo encuentren y sepan cómo llegar",
       reservas: "Que aparten un puesto",
     },
-    ["Parqueadero|garaje|bodegas"],
+    ["Parqueadero|garaje"],
+  ],
+  [
+    {
+      conozcan: "Que lo encuentren y le escriban",
+      catalogo: "Que comparen tamaños y precios",
+    },
+    ["Bodegas|minibodegas|arriendo de bodegas"],
+  ],
+  [
+    {
+      conozcan: "Que sepan hasta dónde llega el servicio y le escriban",
+      catalogo: "Que comparen los planes",
+    },
+    ["Internet para casas|internet|fibra óptica|wifi"],
+  ],
+  [
+    {
+      conozcan: "Que lo encuentren y le escriban",
+      catalogo: "Que vean los animales que tiene en venta",
+    },
+    ["Ganadería|ganado|vacas|cerdos"],
+  ],
+  [
+    {
+      conozcan: "Que conozcan su finca y le escriban",
+      catalogo: "Que escojan qué quieren y cuánto",
+    },
+    ["Lechería|leche", "Cultivo de flores|hortensias|flores de exportación"],
   ],
   [
     {
@@ -430,7 +525,7 @@ export const comunes = [
 
 /**
  * Como suena y sin tildes: «inmoviliaria», «varbería» y «sapatería» también encuentran lo suyo. Los plurales
- * quedan en singular.
+ * quedan en singular: por eso «mueble» también pierde la e.
  */
 const sonido = (palabra: string) =>
   palabra
@@ -444,12 +539,13 @@ const sonido = (palabra: string) =>
     .replace(/h/g, "")
     .replace(/v/g, "b")
     .replace(/qu?/g, "k")
+    .replace(/gu(?=[ei])/g, "g")
     .replace(/c(?=[ei])|z/g, "s")
     .replace(/c/g, "k")
     .replace(/g(?=[ei])/g, "j")
     .replace(/ll/g, "y")
     .replace(/(.)\1+/g, "$1")
-    .replace(/(?<=.{3}[^aeiou])es$|(?<=.{2}[aeiou])s$/, "");
+    .replace(/(?<=.{3}[^aeiou])es?$|(?<=.{2}[aeiou])s$/, "");
 
 const VACIAS = new Set(
   "a al con de del el en la las lo los mi mis para por que se su un una unas unos y yo soy tengo tenemos vendo vendemos hago hacemos arreglo arreglamos hacer vender negocio empresa local venta"
@@ -463,6 +559,10 @@ const palabras = (texto: string) =>
     .map(sonido)
     .filter((palabra) => palabra && !VACIAS.has(palabra));
 
+/** La palabra a medio escribir, como va: «electric» todavía no suena como «electricista». */
+const sinTildes = (palabra: string) =>
+  palabra.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+
 /** Palabras largas con una sola letra de más, de menos o cambiada: «resturante», «floristetia». */
 function casi(una: string, otra: string) {
   const [corta, larga] = una.length < otra.length ? [una, otra] : [otra, una];
@@ -473,16 +573,22 @@ function casi(una: string, otra: string) {
   return corta.slice(resto) === larga.slice(i + 1);
 }
 
+const conocidas = new Set(
+  negocios.flatMap(({ nombre, alias }) => [nombre, ...alias].flatMap(palabras)),
+);
+
 /** Cuánto se parece: 0 es nada. Entre menos palabras queden sin decir, más. */
-function parecido(busca: string[], nombre: string) {
+function parecido(busca: string[], nombre: string, final: string) {
   const tiene = palabras(nombre);
+  const empieza = nombre.split(/\s+/).some((palabra) => sinTildes(palabra).startsWith(final));
   let suma = 0;
   for (const [i, palabra] of busca.entries()) {
     const ultima = i === busca.length - 1;
     if (tiene.includes(palabra)) suma += 3;
     // La última palabra puede estar a medio escribir.
-    else if (ultima && tiene.some((otra) => otra.startsWith(palabra))) suma += 2;
-    else if (tiene.some((otra) => casi(palabra, otra))) suma += 1.5;
+    else if (ultima && (empieza || tiene.some((otra) => otra.startsWith(palabra)))) suma += 2;
+    // «Ganadería» está bien escrita: no es «panadería» con un error.
+    else if (!conocidas.has(palabra) && tiene.some((otra) => casi(palabra, otra))) suma += 1.5;
   }
   return suma && suma + busca.length / tiene.length;
 }
@@ -491,14 +597,38 @@ function parecido(busca: string[], nombre: string) {
 export function buscar(texto: string, cuantos = 5) {
   const busca = palabras(texto);
   if (!busca.length) return [];
+  const final = sinTildes(texto.trim().split(/\s+/).at(-1)!);
   return negocios
     .map((negocio) => {
-      const directo = parecido(busca, negocio.nombre) * 1.1;
-      const otros = negocio.alias.map((alias) => parecido(busca, alias));
+      const directo = parecido(busca, negocio.nombre, final) * 1.1;
+      const otros = negocio.alias.map((alias) => parecido(busca, alias, final));
       return { negocio, puntos: Math.max(directo, ...otros) };
     })
     .filter(({ puntos }) => puntos > 0)
     .sort((a, b) => b.puntos - a.puntos)
     .slice(0, cuantos)
     .map(({ negocio }) => negocio);
+}
+
+const nombresDe = ({ nombre, alias }: Negocio) => [nombre, ...alias];
+
+/**
+ * El negocio, solo si no hay duda de cuál es: dijo todas sus palabras completas y ningún otro se parece. Con
+ * Enter ya terminó de escribir, y alcanza con que lo llame por uno de sus nombres. En la duda se muestra la lista
+ * para tocar: contestar por otro negocio es peor que preguntar.
+ */
+export function seguro(texto: string, termino: boolean) {
+  const busca = palabras(texto);
+  if (!busca.length) return undefined;
+  const completos = negocios.filter((negocio) => {
+    const suyas = nombresDe(negocio).flatMap(palabras);
+    return busca.every((palabra) => suyas.includes(palabra));
+  });
+  if (completos.length === 1 && (termino || buscar(texto).length === 1)) return completos[0];
+  if (!termino) return undefined;
+  const igual = (nombre: string) => palabras(nombre).join(" ") === busca.join(" ");
+  const exactos = completos.filter((negocio) => nombresDe(negocio).some(igual));
+  return (
+    exactos.find(({ nombre }) => igual(nombre)) ?? (exactos.length === 1 ? exactos[0] : undefined)
+  );
 }
