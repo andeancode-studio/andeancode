@@ -24,8 +24,13 @@ Antes de empezar hacen falta el dominio y el número de WhatsApp (límite: 6 de 
 2. Agregar el dominio de la página a `ORIGENES` en `workers/captura/wrangler.jsonc`, con
    `https://` y sin barra al final. Quitar los de `localhost` no hace falta.
 3. Publicar: `pnpm --filter @andeancode/captura exec wrangler deploy`.
-4. Comprobar que responde: un `POST /v1/solicitud` con el cuerpo `{}` devuelve 400 con
-   `"error": "validacion"`. Un 500 indica que falta la base o los límites.
+4. Comprobar la configuración con una solicitud **completa** (todos los campos del contrato) y un
+   token de Turnstile inventado. Una vacía no sirve: los campos se validan antes de usar la
+   configuración y responde 400 aunque falte todo.
+   - **500**: falta la base, el secreto o los límites.
+   - **403** con `"error": "turnstile"`: está configurada. Esto no prueba que el secreto sea el
+     correcto: en los registros del Worker (`wrangler tail`) la respuesta de Turnstile no debe
+     decir `invalid-input-secret`.
 
 ## 3. Panel (Juan Camilo)
 
@@ -53,7 +58,21 @@ Antes de empezar hacen falta el dominio y el número de WhatsApp (límite: 6 de 
 3. Comprobar: `https://<dominio>/robots.txt` trae `Allow` y `Sitemap`, y la página no tiene
    `noindex`.
 
-## 5. Lista de la unión
+## 5. Demos (dueño de cada demo)
+
+Para que una visita con `?r=` llegue al panel, cada demo publicada (Musgo, Nácar y Formón) necesita:
+
+1. La señal de visita de [CONTRATO.md](CONTRATO.md#señal-de-visita-en-las-demos-p5), con su
+   nombre en `demo` y la dirección del Worker de captura.
+2. Si la demo tiene política de seguridad de contenido (CSP), la dirección de la captura en
+   `connect-src`; si no, el navegador bloquea la señal.
+3. Un aviso de privacidad en la demo que diga que se anota la visita con el código del enlace.
+4. Comprobar: abrir la demo con el código de un enlace del panel y ver la visita en la ficha de la
+   empresa. Sin la señal, la visita no aparece aunque todo lo demás funcione.
+
+El 1 de enero `demo-formon` no enviaba la señal; Musgo y Nácar están por revisar.
+
+## 6. Lista de la unión
 
 Se marca en [PLAN.md](PLAN.md#unión-7-a-9-de-enero). Dos puntos ya tienen prueba automática
 (`apps/panel/tests/unit/union.test.ts`), pero igual se repiten a mano con lo publicado:
