@@ -27,9 +27,8 @@ const plantas = [
   ["Biznaga", biznaga],
 ] as const;
 
-// Enero de 2027. Los días ocupados son inventados.
+// Enero de 2027. Sin días tachados: eso lo hace el panel, que va aparte (D-039).
 const dias = Array.from({ length: 21 }, (_, i) => i + 10);
-const OCUPADOS = [13, 14, 15, 16, 20, 21, 29, 30];
 
 const mapa =
   tipo === "conozcan" &&
@@ -79,7 +78,6 @@ const mapa =
           {dias.map((dia) => (
             <span
               class:list={{
-                ocupado: OCUPADOS.includes(dia),
                 punta: dia === 24 || dia === 27,
                 rango: dia === 25 || dia === 26,
               }}
@@ -275,11 +273,6 @@ const mapa =
     padding-block: 0;
     font-size: 0.8125em;
     font-weight: 400;
-  }
-
-  .ocupado {
-    text-decoration: line-through;
-    opacity: 0.55;
   }
 
   .punta {

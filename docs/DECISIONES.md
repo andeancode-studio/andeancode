@@ -400,21 +400,28 @@ igual.
 | --- | --- | --- |
 | Para que lo conozcan | Fotos, horario, mapa y botón para escribir o llamar | |
 | Para mostrar lo que vende | El cliente escoge y el pedido llega por mensaje | 20 productos |
-| Para recibir reservas o citas | El cliente escoge día u hora y la solicitud llega por mensaje | |
+| Para recibir reservas o citas | El cliente escoge día u hora, la solicitud llega por mensaje y el negocio confirma si hay cupo | |
 | Para vender y cobrar en línea | El cliente paga en la página | 20 productos |
 
 - **La tienda incluye la cuenta de pagos y el panel** de productos y pedidos. La cuenta queda a nombre del negocio,
   que paga la comisión de cada venta.
 - **El panel se puede sumar** a las páginas de catálogo y de reservas, con su propio «desde». Los ejemplos
   (Formón, Musgo y Nácar) no lo traen, y la página lo dice.
+- **Reservas sin panel no marca los días ocupados:** el negocio confirma el cupo al contestar. Con panel, los días
+  ocupados salen tachados.
+- **Cobrar la cita o un abono al reservar se puede sumar a reservas, siempre con el panel.** Se cotiza, y el negocio
+  paga la comisión de cada pago. **Pendiente entre los dos socios: el precio.** Mientras tanto, la página lo ofrece
+  sin cifra.
+- **Catálogo no cobra en línea.** Quien lo necesite va al tipo de vender y cobrar en línea.
 
 **Condiciones:**
 
 - **Dominio:** el primer año va incluido y queda a nombre del cliente. Después, la renovación la paga el cliente.
 - **Alojamiento:** incluido mientras el uso sea normal. En tiendas y en páginas con panel lo paga el cliente desde
-  el comienzo.
+  el comienzo. Si la página crece mucho, ese costo también lo paga el cliente.
 - **Copias de seguridad:** una diaria en tiendas y páginas con panel. En las demás van con el mantenimiento: una al
-  mes con Esencial y una a la semana con Prioritario. No se promete cuánto tarda una restauración.
+  mes con Esencial y una a la semana con Prioritario. No incluyen restaurar rápido
+  ante una caída: eso es para quien paga mantenimiento. No se promete cuánto tarda una restauración.
 - **Pagos:** 50 % para empezar, 30 % al ver el avance y 20 % antes de publicar (D-009). El primer pago va antes de
   mostrar el estilo.
 - **Tiempo:** de 2 a 4 semanas en páginas como las de los ejemplos (D-038). En tiendas y páginas con panel, la fecha

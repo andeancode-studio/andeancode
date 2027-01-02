@@ -61,6 +61,8 @@ hoja.addEventListener("close", () => {
 
 /** -1, 0 o 1: hacia dónde va el cambio que está en camino. */
 let hacia = 0;
+/** La tarjeta que llega. Casi siempre es la de al lado. */
+let destino = 0;
 let fin = 0;
 
 function avanzar(va: number, viene = va) {
@@ -69,12 +71,14 @@ function avanzar(va: number, viene = va) {
 }
 
 /** Pone al lado la tarjeta que puede llegar. */
-function preparar(sentido: number) {
+function preparar(sentido: number, cual = actual + sentido) {
   if (sentido === hacia) return;
   terminar(false);
-  const llega = tarjetas[actual + sentido];
+  const llega = tarjetas[cual];
   if (!llega) return;
   hacia = sentido;
+  destino = cual;
+  hoja.style.setProperty("--salto", String(Math.abs(cual - actual)));
   hoja.dataset["hacia"] = sentido > 0 ? "siguiente" : "anterior";
   llega.scrollTop = 0;
   llega.inert = true;
@@ -83,7 +87,7 @@ function preparar(sentido: number) {
 
 function terminar(cambia: boolean) {
   clearTimeout(fin);
-  const nuevo = actual + (cambia ? hacia : 0);
+  const nuevo = cambia && hacia ? destino : actual;
   const habia = hacia !== 0;
   hacia = 0;
   delete hoja.dataset["suelta"];
@@ -102,14 +106,14 @@ function soltar(quiere: boolean) {
   hoja.dataset["suelta"] = cambia ? "sigue" : "vuelve";
   void hoja.offsetWidth; // Aplica el punto de partida antes de la transición.
   avanzar(cambia ? 1 : 0);
-  curvas.ir(actual + (cambia ? hacia : 0));
+  curvas.ir(cambia ? destino : actual);
   fin = window.setTimeout(() => terminar(cambia), quieto.matches ? 0 : cambia ? 530 : 330);
 }
 
-function pasar(sentido: number) {
+function pasar(sentido: number, cual?: number) {
   // Si otro cambio iba en camino, se completa ya: tocar rápido dos veces avanza dos.
   if (hoja.dataset["suelta"]) terminar(hoja.dataset["suelta"] === "sigue");
-  preparar(sentido);
+  preparar(sentido, cual);
   soltar(true);
 }
 
@@ -208,11 +212,14 @@ const filaDe = (id: string) => filas.querySelector<HTMLElement>(`[data-abre="${i
 function abrirTipo(id: string, lejos = false, abridor = filaDe(id)) {
   const cual = ids.indexOf(id);
   if (cual < 0) return;
+  // «Pagos en línea» lleva de un tipo a otro: la hoja ya está abierta y pasa como al deslizar.
+  if (hoja.open) return cual === actual ? undefined : pasar(Math.sign(cual - actual), cual);
   if (!ancha.matches) return abrirHoja(cual, abridor);
+  const desdeOtro = detalles.contains(document.activeElement);
   mostrar(cual);
-  if (!lejos) return;
-  traer(true);
-  enfocar();
+  if (lejos) traer(true);
+  // El enlace que se tocó quedó escondido con su tipo: el foco sigue en el nuevo.
+  if (lejos || desdeOtro) enfocar();
 }
 
 document.addEventListener("click", (evento) => {

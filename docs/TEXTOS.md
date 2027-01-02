@@ -161,21 +161,23 @@ configuración privada, nunca en este repositorio.
 
 > **¿Para qué quiere su página?**
 
-| Tipo | Frase | «A usted le llega:» | Incluye | No incluye |
+| Tipo | Frase | Mensaje | Incluye | No incluye |
 | --- | --- | --- | --- | --- |
-| Para que lo conozcan | El cliente ve su negocio. | ¿Atienden el sábado? | Fotos, horario y mapa. Botón para escribirle o llamarlo. Dominio por un año (sunegocio.com). | Pedidos, reservas ni pagos. Renovar el dominio cada año. |
-| Para mostrar lo que vende | El cliente escoge. | Quiero la suculenta / En matera gris | Hasta 20 productos con fotos. Dominio por un año. | Pagos en línea. Renovar el dominio cada año. |
-| Para recibir reservas o citas | El cliente escoge cuándo. | Del 24 al 27 / Dos personas | Calendario u horarios. Dominio por un año. | Pagos en línea. Renovar el dominio cada año. |
-| Para vender y cobrar en línea | El cliente paga en línea. | Pedido pagado / 2 bolsas de café | Hasta 20 productos. Pagos con tarjeta, PSE o Nequi. Panel de productos y pedidos. Dominio por un año. | Comisión de cada pago. Alojamiento en internet. Renovar el dominio cada año. |
+| Para que lo conozcan | El cliente ve su negocio. Usted recibe: | ¿Atienden el sábado? | Fotos, horario y mapa. Botón para escribirle o llamarlo. Dominio por un año (sunegocio.com). | Pedidos, reservas ni pagos. Renovar el dominio cada año. |
+| Para mostrar lo que vende | El cliente escoge. Usted recibe: | Quiero la suculenta / En matera gris | Hasta 20 productos con fotos. Dominio por un año. | Pagos en línea: vea **Para vender y cobrar en línea** (se toca y lleva a ese tipo). Renovar el dominio cada año. |
+| Para recibir reservas o citas | El cliente escoge cuándo y usted confirma si hay cupo. Le llega: | Del 24 al 27 | Calendario u horarios. Dominio por un año. | Renovar el dominio cada año. |
+| Para vender y cobrar en línea | El cliente paga en línea. Usted recibe: | Pedido pagado / 2 bolsas de café | Hasta 20 productos. Pagos con tarjeta, PSE o Nequi. Panel de productos y pedidos. Dominio por un año (sunegocio.com). | Comisión de cada pago. Alojamiento en internet. Renovar el dominio cada año. |
 
 - Precio: «Desde $___». Sin cifra: «Precio por escrito».
 - Junto a los precios, siempre: «El precio exacto se lo damos por escrito antes de que pague.» Sin ninguna cifra:
   «El precio se lo damos por escrito antes de que pague.»
 - Debajo de la pantalla: «Así se vería un restaurante», «un vivero», «una finca» o «una tienda de café».
-- En catálogo y reservas: **Se le puede sumar un panel.** «Usted cambia los productos» o «Usted marca días
-  ocupados». «Suma desde $___. Usted paga el alojamiento en internet.» Sin cifra: «Tiene un costo
-  adicional.»
-- Ejemplos: «Abrir Formón, taller de muebles», «Abrir Musgo, glamping» y «Abrir Nácar, dentista».
+- **Se le puede sumar un panel.** Sin cifra, en vez de «Suma desde $___.» dice «Tiene un costo adicional.»
+  - Catálogo: «Usted cambia los productos. Suma desde $___. Usted paga el alojamiento.»
+  - Reservas: «Los días ocupados salen tachados. Suma desde $___.» Y debajo: «También puede cobrar la cita o un abono
+    al reservar: se cotiza. Usted paga el alojamiento y la comisión de cada pago.»
+- La pantalla dibujada de reservas no tiene días tachados: sin panel, la página no los marca.
+- Ejemplos: «Abrir Formón, muebles», «Abrir Musgo, glamping» y «Abrir Nácar, dentista».
 - Cada tipo dice «Le sirve a:» con cinco negocios, y **Ver más negocios**.
 - Botón: **Preguntar por correo**, o **Preguntar por WhatsApp** cuando haya número.
 - En el celular: **Cerrar**, **Anterior** y **Siguiente**.
@@ -209,8 +211,8 @@ correo».
 
 > **¿Quién cambia después los precios y las fotos?**
 
-- **Usted, con un panel.** «Su página + un panel. Se suma al precio: desde $___. Con su clave, usted cambia fotos,
-  precios o días ocupados. Usted paga el alojamiento en internet. Nuestros ejemplos no traen panel.»
+- **Usted, con un panel.** «Su página + un panel. Se suma al precio: desde $___. Con su clave, cambia fotos o
+  precios y tacha días ocupados. Usted paga el alojamiento en internet. Nuestros ejemplos no traen panel.»
 - **AndeanCode, con un plan al mes.** «Es opcional. Lo deja cuando quiera, con 15 días de aviso.»
   - **Esencial:** «Desde $___ al mes. 2 cambios pequeños al mes. Respondemos al siguiente día hábil.»
   - **Prioritario:** «Desde $___ al mes. 6 cambios pequeños al mes. Respondemos el mismo día hábil.»
@@ -219,8 +221,9 @@ correo».
 
 - **¿Qué son el dominio y el alojamiento?** El dominio es su dirección, como sunegocio.com: queda a su nombre y
   desde el segundo año lo renueva usted. El alojamiento es el lugar de internet donde está la página, y va
-  incluido, salvo en tiendas, en páginas con panel o si la suya crece mucho.
-- **¿Qué sube el precio?** Más productos, otro idioma, que hagamos las fotos o los textos, o conectar la página con
+  incluido, salvo en tiendas, en páginas con panel o si la suya crece mucho. Cuánto cuesta cada
+  uno va en la propuesta.
+- **¿Qué sube el precio?** Más productos, otro idioma, cobrar al reservar, que hagamos las fotos o los textos, o conectar la página con
   un sistema que usted ya use.
 - **¿A dónde llegan los mensajes?** A su WhatsApp, su correo o su Telegram, ya escritos. En Instagram y Messenger
   se abre el chat y el cliente escribe.

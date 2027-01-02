@@ -65,13 +65,49 @@ test.describe("los cuatro tipos", () => {
       await expect(detalle.locator(".sumar")).toHaveCount(panel ? 1 : 0);
       if (!panel) continue;
       await expect(detalle.locator(".sumar")).toContainText("Suma desde $5.555.000.");
-      await expect(detalle.locator(".sumar")).toContainText(
-        "Usted paga el alojamiento en internet",
-      );
+      await expect(detalle.locator(".sumar")).toContainText("Usted paga el alojamiento");
     }
   });
 
-  test("cada tipo se dice en 85 palabras o menos", async ({ page }) => {
+  test("sin panel el dueño confirma el cupo; con él se tachan los días y se puede cobrar", async ({
+    page,
+  }) => {
+    const reservas = page.locator("#pagina-reservas");
+    await expect(reservas.locator(".frase")).toContainText("usted confirma si hay cupo");
+    await expect(reservas.locator(".no")).not.toContainText("Pagos en línea");
+    await expect(reservas.locator(".sumar")).toContainText("Los días ocupados salen tachados.");
+    await expect(reservas.locator(".sumar")).toContainText(
+      "También puede cobrar la cita o un abono al reservar: se cotiza.",
+    );
+    await expect(reservas.locator(".sumar")).toContainText("la comisión de cada pago");
+    // La pantalla dibujada y la miniatura no muestran nada que la página no haga.
+    const tachados = await page
+      .locator(".pagina.reservas .dias span")
+      .evaluateAll((dias) => [
+        dias.length,
+        dias.filter((dia) => getComputedStyle(dia).textDecorationLine !== "none").length,
+      ]);
+    expect(tachados).toEqual([42, 0]);
+  });
+
+  test("en catálogo, «Pagos en línea» lleva a la tienda sin mover la página", async ({ page }) => {
+    await fila(page, "catalogo").click();
+    const antes = await dondeVa(page);
+    const enlace = actual(page).getByRole("link", { name: "Para vender y cobrar en línea" });
+    await enlace.focus();
+    await page.keyboard.press("Enter");
+    await quieta(page);
+    await expect(actual(page)).toHaveId("pagina-tienda");
+    await expect(actual(page).getByRole("heading", { level: 3 })).toBeFocused();
+    expect(await dondeVa(page)).toBe(antes);
+    if (!esCelular(page)) return;
+    await expect(hoja(page).getByRole("button", { name: "Siguiente" })).toBeDisabled();
+    await page.goBack();
+    await expect(hoja(page)).toBeHidden();
+    await expect(fila(page, "catalogo")).toBeFocused();
+  });
+
+  test("cada tipo se dice en 85 palabras o menos, y reservas en 100", async ({ page }) => {
     for (const tipo of ["conozcan", "catalogo", "reservas", "tienda"]) {
       const palabras = await page.locator(`#pagina-${tipo}`).evaluate((detalle) => {
         const copia = detalle.cloneNode(true) as HTMLElement;
@@ -80,7 +116,7 @@ test.describe("los cuatro tipos", () => {
         // Un espacio entre etiquetas, para no pegar palabras.
         return copia.innerHTML.replace(/<[^>]*>/g, " ").match(/[\p{L}\d][^\s]*/gu)!.length;
       });
-      expect(palabras, tipo).toBeLessThanOrEqual(85);
+      expect(palabras, tipo).toBeLessThanOrEqual(tipo === "reservas" ? 100 : 85);
     }
   });
 

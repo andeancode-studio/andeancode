@@ -9,15 +9,18 @@ export interface Tipo {
   nombre: string;
   /** Lo que logra, para quien no encuentra su negocio en el buscador. */
   logra: string;
-  /** Lo que hace el cliente. Sigue «A usted le llega:» y el mensaje. */
+  /** Lo que hace el cliente, y cómo se presenta el mensaje que le llega al dueño. */
   frase: string;
+  recibe?: string;
   /** El negocio de la pantalla dibujada: «Así se vería…». */
   muestra: string;
   llega: string[];
   incluye: string[];
   noIncluye: string[];
-  /** Lo que el panel le permite hacer, si se le puede sumar. */
-  panel?: string;
+  /** Lo que no incluye pero sí trae otro tipo: se toca y lleva a él. */
+  enOtro?: { que: string; tipo: IdTipo };
+  /** Si se le puede sumar un panel: qué permite, qué más se puede sumar con él y qué paga el dueño. */
+  panel?: { que: string; tambien?: string; paga: string };
   ejemplos?: { id: "formon" | "musgo" | "nacar"; nombre: string; que: string }[];
   sirve: string[];
   masNegocios: string[];
@@ -61,10 +64,11 @@ export const tipos: Tipo[] = [
     frase: "El cliente escoge.",
     muestra: "un vivero",
     llega: ["Quiero la suculenta", "En matera gris"],
-    incluye: ["Hasta 20 productos con fotos", DOMINIO],
-    noIncluye: ["Pagos en línea", RENOVAR],
-    panel: "Usted cambia los productos",
-    ejemplos: [{ id: "formon", nombre: "Formón", que: "taller de muebles" }],
+    incluye: ["Hasta 20 productos con fotos", "Dominio por un año"],
+    enOtro: { que: "Pagos en línea", tipo: "tienda" },
+    noIncluye: [RENOVAR],
+    panel: { que: "Usted cambia los productos.", paga: "Usted paga el alojamiento." },
+    ejemplos: [{ id: "formon", nombre: "Formón", que: "muebles" }],
     sirve: ["viveros", "pastelerías", "boutiques", "floristerías", "uniformes"],
     masNegocios: [
       "Talleres de muebles",
@@ -87,12 +91,17 @@ export const tipos: Tipo[] = [
     id: "reservas",
     nombre: "Para recibir reservas o citas",
     logra: "Que le pidan el día o la hora",
-    frase: "El cliente escoge cuándo.",
+    frase: "El cliente escoge cuándo y usted confirma si hay cupo.",
+    recibe: "Le llega:",
     muestra: "una finca",
-    llega: ["Del 24 al 27", "Dos personas"],
-    incluye: ["Calendario u horarios", DOMINIO],
-    noIncluye: ["Pagos en línea", RENOVAR],
-    panel: "Usted marca días ocupados",
+    llega: ["Del 24 al 27"],
+    incluye: ["Calendario u horarios", "Dominio por un año"],
+    noIncluye: [RENOVAR],
+    panel: {
+      que: "Los días ocupados salen tachados.",
+      tambien: "También puede cobrar la cita o un abono al reservar: se cotiza.",
+      paga: "Usted paga el alojamiento y la comisión de cada pago.",
+    },
     ejemplos: [
       { id: "musgo", nombre: "Musgo", que: "glamping" },
       { id: "nacar", nombre: "Nácar", que: "dentista" },
@@ -177,7 +186,7 @@ export const nota: string = "";
 export const ALOJAMIENTO_CON_PANEL = "Usted paga el alojamiento en internet.";
 
 export const panel = {
-  que: "Con su clave, usted cambia fotos, precios o días ocupados.",
+  que: "Con su clave, cambia fotos o precios y tacha días ocupados.",
   notas: [ALOJAMIENTO_CON_PANEL, "Nuestros ejemplos no traen panel."],
 };
 
@@ -202,12 +211,12 @@ export const preguntas = [
   {
     pregunta: "¿Qué son el dominio y el alojamiento?",
     respuesta:
-      "El dominio es su dirección, como sunegocio.com: queda a su nombre y desde el segundo año lo renueva usted. El alojamiento es el lugar de internet donde está la página, y va incluido, salvo en tiendas, en páginas con panel o si la suya crece mucho.",
+      "El dominio es su dirección, como sunegocio.com: queda a su nombre y desde el segundo año lo renueva usted. El alojamiento es el lugar de internet donde está la página, y va incluido, salvo en tiendas, en páginas con panel o si la suya crece mucho. Cuánto cuesta cada uno va en la propuesta.",
   },
   {
     pregunta: "¿Qué sube el precio?",
     respuesta:
-      "Más productos, otro idioma, que hagamos las fotos o los textos, o conectar la página con un sistema que usted ya use.",
+      "Más productos, otro idioma, cobrar al reservar, que hagamos las fotos o los textos, o conectar la página con un sistema que usted ya use.",
   },
   {
     pregunta: "¿A dónde llegan los mensajes?",

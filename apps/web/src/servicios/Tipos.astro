@@ -351,8 +351,8 @@ const curvas = lineas({
 
   /* En cuál de los cuatro va. */
   .lugares {
-    --empieza: calc(var(--lugar, 0) + var(--viene));
-    --acaba: calc(var(--lugar, 0) + 1 + var(--va));
+    --empieza: calc(var(--lugar, 0) + var(--viene) * var(--salto, 1));
+    --acaba: calc(var(--lugar, 0) + 1 + var(--va) * var(--salto, 1));
     position: relative;
     display: grid;
     grid-column: 1 / -1;
@@ -363,8 +363,8 @@ const curvas = lineas({
   }
 
   .hoja-tipo[data-hacia="anterior"] .lugares {
-    --empieza: calc(var(--lugar, 0) - var(--va));
-    --acaba: calc(var(--lugar, 0) + 1 - var(--viene));
+    --empieza: calc(var(--lugar, 0) - var(--va) * var(--salto, 1));
+    --acaba: calc(var(--lugar, 0) + 1 - var(--viene) * var(--salto, 1));
   }
 
   .lugares i {
