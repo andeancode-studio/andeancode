@@ -2,7 +2,7 @@
 // Lo que comparten las tres fichas: el encabezado sólido, el cierre para escribirnos y los datos de apoyo. La
 // composición de cada una vive en su página.
 import Boton from "@andeancode/ui/Boton.svelte";
-import { correo, whatsapp } from "../datos/contacto";
+import { correo, escribir, textoEscribir } from "../datos/contacto";
 import Base from "../disenos/Base.astro";
 import { enOrden, type Ejemplo } from "./datos";
 import "./negocios.css";
@@ -13,11 +13,8 @@ interface Props {
 }
 
 const { ejemplo } = Astro.props;
-const { id, nombre, url, cierre, medida, fotos } = ejemplo;
-const asunto = `Quiero una página como la de ${nombre}`;
-const escribir = whatsapp
-  ? `${whatsapp}?text=${encodeURIComponent(cierre.mensaje)}`
-  : `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cierre.mensaje)}`;
+const { id, nombre, url, cierre, medida, fotos, conPanel } = ejemplo;
+const enlace = escribir(cierre.mensaje, `Quiero una página como la de ${nombre}`);
 ---
 
 <Base titulo={`${ejemplo.pestana} | AndeanCode`} descripcion={ejemplo.entrada} solido>
@@ -30,8 +27,8 @@ const escribir = whatsapp
           <h2 class="dice">{cierre.titulo}</h2>
           <p class="text-entrada">{cierre.texto}</p>
           <div class="acciones">
-            <Boton papel="dorado" magnetico href={escribir}>
-              {whatsapp ? "Escribir por WhatsApp" : "Escribirnos por correo"}
+            <Boton papel="dorado" magnetico href={enlace}>
+              {textoEscribir}
             </Boton>
             <Boton papel="texto" href={url}>
               Abrir la página de {nombre}
@@ -46,6 +43,13 @@ const escribir = whatsapp
     </section>
     <aside class="apoyo" aria-label={`Datos de la página de ${nombre}`}>
       <dl class="max-w-pagina mx-auto px-5">
+        <div>
+          <dt>Panel</dt>
+          <dd>
+            Este ejemplo no lo trae. Con un panel, usted podría {conPanel} sin llamarnos.{" "}
+            <a href="/#panel">Ver el panel</a>
+          </dd>
+        </div>
         {medida && (
           <div>
             <dt>Velocidad</dt>
@@ -181,6 +185,21 @@ const escribir = whatsapp
   }
 
   .apoyo dt {
+    font-weight: 600;
+  }
+
+  .apoyo a {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  .apoyo a:focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+
+  .ficha .clase {
+    margin-top: 0.75rem;
     font-weight: 600;
   }
 

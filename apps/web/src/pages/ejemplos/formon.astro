@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import Celular from "../../ejemplos/Celular.astro";
 import { ejemplos } from "../../ejemplos/datos";
 import Ficha from "../../ejemplos/Ficha.astro";
+import TipoDePagina from "../../ejemplos/TipoDePagina.astro";
 import Comedor from "../../ejemplos/piezas/Comedor.astro";
 import tablones from "../../imagenes/ejemplos/tablones.webp";
 
@@ -29,6 +30,9 @@ const maderas = [
     <div class="dicho px-5">
       <h1 class="dice">{formon.titular}</h1>
       <p class="text-entrada">{formon.entrada}</p>
+      <p class="clase">
+        <TipoDePagina id={formon.pagina} />
+      </p>
     </div>
     <Celular ejemplo={formon} />
     <Comedor prioridad />

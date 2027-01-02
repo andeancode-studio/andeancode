@@ -1,11 +1,16 @@
 // Textos de los ejemplos, aprobados en docs/TEXTOS.md. El diseño de cada ficha vive en su página.
 import { URL_DEMOS, type DemoConUrl } from "@andeancode/dominio";
+import type { IdTipo } from "../datos/servicios";
 
 export interface Ejemplo {
   id: DemoConUrl;
   nombre: string;
   /** Lo que dice la pestaña. */
   tipo: string;
+  /** Qué tipo de página es (datos/servicios.ts). */
+  pagina: IdTipo;
+  /** Lo que haría con un panel, que el ejemplo no trae. */
+  conPanel: string;
   /** Color de fondo de la demo: con él se pinta la barra de estado del celular. */
   fondo: string;
   url: string;
@@ -29,12 +34,13 @@ export const ejemplos: Record<DemoConUrl, Ejemplo> = {
     id: "musgo",
     nombre: "Musgo",
     tipo: "Glamping",
+    pagina: "reservas",
+    conPanel: "marcar los días ocupados",
     fondo: "#eef2ec",
     url: URL_DEMOS.musgo,
     enInicio: {
       titulo: "Musgo, un glamping en Guatapé",
-      texto:
-        "¿Hay cupo para el puente? El huésped lo mira en el calendario, donde los días ocupados salen tachados. Escoge los suyos y a usted le llega el mensaje con fechas, noches y personas.",
+      texto: "El huésped ve los días libres y escoge los suyos.",
     },
     pestana: "Musgo, la página de un glamping",
     enlace: "Musgo, para un glamping",
@@ -53,12 +59,13 @@ export const ejemplos: Record<DemoConUrl, Ejemplo> = {
     id: "nacar",
     nombre: "Nácar",
     tipo: "Dentista",
+    pagina: "reservas",
+    conPanel: "ver las solicitudes de cita",
     fondo: "#f7f4ef",
     url: URL_DEMOS.nacar,
     enInicio: {
       titulo: "Nácar, un dentista en Rionegro",
-      texto:
-        "Explicar un implante por WhatsApp no es fácil. Esta página lo arma pieza por pieza, dice desde cuánto cuesta y recibe la solicitud de cita con día y hora.",
+      texto: "El paciente entiende el tratamiento y pide la cita.",
     },
     pestana: "Nácar, la página de un dentista",
     enlace: "Nácar, para un dentista",
@@ -77,13 +84,14 @@ export const ejemplos: Record<DemoConUrl, Ejemplo> = {
     id: "formon",
     nombre: "Formón",
     tipo: "Muebles",
+    pagina: "catalogo",
+    conPanel: "cambiar los muebles y los precios",
     fondo: "#f7f7f4",
     url: URL_DEMOS.formon,
     enInicio: {
       titulo: "Formón, un taller en El Retiro",
-      texto:
-        "«Me cotiza un comedor». ¿De qué tamaño? ¿En qué madera? ¿Para dónde? La página hace esas preguntas y el pedido le llega completo.",
-      aviso: "Las fotos de los muebles son generadas con IA.",
+      texto: "El cliente arma su mueble y el pedido llega completo.",
+      aviso: "Fotos generadas con IA.",
     },
     pestana: "Formón, la página de un taller de muebles",
     enlace: "Formón, para un taller de muebles",

@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import Celular from "../../ejemplos/Celular.astro";
 import { ejemplos } from "../../ejemplos/datos";
 import Ficha from "../../ejemplos/Ficha.astro";
+import TipoDePagina from "../../ejemplos/TipoDePagina.astro";
 import Calendario from "../../ejemplos/piezas/Calendario.astro";
 import cielo from "../../imagenes/ejemplos/cielo.webp";
 import embalse from "../../imagenes/ejemplos/embalse.webp";
@@ -65,6 +66,9 @@ const idiomas = [
       <div class="dicho">
         <h1 class="dice">{musgo.titular}</h1>
         <p class="text-entrada">{musgo.entrada}</p>
+        <p class="clase">
+          <TipoDePagina id={musgo.pagina} />
+        </p>
       </div>
       <Celular ejemplo={musgo} />
     </div>

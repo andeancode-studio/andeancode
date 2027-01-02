@@ -1,0 +1,33 @@
+---
+// «Es una página para…», con el enlace a ese tipo y su precio. En el inicio lo abre sin salir de la página.
+import { tipos, type IdTipo } from "../datos/servicios";
+
+interface Props {
+  id: IdTipo;
+}
+
+const { id } = Astro.props;
+const nombre = tipos.find((tipo) => tipo.id === id)!.nombre;
+---
+
+<span>
+  Es una página{" "}
+  <a
+    href={`/#pagina-${id}`}
+    data-abre={id}
+    set:text={nombre.charAt(0).toLowerCase() + nombre.slice(1)}
+  />
+  .
+</span>
+
+<style>
+  a {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+</style>

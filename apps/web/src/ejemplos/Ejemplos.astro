@@ -3,6 +3,7 @@
 // va al centro. Sin JavaScript se ven los tres, uno debajo del otro.
 import { altura } from "../portada/relieve";
 import Celular from "./Celular.astro";
+import TipoDePagina from "./TipoDePagina.astro";
 import { enOrden } from "./datos";
 import "./viaje.css";
 
@@ -27,10 +28,7 @@ const curvas = Array.from({ length: 12 }, (_, k) =>
   <div class="caja max-w-pagina mx-auto px-5">
     <div class="cabeza">
       <h2 class="text-titulo">Tres negocios, tres páginas distintas</h2>
-      <p class="text-tinta-suave">
-        Entre como si usted fuera el cliente. Los negocios son inventados, pero las páginas
-        funcionan.
-      </p>
+      <p class="text-tinta-suave">Son negocios inventados, pero las páginas funcionan.</p>
     </div>
     <fieldset class="pestanas">
       <legend class="sr-only">Elija un ejemplo</legend>
@@ -61,6 +59,9 @@ const curvas = Array.from({ length: 12 }, (_, k) =>
           <div class="detalle" data-ejemplo={ejemplo.id}>
             <h3 class="text-subtitulo font-semibold">{ejemplo.enInicio.titulo}</h3>
             <p id={`detalle-${ejemplo.id}`}>{ejemplo.enInicio.texto}</p>
+            <p class="clase">
+              <TipoDePagina id={ejemplo.pagina} />
+            </p>
             {ejemplo.enInicio.aviso && <p class="aviso">{ejemplo.enInicio.aviso}</p>}
             <a class="enlace" href={`/ejemplos/${ejemplo.id}/`}>
               Qué le resuelve al dueño <span class="sr-only">de {ejemplo.nombre}</span>
@@ -130,7 +131,7 @@ const curvas = Array.from({ length: 12 }, (_, k) =>
   }
 
   .cabeza p {
-    margin-top: 0.875rem;
+    margin-top: 0.5rem;
     line-height: 1.45;
   }
 
@@ -273,6 +274,10 @@ const curvas = Array.from({ length: 12 }, (_, k) =>
     margin-top: 0.375rem;
   }
 
+  .detalle .clase {
+    font-weight: 600;
+  }
+
   .detalle .aviso {
     color: var(--color-tinta-suave);
     font-size: 1rem;
@@ -349,7 +354,7 @@ const curvas = Array.from({ length: 12 }, (_, k) =>
     }
 
     .cabeza p {
-      margin-top: 1.25rem;
+      margin-top: 1rem;
       font-size: 1.1875rem;
     }
 
