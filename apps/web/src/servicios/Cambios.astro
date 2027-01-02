@@ -1,0 +1,353 @@
+---
+// Quién hace los cambios después de publicar: el dueño, con un panel, o nosotros, con un plan al mes. Se ve una
+// opción a la vez y las dos ocupan el mismo lugar.
+import { panel, planes, textos } from "../datos/servicios";
+
+const opciones = [
+  ["usted", "Usted", "con un panel"],
+  ["andeancode", "AndeanCode", "con un plan al mes"],
+] as const;
+---
+
+<div class="cambios" id="panel">
+  <div class="max-w-pagina mx-auto px-5">
+    <fieldset>
+      <legend class="text-titulo">¿Quién cambia después los precios y las fotos?</legend>
+      <div class="llave">
+        {opciones.map(([id, nombre, como], i) => (
+          <>
+            <input class="sr-only" type="radio" name="quien" id={`quien-${id}`} checked={!i} />
+            <label for={`quien-${id}`}>
+              <strong>{nombre}</strong>
+              <span>{como}</span>
+            </label>
+          </>
+        ))}
+        {/* La marca es otra fila igual, recortada, como en las pestañas de Ejemplos. */}
+        <div class="marca" aria-hidden="true">
+          {opciones.map(([, nombre, como]) => (
+            <div>
+              <strong>{nombre}</strong>
+              <span>{como}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="quien">
+        <div class="usted">
+          <p class="cuenta">
+            <span>Su página</span>
+            <i>+</i>
+            <span>un panel</span>
+          </p>
+          <p class="vale">{textos.panel}</p>
+          <p>{panel.que}</p>
+          <ul>
+            {panel.notas.map((linea) => (
+              <li>{linea}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="andeancode">
+          {planes.map(({ id, nombre, cambios, cupo, respuesta }) => (
+            <section>
+              <h3>{nombre}</h3>
+              <p class="vale">{textos.alMes(id)}</p>
+              <div class="mensajes" aria-hidden="true">
+                {Array.from({ length: cambios }, () => (
+                  <i />
+                ))}
+              </div>
+              <p>
+                <strong>{cupo}</strong>
+                <br />
+                {respuesta}
+              </p>
+            </section>
+          ))}
+          <p class="opcional">Es opcional. Lo deja cuando quiera, con 15 días de aviso.</p>
+        </div>
+      </div>
+    </fieldset>
+  </div>
+</div>
+
+<style>
+  @property --izq {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+  }
+
+  @property --der {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 66.667%;
+  }
+
+  .cambios {
+    padding-block: 2.5rem;
+    background: var(--color-mesa);
+    overflow-anchor: none;
+  }
+
+  fieldset {
+    display: grid;
+    min-width: 0;
+  }
+
+  .llave {
+    --izq: 0%;
+    --der: 50%;
+    /* Hacia la izquierda sale primero el borde izquierdo. */
+    --va-izq: 260ms;
+    --va-der: 520ms;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 1.25rem;
+    border-radius: 0.875rem;
+    background: var(--color-papel-alto);
+    transition:
+      --izq var(--va-izq) var(--ease-suave),
+      --der var(--va-der) var(--ease-suave);
+  }
+
+  .llave:has(#quien-andeancode:checked) {
+    --izq: 50%;
+    --der: 0%;
+    --va-izq: 520ms;
+    --va-der: 260ms;
+  }
+
+  label,
+  .marca > div {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-height: 4rem;
+    padding: 0.5rem 0.25rem;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .llave strong {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .llave span {
+    color: var(--color-tinta-suave);
+    font-size: 0.9375rem;
+  }
+
+  .marca {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    color: var(--color-accion-letra);
+    background: var(--color-accion);
+    clip-path: inset(
+      5px calc(var(--der) + 5px) 5px calc(var(--izq) + 5px) round var(--radius-boton)
+    );
+    pointer-events: none;
+  }
+
+  .marca span {
+    color: inherit;
+  }
+
+  input:focus-visible + label {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 2px;
+    border-radius: 0.875rem;
+  }
+
+  .quien {
+    display: grid;
+    margin-top: 1.5rem;
+  }
+
+  .quien > div {
+    display: grid;
+    grid-area: 1 / 1;
+    align-content: start;
+    transition: opacity 320ms;
+  }
+
+  .cambios:has(#quien-usted:checked) .andeancode,
+  .cambios:has(#quien-andeancode:checked) .usted {
+    visibility: hidden;
+    opacity: 0;
+    transition: none;
+  }
+
+  .vale {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  /* ---------- Usted, con un panel ---------- */
+  .cuenta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.625rem;
+    align-items: baseline;
+    padding-bottom: 0.625rem;
+    border-bottom: 4px solid var(--color-oro);
+    font-size: clamp(1.625rem, 1.2rem + 2vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .cuenta i {
+    color: var(--color-monte);
+    font-style: normal;
+  }
+
+  .usted .vale {
+    margin-top: 0.875rem;
+    font-size: 1.1875rem;
+  }
+
+  .usted .vale + p {
+    max-width: 32em;
+    margin-top: 0.375rem;
+  }
+
+  .usted ul {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+
+  /* ---------- AndeanCode, con un plan al mes ---------- */
+  .andeancode {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  section .vale {
+    text-wrap: balance;
+  }
+
+  section > p:last-child {
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  section strong {
+    font-weight: 600;
+  }
+
+  /* Un mensaje por cada cambio del mes. */
+  .mensajes {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.25rem;
+    max-width: 17rem;
+    margin-block: 0.75rem 0.625rem;
+  }
+
+  .mensajes i {
+    aspect-ratio: 3 / 2;
+    border-radius: 0.5rem 0.5rem 0.5rem 0.125rem;
+    background: var(--color-oro);
+  }
+
+  .opcional {
+    grid-column: 1 / -1;
+    color: var(--color-tinta-suave);
+  }
+
+  @media (min-width: 60rem) {
+    .cambios {
+      padding-block: clamp(3rem, 8svh, 5.5rem);
+    }
+
+    fieldset {
+      grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7.6fr);
+      gap: 0 4rem;
+    }
+
+    legend {
+      float: left;
+      grid-column: 1;
+      max-width: 10em;
+    }
+
+    .llave {
+      grid-column: 1;
+      align-self: start;
+      max-width: 26rem;
+      margin-top: 1.5rem;
+    }
+
+    .quien {
+      grid-area: 1 / 2 / 3;
+      margin-top: 0.25rem;
+    }
+
+    .usted .vale {
+      font-size: 1.375rem;
+    }
+
+    .usted ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 2rem;
+    }
+
+    .andeancode {
+      gap: 1.5rem 3rem;
+    }
+
+    .mensajes {
+      gap: 0.375rem;
+      margin-block: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .llave,
+    .quien > div {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 18em) {
+    .llave {
+      grid-template-columns: 1fr;
+    }
+
+    .marca {
+      display: none;
+    }
+
+    input:checked + label {
+      border-radius: 0.875rem;
+      color: var(--color-accion-letra);
+      background: var(--color-accion);
+    }
+
+    input:checked + label span {
+      color: inherit;
+    }
+
+    .andeancode {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

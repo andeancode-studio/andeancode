@@ -29,9 +29,9 @@ export const tipos: Tipo[] = [
     id: "conozcan",
     nombre: "Para que lo conozcan",
     logra: "Que lo encuentren y le escriban",
-    frase: "El cliente encuentra todo en un enlace, y a usted le llega esto:",
+    frase: "El cliente conoce su negocio, y a usted le llega:",
     llega: ["¿Me atienden el sábado?"],
-    incluye: ["Sus fotos, su horario y el mapa", "Botón para escribirle o llamarlo", DOMINIO],
+    incluye: ["Fotos, horario y mapa", "Botón para escribirle o llamarlo", DOMINIO],
     noIncluye: ["Pedidos, reservas ni pagos", RENOVAR],
     sirve: ["restaurantes", "ferreterías", "electricistas", "abogados", "colegios"],
     masNegocios: [
@@ -55,12 +55,12 @@ export const tipos: Tipo[] = [
     id: "catalogo",
     nombre: "Para mostrar lo que vende",
     logra: "Que escojan y le manden el pedido completo",
-    frase: "El cliente escoge, y a usted le llega el pedido completo:",
+    frase: "El cliente escoge, y a usted le llega:",
     llega: ["Quiero la suculenta", "En matera gris"],
     incluye: ["Hasta 20 productos con fotos", DOMINIO],
     noIncluye: ["Pagos en línea", RENOVAR],
-    panel: "Un panel para cambiar usted los productos",
-    ejemplos: [{ id: "formon", nombre: "Formón", que: "un taller de muebles" }],
+    panel: "Usted cambia los productos",
+    ejemplos: [{ id: "formon", nombre: "Formón", que: "taller de muebles" }],
     sirve: ["viveros", "pastelerías", "boutiques", "floristerías", "uniformes"],
     masNegocios: [
       "Talleres de muebles",
@@ -82,14 +82,14 @@ export const tipos: Tipo[] = [
     id: "reservas",
     nombre: "Para recibir reservas o citas",
     logra: "Que le pidan el día o la hora",
-    frase: "El cliente escoge día u hora, y a usted le llega:",
+    frase: "El cliente escoge cuándo, y a usted le llega:",
     llega: ["Del 24 al 27", "Dos personas"],
     incluye: ["Calendario u horarios", DOMINIO],
     noIncluye: ["Pagos en línea", RENOVAR],
-    panel: "Un panel para marcar usted los días ocupados",
+    panel: "Usted marca los días ocupados",
     ejemplos: [
-      { id: "musgo", nombre: "Musgo", que: "un glamping" },
-      { id: "nacar", nombre: "Nácar", que: "un dentista" },
+      { id: "musgo", nombre: "Musgo", que: "glamping" },
+      { id: "nacar", nombre: "Nácar", que: "dentista" },
     ],
     sirve: ["barberías", "dentistas", "fincas", "canchas", "veterinarias"],
     masNegocios: [
@@ -166,11 +166,11 @@ export const textos = textosDePrecio(precios);
 /** Aquí va la frase de los impuestos cuando esté definida (D-039). Sale junto a la promesa del precio. */
 export const nota: string = "";
 
-export const ALOJAMIENTO_CON_PANEL = "Con panel, el alojamiento en internet lo paga usted.";
+export const ALOJAMIENTO_CON_PANEL = "Usted paga el alojamiento en internet.";
 
 export const panel = {
-  que: "Es un lugar con clave donde usted cambia fotos, precios o días ocupados.",
-  notas: ["El alojamiento en internet lo paga usted.", "Nuestros ejemplos no traen panel."],
+  que: "Con su clave, usted cambia fotos, precios o días ocupados.",
+  notas: [ALOJAMIENTO_CON_PANEL, "Nuestros ejemplos no traen panel."],
 };
 
 export const planes = [

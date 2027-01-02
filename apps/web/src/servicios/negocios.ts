@@ -443,7 +443,7 @@ const sonido = (palabra: string) =>
     .replace(/ch/g, "x")
     .replace(/h/g, "")
     .replace(/v/g, "b")
-    .replace(/qu/g, "k")
+    .replace(/qu?/g, "k")
     .replace(/c(?=[ei])|z/g, "s")
     .replace(/c/g, "k")
     .replace(/g(?=[ei])/g, "j")
@@ -463,6 +463,16 @@ const palabras = (texto: string) =>
     .map(sonido)
     .filter((palabra) => palabra && !VACIAS.has(palabra));
 
+/** Palabras largas con una sola letra de más, de menos o cambiada: «resturante», «floristetia». */
+function casi(una: string, otra: string) {
+  const [corta, larga] = una.length < otra.length ? [una, otra] : [otra, una];
+  if (corta.length < 6 || larga.length - corta.length > 1) return false;
+  let i = 0;
+  while (i < corta.length && corta[i] === larga[i]) i++;
+  const resto = corta.length === larga.length ? i + 1 : i;
+  return corta.slice(resto) === larga.slice(i + 1);
+}
+
 /** Cuánto se parece: 0 es nada. Entre menos palabras queden sin decir, más. */
 function parecido(busca: string[], nombre: string) {
   const tiene = palabras(nombre);
@@ -472,6 +482,7 @@ function parecido(busca: string[], nombre: string) {
     if (tiene.includes(palabra)) suma += 3;
     // La última palabra puede estar a medio escribir.
     else if (ultima && tiene.some((otra) => otra.startsWith(palabra))) suma += 2;
+    else if (tiene.some((otra) => casi(palabra, otra))) suma += 1.5;
   }
   return suma && suma + busca.length / tiene.length;
 }

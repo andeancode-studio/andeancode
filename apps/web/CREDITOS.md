@@ -8,23 +8,34 @@ letras. Si la licencia pide nombrar al autor, su nombre se ve en la página.
 
 En `src/imagenes/ejemplos/`. Todas están reducidas.
 
-| Archivo                | Autor                   | Fuente                                                                                                           | Licencia                                                               | Notas                                                                                       |
-| ---------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `zocalos.webp`         | Alejandro Rojas (SajoR) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Z%C3%B3calos_de_Guatap%C3%A9_1.jpg)                  | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es) | Recortada. La versión recortada conserva la misma licencia. El autor se nombra en «La suya» |
-| `embalse.webp`         | Vladut Tomsa            | [Unsplash](https://unsplash.com/photos/RlQmoFOsD3s)                                                              | Unsplash                                                               | La misma de la demo de Musgo                                                                |
-| `cielo.webp`           | Donna Elliot            | [Unsplash](https://unsplash.com/photos/qFqacQCqHS4)                                                              | Unsplash                                                               | La misma de la demo de Musgo                                                                |
-| `modelo-implante.webp` | TDG Philippines         | [Unsplash](https://unsplash.com/photos/IFL9Hj6os0U)                                                              | Unsplash                                                               | La misma de la demo de Nácar                                                                |
-| `tablones.webp`        | Árpád Czapp             | [Unsplash](https://unsplash.com/es/fotos/una-pila-de-tablones-de-madera-sentados-encima-de-una-mesa-47PzUnZ0_i8) | Unsplash                                                               | La misma de la demo de Formón                                                               |
+| Archivo                | Autor           | Fuente                                                                                                           | Licencia | Notas                         |
+| ---------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------- | -------- | ----------------------------- |
+| `embalse.webp`         | Vladut Tomsa    | [Unsplash](https://unsplash.com/photos/RlQmoFOsD3s)                                                              | Unsplash | La misma de la demo de Musgo  |
+| `cielo.webp`           | Donna Elliot    | [Unsplash](https://unsplash.com/photos/qFqacQCqHS4)                                                              | Unsplash | La misma de la demo de Musgo  |
+| `modelo-implante.webp` | TDG Philippines | [Unsplash](https://unsplash.com/photos/IFL9Hj6os0U)                                                              | Unsplash | La misma de la demo de Nácar  |
+| `tablones.webp`        | Árpád Czapp     | [Unsplash](https://unsplash.com/es/fotos/una-pila-de-tablones-de-madera-sentados-encima-de-una-mesa-47PzUnZ0_i8) | Unsplash | La misma de la demo de Formón |
+
+En `src/imagenes/paginas/`, para las pantallas de celular de «Páginas y precios». Están recortadas y reducidas.
+Licencia [Pexels](https://www.pexels.com/es-es/license/): gratuitas, sin obligación de nombrar al autor.
+
+| Archivo                 | Autor                     | Fuente                                                                                                   | Licencia | Dónde se ve                   |
+| ----------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------- | -------- | ----------------------------- |
+| `balcon.webp`           | Deniss Bojanini           | [Pexels](https://www.pexels.com/photo/traditional-house-facade-13371170/)                                | Pexels   | Para que lo conozcan          |
+| `suculenta.webp`        | Scott Webb                | [Pexels](https://www.pexels.com/photo/photo-of-plant-on-pot-1022922/)                                    | Pexels   | Para mostrar lo que vende     |
+| `cactus.webp`           | Rafa De                   | [Pexels](https://www.pexels.com/photo/nature-white-cactus-97260/)                                        | Pexels   | Para mostrar lo que vende     |
+| `costilla-de-adan.webp` | RDNE Stock project        | [Pexels](https://www.pexels.com/photo/green-plant-on-a-gray-ceramic-pot-8581056/)                        | Pexels   | Para mostrar lo que vende     |
+| `biznaga.webp`          | Jessica Bryant            | [Pexels](https://www.pexels.com/photo/green-barrel-cactus-and-brown-clay-pot-beside-brown-wall-1370697/) | Pexels   | Para mostrar lo que vende     |
+| `finca.webp`            | Esteban Santiago Gonzalez | [Pexels](https://www.pexels.com/photo/wooden-mountain-house-17832881/)                                   | Pexels   | Para recibir reservas o citas |
+| `cafe.webp`             | Cup of Couple             | [Pexels](https://www.pexels.com/photo/a-bag-of-coffee-beans-7657837/)                                    | Pexels   | Para vender y cobrar en línea |
 
 ## Imágenes generadas con IA
 
 Con Gemini, de Google, para la demo de Formón. Sus términos permiten el uso comercial. La página lo dice.
 
-| Archivo                                                | Qué es                                                                                  |
-| ------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| `comedor.webp`                                         | El comedor clásico de la portada de Formón                                              |
-| `veta-nogal.webp`, `veta-cedro.webp`, `veta-flor.webp` | Las vetas que la demo muestra al cotizar                                                |
-| `veta-nogal-oscura.webp`                               | La veta del nogal cafetero con el tono «Nogal» de la demo: el mismo color, multiplicado |
+| Archivo                                                | Qué es                                     |
+| ------------------------------------------------------ | ------------------------------------------ |
+| `comedor.webp`                                         | El comedor clásico de la portada de Formón |
+| `veta-nogal.webp`, `veta-cedro.webp`, `veta-flor.webp` | Las vetas que la demo muestra al cotizar   |
 
 ## Hechas por AndeanCode
 
