@@ -327,6 +327,23 @@ Decidido por los socios el 26 de diciembre de 2026. Reemplaza a D-010 y precisa 
 - **La página pública muestra rangos de precio, no cifras exactas**, porque cada trabajo es a la medida.
   Los rangos viven en la configuración privada del despliegue, nunca en este repositorio (D-011).
 
+## D-037. Política de datos e indexación de la página (W6)
+
+Decidido en el bloque W6.
+
+- **La política de tratamiento de datos vive en `/privacidad/`** (Ley 1581 y Decreto 1377): quién
+  es el responsable, qué datos se recogen y para qué, el horario de contacto (D-017), Cloudflare
+  como encargado, los derechos del titular y los plazos de respuesta (10 días hábiles para
+  consultas, 15 para reclamos). Dice que la IP se usa para limitar envíos y para Turnstile, sin
+  guardarse, y que Cloudflare usa por su cuenta las señales de Turnstile. El pie la enlaza en todas las páginas; el formulario (W5) debe
+  enlazarla junto a la casilla de autorización.
+- **Solo se indexa con dominio.** Mientras `PUBLIC_SITIO` esté vacío, todas las páginas llevan
+  `noindex` y `robots.txt` no deja indexar nada: así las vistas previas y `workers.dev` no llegan a
+  los buscadores. Con dominio salen la dirección canónica, el mapa del sitio y los datos de la
+  organización en el inicio. La 404 y `/ejemplos/`, que solo lleva al inicio, nunca se indexan.
+- Si cambia lo que se recoge o para qué, se actualizan la política y su fecha de vigencia antes del
+  cambio.
+
 ## D-038. Ejemplos en celulares y una ficha por negocio
 
 Decidido en el bloque W3 (Samuel) el 30 de diciembre de 2026. La D-037 está reservada para W6.
