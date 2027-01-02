@@ -1,0 +1,637 @@
+---
+// Los cinco pasos, del primer mensaje a la página publicada. En PC suben por una ladera hasta el amanecer. En el
+// celular son un solo camino: cada paso muestra su nombre, una frase y el pago, y al tocarlo dice qué hace cada
+// uno. Textos aprobados en docs/TEXTOS.md.
+import { medio } from "../datos/contacto";
+import { lineas } from "../portada/lineas";
+
+interface Paso {
+  nombre: string;
+  /** Lo que se lee en el celular sin tocar nada. */
+  frase: string;
+  usted: string;
+  nosotros: string;
+  pago?: [parte: string, cuando: string];
+  /** En el primer paso habla el cliente. */
+  empiezaUsted?: boolean;
+}
+
+const pasos: Paso[] = [
+  {
+    nombre: "Conversamos",
+    frase: "Nos escribe o vamos a su negocio.",
+    usted: "Nos cuenta qué vende y qué le preguntan siempre.",
+    nosotros: `Escuchamos y preguntamos, por ${medio} o en su negocio.`,
+    empiezaUsted: true,
+  },
+  {
+    nombre: "Le enviamos la propuesta",
+    frase: "Precio y fecha, por escrito.",
+    nosotros: "Escribimos qué incluye, cuánto vale y la fecha estimada de entrega.",
+    usted: "La lee con calma y decide. Hasta aquí no ha pagado nada.",
+    pago: ["50 %", "para empezar"],
+  },
+  {
+    nombre: "Usted aprueba el estilo",
+    frase: "Ve los colores y la letra antes de construir.",
+    nosotros: "Le proponemos los colores y la letra, o usamos los suyos.",
+    usted:
+      "Nos dice qué cambiar y nos manda sus fotos y textos. Sin su visto bueno no construimos.",
+  },
+  {
+    nombre: "Construimos",
+    frase: "La prueba en su celular y pide ajustes.",
+    nosotros: "Hacemos la página y le mostramos el avance.",
+    usted: "La abre en su celular y pide cambios. Puede hacerlo dos veces.",
+    pago: ["30 %", "al ver el avance"],
+  },
+  {
+    nombre: "Publicamos",
+    frase: "Queda en internet, con 30 días de garantía.",
+    nosotros:
+      "Durante 30 días corregimos sin costo los errores de lo que construimos. No cubre cambios nuevos.",
+    usted: "Recibe la página y el dominio a su nombre.",
+    pago: ["20 %", "antes de publicar"],
+  },
+];
+
+/* ---------- La ladera, en PC ---------- */
+type Punto = readonly [number, number];
+const [ANCHO, SUBE, SUELO] = [1120, 62, 440];
+const escalon = ANCHO / 5;
+
+/** Los escalones, y cada capa de tierra de más abajo un poco más plana. */
+function perfil(capa: number): Punto[] {
+  const puntos: Punto[] = [
+    [-1400, SUELO + 250],
+    [-500, SUELO + 60],
+  ];
+  for (let i = 0; i < 5; i++)
+    puntos.push(
+      [i * escalon + (i ? -8 : -60), SUELO - i * SUBE],
+      [(i + 1) * escalon - 44, SUELO - i * SUBE],
+    );
+  puntos.push(
+    [ANCHO + 60, SUELO - 4 * SUBE - 70],
+    [ANCHO + 300, SUELO - 4 * SUBE - 30],
+    [ANCHO + 1500, SUELO - 4 * SUBE - 120],
+  );
+  return puntos.map(([x, y]) => [
+    x,
+    SUELO + (y - SUELO) * (1 - capa * 0.07) + capa * 15 + capa * capa * 1.7,
+  ]);
+}
+
+const punto = (p: Punto) => p.map((n) => n.toFixed(1)).join();
+
+/** Une los puntos redondeando cada esquina. */
+function redondear(puntos: Punto[], radio: number) {
+  let d = `M${punto(puntos[0]!)}`;
+  for (let i = 1; i < puntos.length - 1; i++) {
+    const [antes, esquina, despues] = puntos.slice(i - 1, i + 2) as [Punto, Punto, Punto];
+    const hacia = ([x, y]: Punto): Punto => {
+      const largo = Math.hypot(esquina[0] - x, esquina[1] - y) || 1;
+      const parte = Math.min(radio, largo / 2) / largo;
+      return [esquina[0] + (x - esquina[0]) * parte, esquina[1] + (y - esquina[1]) * parte];
+    };
+    d += `L${punto(hacia(antes))}Q${punto(esquina)} ${punto(hacia(despues))}`;
+  }
+  return `${d}L${punto(puntos.at(-1)!)}`;
+}
+
+const capas = Array.from({ length: 12 }, (_, k) => ({
+  d: `${redondear(perfil(k), 12 + k * 8)}L2700 1200L-1400 1200Z`,
+  color: `--ladera: ${Math.round(8 + 88 * (k / 11) ** 1.15)}%`,
+  baja: k > 5,
+}));
+
+/* ---------- El camino, en el celular ---------- */
+// Cada paso lleva su tramo. Empieza y termina en el mismo punto: así queda una sola línea.
+const tramo = (i: number) =>
+  i % 2 ? "M22 0C22 16 9 26 9 48S22 84 22 100" : "M22 0C22 16 35 26 35 48S22 84 22 100";
+const curvas = lineas({
+  cuantas: 11,
+  desde: -0.5,
+  hasta: 0.9,
+  alto: 260,
+  paso: 84,
+  ancho: 400,
+  sube: 330,
+  puntos: 26,
+});
+---
+
+<section id="proceso" class="fondo-noche">
+  <svg
+    class="curvas"
+    viewBox="0 0 400 1100"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    <path d={curvas} />
+  </svg>
+  <div class="caja max-w-pagina mx-auto px-5">
+    <div class="cabeza">
+      <h2 class="text-portada">Usted sabe qué va a recibir antes de pagar</h2>
+      <p class="text-entrada">
+        Y antes de cada pago ya ha visto algo: primero la propuesta, después el avance y al final la
+        página lista.
+      </p>
+    </div>
+    <div class="subida" data-subida>
+      <svg
+        class="ladera"
+        viewBox={`0 0 ${ANCHO} 640`}
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="alba">
+            <stop offset="0" stop-color="var(--color-amanecer)" />
+            <stop offset=".34" stop-color="var(--color-amanecer)" />
+            <stop offset=".52" stop-color="var(--color-oro)" stop-opacity=".9" />
+            <stop offset=".68" stop-color="var(--color-ladera)" stop-opacity=".8" />
+            <stop offset="1" stop-color="var(--color-ladera)" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse cx={ANCHO + 130} cy={SUELO - 4 * SUBE - 10} rx="330" ry="210" fill="url(#alba)" />
+        {capas.map(({ d, color, baja }) => (
+          <path class:list={["capa", { baja }]} style={color} d={d} />
+        ))}
+        <path class="huella" d={redondear(perfil(0), 12)} />
+        <path class="huella recorrida" pathLength="1" d={redondear(perfil(0).slice(2, -2), 12)} />
+      </svg>
+      <ol>
+        {pasos.map(({ nombre, frase, usted, nosotros, pago, empiezaUsted }, i) => (
+          <li class:list={{ paga: pago }} style={`--i: ${i}`}>
+            {i < pasos.length - 1 && (
+              <svg
+                class="camino"
+                viewBox="0 0 44 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path d={tramo(i)} />
+              </svg>
+            )}
+            <i class="nodo" aria-hidden="true"></i>
+            <div class="paso">
+              <h3>{nombre}</h3>
+              <p class="frase">{frase}</p>
+              <dl id={`paso-${i + 1}`} class:list={{ empiezaUsted }}>
+                <div>
+                  <dt>Nosotros</dt>
+                  <dd>{nosotros}</dd>
+                </div>
+                <div>
+                  <dt>Usted</dt>
+                  <dd>{usted}</dd>
+                </div>
+              </dl>
+              {pago && (
+                <p class="pago">
+                  <strong>{pago[0]}</strong> {pago[1]}
+                </p>
+              )}
+              <button type="button" aria-expanded="false" aria-controls={`paso-${i + 1}`} data-paso>
+                <span class="sr-only">Qué hace cada uno: {nombre}</span>
+              </button>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="tiempo">
+      <h3>¿Cuánto se demora?</h3>
+      <p>
+        Entre 2 y 4 semanas desde que recibimos sus fotos y textos. En tiendas y páginas con panel,
+        la fecha va en la propuesta.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    padding-top: 2.75rem;
+    overflow: clip;
+  }
+
+  p,
+  dd {
+    text-wrap: pretty;
+  }
+
+  .caja {
+    position: relative;
+  }
+
+  .cabeza {
+    display: grid;
+    gap: 1rem;
+  }
+
+  h3 {
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  dl {
+    line-height: 1.45;
+  }
+
+  dt {
+    color: var(--color-oro);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .empiezaUsted {
+    flex-direction: column-reverse;
+  }
+
+  /* El pago siempre es una etiqueta dorada en el mismo lugar del paso. */
+  .pago {
+    width: fit-content;
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.375rem;
+    color: var(--color-oro-letra);
+    background: var(--color-oro);
+    line-height: 1.2;
+  }
+
+  .pago strong {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .ladera {
+    display: none;
+  }
+
+  .tiempo {
+    position: relative;
+  }
+
+  @media (max-width: 59.99rem) {
+    section {
+      padding-bottom: 2.5rem;
+      background-image: linear-gradient(
+        var(--color-noche) 12%,
+        color-mix(in srgb, var(--color-ladera) 72%, var(--color-noche))
+      );
+    }
+
+    .cabeza .text-entrada {
+      display: none;
+    }
+
+    .curvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: var(--color-noche-tinta);
+      stroke-opacity: 0.11;
+      stroke-width: 1.2;
+    }
+
+    .subida {
+      margin-top: 1.5rem;
+      overflow-anchor: none;
+    }
+
+    li {
+      position: relative;
+      padding: 0 0 1.5rem 3.25rem;
+    }
+
+    li:last-child {
+      padding-bottom: 0;
+    }
+
+    .camino {
+      position: absolute;
+      top: 0.8125rem;
+      left: -0.25rem;
+      width: 2.75rem;
+      height: 100%;
+      overflow: visible;
+      fill: none;
+      stroke: var(--color-oro);
+      stroke-linecap: round;
+      stroke-width: 5px;
+    }
+
+    .camino path {
+      vector-effect: non-scaling-stroke;
+    }
+
+    .nodo {
+      position: absolute;
+      top: 0.8125rem;
+      left: 1.125rem;
+      width: 1.25rem;
+      height: 1.25rem;
+      border: 4px solid var(--color-oro);
+      border-radius: 50%;
+      background: var(--color-noche);
+      translate: -50% -50%;
+    }
+
+    .paga .nodo {
+      background: var(--color-oro);
+    }
+
+    /* El último es el sol. */
+    li:last-child .nodo {
+      width: 2rem;
+      height: 2rem;
+      border: 0;
+      background: var(--color-amanecer);
+      box-shadow:
+        0 0 0 0.375rem color-mix(in srgb, var(--color-oro) 55%, transparent),
+        0 0 2.5rem 1rem color-mix(in srgb, var(--color-oro) 50%, transparent);
+    }
+
+    .paso {
+      display: grid;
+      padding-right: 2.5rem;
+    }
+
+    .frase {
+      margin-top: 0.25rem;
+      line-height: 1.4;
+    }
+
+    .pago {
+      order: 2;
+      margin-top: 0.5rem;
+    }
+
+    dl {
+      display: flex;
+      flex-direction: column;
+      order: 3;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .empiezaUsted {
+      flex-direction: column-reverse;
+    }
+
+    dt {
+      color: var(--color-amanecer);
+    }
+
+    /* Cubre el nombre y la frase: tocar cualquier parte abre el paso. */
+    button {
+      position: absolute;
+      inset: -0.5rem -0.25rem auto;
+      height: 5.25rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button::before,
+    button::after {
+      content: "";
+      position: absolute;
+      top: 1.3125rem;
+      right: 0.375rem;
+      width: 1.125rem;
+      height: 2.5px;
+      margin-top: -1px;
+      background: currentColor;
+      transition: rotate var(--duracion-media) var(--ease-suave);
+    }
+
+    button::after {
+      rotate: 90deg;
+    }
+
+    button[aria-expanded="true"]::after {
+      rotate: 0deg;
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--color-noche-tinta);
+    }
+
+    .tiempo {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid color-mix(in srgb, var(--color-noche-tinta) 35%, transparent);
+    }
+
+    .tiempo p {
+      margin-top: 0.25rem;
+      line-height: 1.45;
+    }
+  }
+
+  @media (max-width: 59.99rem) and (scripting: enabled) {
+    .paso:not(:has([aria-expanded="true"])) dl {
+      display: none;
+    }
+  }
+
+  @media (scripting: none) {
+    button {
+      display: none;
+    }
+  }
+
+  @media (max-width: 59.99rem) and (prefers-reduced-motion: no-preference) {
+    .paso:has([aria-expanded="true"]) dl {
+      animation: aparece var(--duracion-media) var(--ease-suave);
+    }
+  }
+
+  @keyframes aparece {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    section {
+      padding-top: clamp(3.25rem, 2rem + 5vw, 7rem);
+    }
+
+    .curvas,
+    .camino,
+    .nodo,
+    .frase,
+    button {
+      display: none;
+    }
+
+    .cabeza {
+      max-width: 36rem;
+    }
+
+    .cabeza p {
+      max-width: 32em;
+      color: var(--color-noche-suave);
+    }
+
+    .subida {
+      position: relative;
+      margin-top: -5.5rem;
+    }
+
+    .ladera {
+      position: absolute;
+      inset: auto 0 0;
+      display: block;
+      width: 100%;
+      height: 40rem;
+      overflow: visible;
+    }
+
+    .capa {
+      fill: color-mix(in srgb, var(--color-ladera) var(--ladera), var(--color-noche));
+      stroke: var(--color-noche-tinta);
+      stroke-opacity: 0.2;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .capa.baja {
+      stroke-opacity: 0.09;
+    }
+
+    .huella {
+      fill: none;
+      stroke: var(--color-noche-tinta);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 5px;
+      vector-effect: non-scaling-stroke;
+    }
+
+    /* Lo que va recorrido, según lo que la persona ha bajado. */
+    .recorrida {
+      stroke: var(--color-oro);
+      stroke-dasharray: var(--recorrido, 1) 2;
+      stroke-width: 6px;
+    }
+
+    ol {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: end;
+      height: 50rem;
+      padding-bottom: 12.5rem;
+    }
+
+    li {
+      position: relative;
+      padding: 0 1.75rem 1.5rem 0;
+      transform: translateY(calc(var(--i) * -3.875rem));
+    }
+
+    dl {
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+      margin-top: 0.625rem;
+    }
+
+    .empiezaUsted {
+      flex-direction: column-reverse;
+    }
+
+    .pago {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      margin-top: 2rem;
+      padding: 0.5rem 0.875rem;
+      white-space: nowrap;
+    }
+
+    .pago strong {
+      font-size: 1.25rem;
+    }
+
+    .pago::before {
+      content: "";
+      position: absolute;
+      bottom: 100%;
+      left: 1.25rem;
+      width: 3px;
+      height: 2rem;
+      background: var(--color-oro);
+    }
+
+    .tiempo {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2.5rem;
+      align-items: baseline;
+      margin-top: -5.5rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .tiempo p {
+      max-width: 40em;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button::after {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 18em) {
+    li {
+      padding-left: 2.5rem;
+    }
+
+    .paso {
+      padding-right: 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  import { alDesplazar } from "../desplazamiento";
+
+  for (const boton of document.querySelectorAll("[data-paso]")) {
+    boton.addEventListener("click", () => {
+      const abierto = boton.getAttribute("aria-expanded") === "true";
+      boton.setAttribute("aria-expanded", String(!abierto));
+    });
+  }
+
+  // En PC, el camino se pinta de oro según lo que la persona ha bajado. Solo mide mientras está a la vista.
+  const subida = document.querySelector<HTMLElement>("[data-subida]")!;
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  const ancha = matchMedia("(min-width: 60rem)");
+  let visible = false;
+
+  function pintar() {
+    if (!visible || !ancha.matches || quieto.matches) return;
+    const { top, height } = subida.getBoundingClientRect();
+    const recorrido = Math.max(0, Math.min(1, (innerHeight * 0.85 - top) / (height * 0.95)));
+    subida.style.setProperty("--recorrido", recorrido.toFixed(3));
+  }
+
+  new IntersectionObserver(([aviso]) => {
+    visible = aviso!.isIntersecting;
+    pintar();
+  }).observe(subida);
+  alDesplazar(pintar);
+  quieto.addEventListener("change", () => subida.style.removeProperty("--recorrido"));
+</script>

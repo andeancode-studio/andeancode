@@ -5,6 +5,7 @@ import { Image } from "astro:assets";
 import Celular from "../../ejemplos/Celular.astro";
 import { ejemplos } from "../../ejemplos/datos";
 import Ficha from "../../ejemplos/Ficha.astro";
+import TipoDePagina from "../../ejemplos/TipoDePagina.astro";
 import corona from "../../imagenes/ejemplos/corona.webp";
 import modelo from "../../imagenes/ejemplos/modelo-implante.webp";
 import pilar from "../../imagenes/ejemplos/pilar.webp";
@@ -27,6 +28,9 @@ const plazos = [
       <div class="dicho">
         <h1 class="dice">{nacar.titular}</h1>
         <p class="text-entrada">{nacar.entrada}</p>
+        <p class="clase">
+          <TipoDePagina id={nacar.pagina} />
+        </p>
       </div>
       <div class="arma">
         <input class="sr-only" type="checkbox" id="armar" aria-label="Armar el implante" />

@@ -4,15 +4,13 @@ import comedor from "../../imagenes/ejemplos/comedor.webp";
 import PorAncho from "../PorAncho.astro";
 
 interface Props {
-  /** La línea llega desde el borde izquierdo: en «La suya» viene de la tiza. */
-  sigue?: boolean;
   prioridad?: boolean;
 }
 
-const { sigue = false, prioridad = false } = Astro.props;
+const { prioridad = false } = Astro.props;
 ---
 
-<div class:list={["comedor", { sigue }]}>
+<div class="comedor">
   <PorAncho
     src={comedor}
     alt="Comedor de seis puestos en madera, con una línea azul que marca 180 centímetros."
@@ -88,48 +86,10 @@ const { sigue = false, prioridad = false } = Astro.props;
     translate: -50%;
   }
 
-  /* En «La suya», en celular, la foto mide 11rem de alto: a esa altura la mesa mide 11,2rem. */
-  .comedor.sigue img {
-    height: 11rem;
-    object-fit: cover;
-  }
-
-  .comedor.sigue .cota {
-    right: auto;
-    left: 0;
-    width: calc(50% + 5.6rem);
-  }
-
-  .comedor.sigue .cota::before {
-    left: calc(100% - 11.2rem);
-  }
-
-  .comedor.sigue .cota span {
-    left: calc(100% - 5.6rem);
-  }
-
   @media (min-width: 60rem) {
     .cota {
       right: 21.6%;
       left: 21.2%;
-    }
-
-    .comedor.sigue img {
-      /* Crece con el ancho: así se ve siempre el mismo pedazo y la medida va sobre la mesa. */
-      height: clamp(25rem, 29.3vw, 46rem);
-      object-position: 50% 62%;
-    }
-
-    .comedor.sigue .cota {
-      width: 78.4%;
-    }
-
-    .comedor.sigue .cota::before {
-      left: 27%;
-    }
-
-    .comedor.sigue .cota span {
-      left: 63%;
     }
   }
 </style>

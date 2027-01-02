@@ -41,11 +41,11 @@ test("en lo publicado, todos los enlaces internos llegan a algo", async ({ page 
 test("encabezado, menú y pie muestran las mismas secciones y el correo", async ({ page }) => {
   await conTodasLasSecciones(page);
   await page.goto("/");
-  const esperadas = ["Ejemplos", "Servicios", "Proceso", "Nosotros", "Contacto"];
-  for (const lugar of [encabezado, ".menu", "#pie"]) {
-    expect((await page.locator(`${lugar} nav a`).allTextContents()).map((t) => t.trim())).toEqual(
-      esperadas,
-    );
+  const esperadas = ["Páginas y precios", "Ejemplos", "Proceso", "Nosotros", "Contacto"];
+  // En el menú, debajo del nombre va una línea con lo que hay en la sección.
+  for (const enlaces of [`${encabezado} nav a`, ".menu nav a strong", "#pie nav a"]) {
+    const nombres = await page.locator(enlaces).allTextContents();
+    expect(nombres.map((texto) => texto.trim())).toEqual(esperadas);
   }
   await expect(page.locator('#pie a[href="mailto:andeancode.estudio@gmail.com"]')).toBeVisible();
   await expect(page.locator('#pie a[href="https://wa.me/000"]')).toBeVisible();

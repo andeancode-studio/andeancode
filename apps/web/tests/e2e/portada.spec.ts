@@ -218,6 +218,57 @@ test("el texto se lee sobre la luz: contraste AA medido en los píxeles", async 
   }
 });
 
+for (const [dia, sale] of [
+  ["2027-01-31T23:59:00-05:00", true],
+  ["2027-02-01T00:01:00-05:00", false],
+] as const) {
+  test(`«2027» ${sale ? "sale" : "ya no sale"} el ${dia.slice(0, 10)} y nada cambia de lugar`, async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(dia);
+    await page.goto("/");
+    await viva(page);
+    await expect(page.locator(".enero")).toBeVisible({ visible: sale });
+    await expect(page.getByText("2027, año para estrenar página.")).toHaveCount(1);
+    const cajas = () =>
+      page.evaluate(() =>
+        [".texto", ".montana", ".portada"].map((parte) => {
+          const { x, y, width, height } = document.querySelector(parte)!.getBoundingClientRect();
+          return [x, y, width, height];
+        }),
+      );
+    const antes = await cajas();
+    await page.evaluate(() => document.documentElement.toggleAttribute("data-enero"));
+    expect(await cajas()).toEqual(antes);
+  });
+}
+
+test("«2027» queda entre las dos cumbres, lejos de los botones", async ({ page }) => {
+  await page.clock.setFixedTime("2027-01-10T12:00:00-05:00");
+  for (const [width, height] of [
+    [320, 640],
+    [390, 664],
+    [1366, 768],
+    [2560, 1440],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await viva(page);
+    const [año, montana, boton] = await page.evaluate(() =>
+      [".enero text", ".montana", ".texto a"].map((parte) => {
+        const { left, right, top, bottom } = document.querySelector(parte)!.getBoundingClientRect();
+        return { left, right, top, bottom };
+      }),
+    );
+    // Una montaña sin ancho pasa las demás pruebas: aquí no.
+    expect(montana!.right - montana!.left, `${width} x ${height}`).toBeGreaterThan(width * 0.25);
+    expect(año!.left).toBeGreaterThan(montana!.left);
+    expect(año!.right).toBeLessThan(montana!.right);
+    const ladoALado = width > height;
+    expect(ladoALado ? año!.left - boton!.right : año!.top - boton!.bottom).toBeGreaterThan(0);
+  }
+});
+
 test("la montaña no toca el texto ni los botones", async ({ page }) => {
   for (const [width, height] of [
     [320, 640],
@@ -267,6 +318,8 @@ test("sin JavaScript, «Menú» lleva al pie", async ({ browser, baseURL }) => {
   });
   await page.goto("/");
   await page.getByRole("banner").getByRole("link", { name: "Menú" }).click();
-  await expect(page.locator("#pie").getByRole("link", { name: "Servicios" })).toBeInViewport();
+  await expect(
+    page.locator("#pie").getByRole("link", { name: "Páginas y precios" }),
+  ).toBeInViewport();
   await page.close();
 });

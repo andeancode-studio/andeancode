@@ -1,0 +1,336 @@
+---
+// Así se vería cada tipo de página, en la pantalla de un celular. Es HTML con fotos reales de banco: sin nombres
+// de negocios, precios ni logos de medios de pago. Todo se mide con --w, el ancho del celular.
+import { Image } from "astro:assets";
+import Marco from "../componentes/Marco.astro";
+import type { IdTipo } from "../datos/servicios";
+import balcon from "../imagenes/paginas/balcon.webp";
+import biznaga from "../imagenes/paginas/biznaga.webp";
+import cactus from "../imagenes/paginas/cactus.webp";
+import cafe from "../imagenes/paginas/cafe.webp";
+import costilla from "../imagenes/paginas/costilla-de-adan.webp";
+import finca from "../imagenes/paginas/finca.webp";
+import suculenta from "../imagenes/paginas/suculenta.webp";
+import { lineas } from "../portada/lineas";
+
+interface Props {
+  tipo: IdTipo;
+}
+
+const { tipo } = Astro.props;
+const foto = { alt: "", format: "avif", quality: 55, draggable: "false" } as const;
+
+const plantas = [
+  ["Suculenta", suculenta],
+  ["Cactus", cactus],
+  ["Costilla", costilla],
+  ["Biznaga", biznaga],
+] as const;
+
+// Enero de 2027. Sin días tachados: eso lo hace el panel, que va aparte (D-039).
+const dias = Array.from({ length: 21 }, (_, i) => i + 10);
+
+const mapa =
+  tipo === "conozcan" &&
+  lineas({ cuantas: 6, desde: -0.2, hasta: 1.3, alto: 120, paso: 20, ancho: 400, sube: 240 });
+---
+
+<Marco style="--fondo: var(--color-noche-tinta)">
+  <div class:list={["pagina", tipo]}>
+    {tipo === "conozcan" && (
+      <>
+        <Image {...foto} class="grande" width={440} quality={42} src={balcon} />
+        <p class="titulo">Restaurante</p>
+        <p>Abierto hasta las 6</p>
+        <div class="mapa">
+          <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice">
+            <path d={mapa as string} />
+            <path class="via" d="M-10 120C70 100 96 140 168 102S262 40 410 52" />
+            <circle class="aro" cx="222" cy="66" r="26" />
+            <circle class="punto" cx="222" cy="66" r="10" />
+          </svg>
+        </div>
+        <p class="boton">Escribirles</p>
+      </>
+    )}
+    {tipo === "catalogo" && (
+      <>
+        <p class="titulo">Plantas</p>
+        <ul>
+          {plantas.map(([nombre, src], i) => (
+            <li class:list={{ escogida: !i }}>
+              <Image {...foto} src={src} />
+              {nombre}
+            </li>
+          ))}
+        </ul>
+        <p class="boton">Pedir la suculenta</p>
+      </>
+    )}
+    {tipo === "reservas" && (
+      <>
+        <Image {...foto} class="grande" width={440} quality={42} src={finca} />
+        <p class="titulo">Enero</p>
+        <div class="dias">
+          {["D", "L", "M", "M", "J", "V", "S"].map((dia) => (
+            <b>{dia}</b>
+          ))}
+          {dias.map((dia) => (
+            <span
+              class:list={{
+                punta: dia === 24 || dia === 27,
+                rango: dia === 25 || dia === 26,
+              }}
+            >
+              {dia}
+            </span>
+          ))}
+        </div>
+        <p class="boton">Reservar 3 noches</p>
+      </>
+    )}
+    {tipo === "tienda" && (
+      <>
+        <svg class="listo" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="20" />
+          <path d="M11 21l6.500 6.500L29.500 14" />
+        </svg>
+        <p class="titulo">Pago aprobado</p>
+        <div class="recibo">
+          <Image {...foto} src={cafe} />
+          <p>
+            <strong>Café</strong>2 bolsas
+          </p>
+          <p>
+            Pagó con <strong>PSE</strong>
+          </p>
+          <p>
+            Envío <strong>a su casa</strong>
+          </p>
+        </div>
+        <p class="boton">Ver mi pedido</p>
+      </>
+    )}
+  </div>
+</Marco>
+
+<style>
+  /* La letra es más grande que en un celular de verdad, para que se lea a este tamaño. */
+  .pagina {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5em;
+    min-height: 0;
+    padding: 0 0.625em 0.75em;
+    overflow: clip;
+    color: var(--color-noche);
+    background: var(--color-noche-tinta);
+    font-size: calc(var(--w) * 0.078);
+    line-height: 1.25;
+  }
+
+  .titulo {
+    font-size: 1.375em;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .grande {
+    flex: none;
+    width: calc(100% + 1.25em);
+    max-width: none;
+    height: 9em;
+    margin-inline: -0.625em;
+    object-fit: cover;
+  }
+
+  .boton {
+    margin-top: auto;
+    padding: 0.625em 0.5em;
+    border-radius: 0.5em;
+    color: var(--color-noche-tinta);
+    background: var(--color-noche);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* ---------- Para que lo conozcan ---------- */
+  .conozcan .grande {
+    height: 11.5em;
+    object-position: 50% 58%;
+  }
+
+  .conozcan .titulo + p {
+    margin-top: -0.375em;
+  }
+
+  .mapa {
+    flex: 1;
+    min-height: 0;
+    border-radius: 0.5em;
+    overflow: clip;
+    background: color-mix(in srgb, var(--color-ladera) 18%, var(--color-noche-tinta));
+  }
+
+  .mapa svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--color-ladera);
+    stroke-opacity: 0.5;
+    stroke-width: 1.5;
+  }
+
+  .mapa .via {
+    stroke: var(--color-noche-tinta);
+    stroke-opacity: 1;
+    stroke-width: 16;
+  }
+
+  .mapa .aro {
+    fill: var(--color-oro);
+    stroke: none;
+  }
+
+  .mapa .punto {
+    fill: var(--color-noche);
+    stroke: none;
+  }
+
+  /* ---------- Para mostrar lo que vende ---------- */
+  .catalogo ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625em 0.5em;
+  }
+
+  .catalogo li {
+    position: relative;
+    font-size: 0.875em;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .catalogo img {
+    width: 100%;
+    aspect-ratio: 1;
+    margin-bottom: 0.25em;
+    border-radius: 0.5em;
+    object-fit: cover;
+  }
+
+  .escogida img {
+    outline: 0.25em solid var(--color-oro);
+    outline-offset: -0.25em;
+  }
+
+  .escogida::after {
+    content: "";
+    position: absolute;
+    top: 0.5em;
+    right: 0.5em;
+    width: 1.5em;
+    height: 1.5em;
+    border-radius: 50%;
+    background: var(--color-oro);
+  }
+
+  .escogida::before {
+    content: "";
+    position: absolute;
+    top: 0.875em;
+    right: 0.875em;
+    z-index: 1;
+    width: 0.75em;
+    height: 0.4375em;
+    border: solid var(--color-noche);
+    border-width: 0 0 0.1875em 0.1875em;
+    rotate: -45deg;
+  }
+
+  /* ---------- Para recibir reservas o citas ---------- */
+  .reservas .grande {
+    height: 7.5em;
+  }
+
+  .dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 0.1875em;
+    font-size: 0.9375em;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .dias > * {
+    padding-block: 0.3125em;
+  }
+
+  .dias b {
+    padding-block: 0;
+    font-size: 0.8125em;
+    font-weight: 400;
+  }
+
+  .punta {
+    background: var(--color-oro);
+    border-radius: 0.375em;
+    font-weight: 600;
+  }
+
+  .rango {
+    background: color-mix(in srgb, var(--color-oro) 40%, var(--color-noche-tinta));
+  }
+
+  /* ---------- Para vender y cobrar en línea ---------- */
+  .tienda .listo {
+    width: 4.5em;
+    margin: 1em auto 0;
+    fill: none;
+    stroke: var(--color-noche);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 4;
+  }
+
+  .listo circle {
+    fill: var(--color-oro);
+    stroke: none;
+  }
+
+  .tienda > .titulo {
+    text-align: center;
+  }
+
+  .recibo {
+    margin-top: 0.25em;
+    border-radius: 0.5em;
+    overflow: clip;
+    background: color-mix(in srgb, var(--color-ladera) 14%, var(--color-noche-tinta));
+  }
+
+  .recibo img {
+    width: 100%;
+    height: 6.5em;
+    object-fit: cover;
+  }
+
+  .recibo p {
+    display: flex;
+    gap: 0.5em;
+    justify-content: space-between;
+    padding: 0.4375em 0.625em;
+    font-size: 0.875em;
+  }
+
+  .recibo p + p {
+    border-top: 1px dashed var(--color-ladera);
+  }
+
+  .recibo strong {
+    font-weight: 600;
+  }
+</style>

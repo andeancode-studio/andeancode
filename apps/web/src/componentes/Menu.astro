@@ -1,36 +1,60 @@
 ---
+// El menú del celular: cada sección dice qué se encuentra en ella, y escribirnos queda siempre a la vista abajo.
 import Boton from "@andeancode/ui/Boton.svelte";
-import { whatsapp } from "../datos/contacto";
+import { escribir, textoEscribir } from "../datos/contacto";
 import { secciones } from "../datos/secciones";
+import { altura, color } from "../portada/relieve";
 import IconoMenu from "./IconoMenu.astro";
+
+// El pie de la montaña de la portada, detrás del botón.
+const cerros = Array.from({ length: 6 }, (_, k) => {
+  const puntos = Array.from({ length: 33 }, (_, i) => {
+    const y = 84 + k * 17 - altura(k + 5, -0.25 + (i / 32) * 1.4) * 150;
+    return `${Math.round(i * 12.5)} ${Math.round(y)}`;
+  });
+  return {
+    d: `M${puntos.join("L")}V400H0Z`,
+    estilo: `--ladera: ${Math.round(color(3 + k * 1.6) * 100)}%; --k: ${k}`,
+  };
+});
+// En una ficha, la persona está en los ejemplos.
+const fija = Astro.url.pathname.startsWith("/ejemplos/") ? "ejemplos" : undefined;
 ---
 
-{/* <dialog> ya trae el foco adentro, Escape y, en Android, el gesto «Atrás». */}
+{/* <dialog> ya trae el foco adentro y Escape. «Atrás» también lo cierra (capas.ts). */}
 <dialog class="menu" aria-label="Menú">
-  <div class="hoja">
+  <div class="tapa">
     <button type="button" class="boton-menu justify-self-end" data-menu="cerrar">
       <IconoMenu cerrar />
       Cerrar
     </button>
     <nav aria-label="Secciones">
       <ul class="lista">
-        {secciones.map(({ id, nombre }) => (
+        {secciones.map(({ id, nombre, resumen }) => (
           <li>
             <a
               href={`/#${id}`}
-              class="opcion text-titulo focus-visible:outline-foco flex min-h-13 items-center active:underline focus-visible:outline-3"
+              class="opcion"
+              data-seccion={id}
+              aria-current={id === fija ? "true" : undefined}
             >
-              {nombre}
+              <strong>{nombre}</strong>
+              <span>{resumen}</span>
             </a>
           </li>
         ))}
       </ul>
     </nav>
-    {whatsapp && (
-      <Boton papel="dorado" href={whatsapp}>
-        Escribir por WhatsApp
+    <div class="hablar">
+      <svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+        {cerros.map(({ d, estilo }) => (
+          <path d={d} style={estilo} />
+        ))}
+      </svg>
+      <Boton papel="dorado" href={escribir("Hola. Mi negocio es: ")}>
+        {textoEscribir}
       </Boton>
-    )}
+    </div>
   </div>
 </dialog>
 
@@ -81,19 +105,18 @@ import IconoMenu from "./IconoMenu.astro";
 
   /* «Cerrar» cae justo encima de «Menú»: el borde (0,5rem) más el relleno (0,75rem) son los 1,25rem del
      encabezado. */
-  .hoja {
+  .tapa {
     position: absolute;
     top: 0.25rem;
     right: 0.5rem;
     display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
     width: min(100% - 1rem, 24rem);
     max-height: calc(100% - 0.5rem);
-    padding: 0.5rem 0.75rem 1.25rem 1.25rem;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    background: color-mix(in srgb, var(--color-ladera) 35%, var(--color-noche));
+    padding-top: 0.5rem;
+    overflow: hidden;
+    background: color-mix(in srgb, var(--color-ladera) 20%, var(--color-noche));
     border-radius: 1.25rem;
     clip-path: inset(0 0 calc(100% - 3.75rem) calc(100% - 7.5rem) round 1.25rem);
     opacity: 0;
@@ -102,7 +125,7 @@ import IconoMenu from "./IconoMenu.astro";
       opacity var(--duracion-rapida) 160ms;
   }
 
-  .menu[open] .hoja {
+  .menu[open] .tapa {
     clip-path: inset(0 round 1.25rem);
     opacity: 1;
     transition:
@@ -110,9 +133,111 @@ import IconoMenu from "./IconoMenu.astro";
       opacity 80ms;
   }
 
-  /* Con la letra al doble, la palabra más larga cabe en un celular angosto. */
+  .boton-menu {
+    margin-right: 0.75rem;
+  }
+
+  nav {
+    padding: 0.25rem 1.25rem 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
   .opcion {
-    font-size: min(var(--text-titulo), 14vw);
+    position: relative;
+    display: grid;
+    gap: 0.125rem;
+    padding-block: 0.625rem;
+    line-height: 1.3;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Con la letra al doble, la palabra más larga cabe en un celular angosto. */
+  .opcion strong {
+    font-size: min(1.625rem, 12vw);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .opcion span {
+    color: var(--color-noche-suave);
+  }
+
+  /* Dónde está la persona: la cima dorada del logo. */
+  .opcion[aria-current] strong {
+    color: var(--color-oro);
+  }
+
+  .opcion[aria-current]::before {
+    content: "";
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    left: -1.25rem;
+    width: 0.3125rem;
+    border-radius: 0 0.25rem 0.25rem 0;
+    background: var(--color-oro);
+  }
+
+  .opcion:active strong,
+  .opcion:focus-visible strong {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .opcion:focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: -2px;
+  }
+
+  @media (hover: hover) {
+    .opcion:hover strong {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .hablar {
+    position: relative;
+    display: grid;
+    padding: 2.75rem 1.25rem 1.25rem;
+  }
+
+  .hablar svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .hablar path {
+    fill: color-mix(in srgb, var(--color-ladera) var(--ladera), var(--color-noche));
+    stroke: var(--color-noche-tinta);
+    stroke-opacity: 0.22;
+    vector-effect: non-scaling-stroke;
+    /* Al abrir, los cerros suben: los de adelante desde más abajo. */
+    transform: translateY(calc((var(--k) + 2) * 1.25rem));
+    transition: transform var(--duracion-rapida);
+  }
+
+  .menu[open] .hablar path {
+    transform: none;
+    transition: transform var(--duracion-lenta) calc(var(--k) * 30ms) var(--ease-suave);
+  }
+
+  .hablar :global(a) {
+    position: relative;
+  }
+
+  .hablar :global(a),
+  .hablar :global(.cuerpo) {
+    width: 100%;
+  }
+
+  .hablar :global(.cuerpo) {
+    min-height: 3.25rem;
   }
 
   @starting-style {
@@ -120,46 +245,87 @@ import IconoMenu from "./IconoMenu.astro";
       opacity: 0;
     }
 
-    .menu[open] .hoja {
+    .menu[open] .tapa {
       clip-path: inset(0 0 calc(100% - 3.75rem) calc(100% - 7.5rem) round 1.25rem);
       opacity: 0;
+    }
+
+    .menu[open] .hablar path {
+      transform: translateY(calc((var(--k) + 2) * 1.25rem));
     }
   }
 
   /* Celular acostado: dos columnas, para no tener que desplazar el menú. */
   @media (max-height: 30rem) and (min-width: 30rem) {
-    .hoja {
-      width: min(100% - 1rem, 34rem);
+    .tapa {
+      width: min(100% - 1rem, 36rem);
     }
 
     .lista {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 0 1.5rem;
+    }
+
+    .hablar {
+      padding-top: 1.5rem;
+    }
+  }
+
+  /* Letra del navegador muy grande: solo los nombres, para que todo siga a la mano. */
+  @media (max-width: 18em) {
+    .opcion span {
+      display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .menu,
     .menu::before,
-    .menu .hoja,
-    .menu[open] .hoja {
+    .menu .tapa,
+    .menu[open] .tapa,
+    .menu .hablar path,
+    .menu[open] .hablar path {
+      transform: none;
       transition: none;
     }
   }
 </style>
 
 <script>
+  import { abrirCapa, irDesdeCapa } from "../capas";
+
   const menu = document.querySelector<HTMLDialogElement>(".menu")!;
   const abrir = document.querySelector<HTMLElement>('[data-menu="abrir"]')!;
+  const opciones = [...menu.querySelectorAll<HTMLElement>("[data-seccion]")];
 
   document.querySelector<HTMLElement>('[data-menu="enlace"]')!.hidden = true;
   abrir.hidden = false;
 
-  // Al cerrar, el navegador devuelve el foco al botón «Menú».
-  abrir.addEventListener("click", () => menu.showModal());
-  menu.addEventListener("click", ({ target }) => {
-    const elegido = target instanceof Element && target.closest("a, button");
-    if (target === menu || elegido) menu.close();
+  /** Marca la sección que va por la mitad de la pantalla. Solo se mira al abrir. */
+  function ubicar() {
+    const aqui = opciones.find(({ dataset }) => {
+      const caja = document.getElementById(dataset["seccion"]!)?.getBoundingClientRect();
+      return caja && caja.top <= innerHeight / 2 && caja.bottom > innerHeight / 2;
+    });
+    if (!document.getElementById(opciones[0]!.dataset["seccion"]!)) return; // En una ficha ya viene marcada.
+    for (const opcion of opciones) {
+      if (opcion === aqui) opcion.setAttribute("aria-current", "true");
+      else opcion.removeAttribute("aria-current");
+    }
+  }
+
+  abrir.addEventListener("click", () => {
+    ubicar();
+    abrirCapa("menu", menu, abrir);
+  });
+  menu.addEventListener("click", (evento) => {
+    const elegido = evento.target instanceof Element && evento.target.closest("a, button");
+    if (elegido instanceof HTMLAnchorElement && elegido.dataset["seccion"]) {
+      if (evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+      evento.preventDefault();
+      irDesdeCapa(elegido.href);
+    } else if (evento.target === menu || elegido) menu.close();
   });
 
   // Si la pantalla se ensancha, el encabezado ya muestra las secciones.

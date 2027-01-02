@@ -2,6 +2,7 @@
 // Un celular de verdad: su ancho es --w y el alto siempre es 2,144 veces el ancho. Todo él es el enlace a la
 // demo. `lado` agrega lo que necesita en el inicio, donde hay tres y dos esperan a los lados.
 import { Image } from "astro:assets";
+import Marco from "../componentes/Marco.astro";
 import capturaFormon from "../imagenes/ejemplos/celular-formon.webp";
 import capturaMusgo from "../imagenes/ejemplos/celular-musgo.webp";
 import capturaNacar from "../imagenes/ejemplos/celular-nacar.webp";
@@ -17,198 +18,37 @@ const { id, nombre, tipo, url, fondo } = ejemplo;
 const captura = { musgo: capturaMusgo, nacar: capturaNacar, formon: capturaFormon }[id];
 ---
 
-<div class="celular" data-ejemplo={id} style={`--fondo: ${fondo}`}>
-  <i class="sombra"></i>
-  <i class="canto"></i>
-  <div class="marco">
-    <div class="bisel">
-      <div class="pantalla">
-        <div class="barra" aria-hidden="true">
-          <span>10:24</span>
-          <svg viewBox="0 0 62 16" fill="currentColor">
-            <path d="M0 11h3v5H0zM5 8h3v8H5zM10 4h3v12h-3zM15 0h3v16h-3z"></path>
-            <path d="M33 3.2c3 0 5.8 1.2 7.9 3.1l-1.7 1.9A9.2 9.2 0 0 0 33 5.8a9.2 9.2 0 0 0-6.2 2.4l-1.7-1.9A11.7 11.7 0 0 1 33 3.2Zm0 5c1.7 0 3.3.7 4.5 1.7L33 15l-4.5-5.1A6.8 6.8 0 0 1 33 8.2Z"></path>
-            <rect x="46" y="3" width="13" height="10" rx="2.5"></rect>
-          </svg>
-        </div>
-        <Image
-          draggable="false"
-          format="avif"
-          class="vista"
-          src={captura}
-          alt=""
-          quality={50}
-          loading={lado ? "lazy" : "eager"}
-        />
-        <i class="vidrio"></i>
-      </div>
-    </div>
-  </div>
-  <a class="abrir" href={url} draggable="false">
-    <span>
-      Abrir esta página{" "}
-      <span class="sr-only">
-        de {nombre}, {tipo.toLowerCase()}
+<Marco data-ejemplo={id} style={`--fondo: ${fondo}`}>
+  <Image
+    draggable="false"
+    format="avif"
+    class="vista"
+    src={captura}
+    alt=""
+    quality={50}
+    loading={lado ? "lazy" : "eager"}
+  />
+  <Fragment slot="encima">
+    <a class="abrir" href={url} draggable="false">
+      <span>
+        Abrir esta página{" "}
+        <span class="sr-only">
+          de {nombre}, {tipo.toLowerCase()}
+        </span>
       </span>
-    </span>
-  </a>
-  {/* Con el teclado se cambia desde las pestañas: esto es solo para el dedo y el mouse. */}
-  {lado && <label class="traer" for={`ver-${id}`} aria-hidden="true" />}
-</div>
+    </a>
+    {/* Con el teclado se cambia desde las pestañas: esto es solo para el dedo y el mouse. */}
+    {lado && <label class="traer" for={`ver-${id}`} aria-hidden="true" />}
+  </Fragment>
+</Marco>
 
 <style>
-  .celular {
-    --w: min(15.5rem, 66vw);
-    position: relative;
-    flex: none;
-    width: var(--w);
-    aspect-ratio: 9 / 19.3;
-    user-select: none;
-    -webkit-user-select: none;
-    transition: scale var(--duracion-rapida) var(--ease-suave);
-  }
-
   /* Al tocar crece un poco. No espera a nada: la demo ya está abriendo. */
   @media (prefers-reduced-motion: no-preference) {
-    .celular:has(.abrir:active),
-    .celular[data-abriendo] {
+    :global(.celular):has(.abrir:active),
+    :global(.celular[data-abriendo]) {
       scale: 1.03;
     }
-  }
-
-  /* Marco de titanio: filo claro por fuera, cuerpo cepillado y filo oscuro donde empieza el vidrio. */
-  .marco {
-    position: relative;
-    height: 100%;
-    padding: calc(var(--w) * 0.0145);
-    border-radius: calc(var(--w) * 0.165);
-    background:
-      linear-gradient(90deg, #fff6 0, #fff0 2.2% 97.6%, #0006 100%),
-      linear-gradient(
-        172deg,
-        #f4f5f1 0,
-        #b9beb7 3%,
-        #8a918a 9%,
-        #a4aba3 27%,
-        #737b74 48%,
-        #969d95 66%,
-        #666e67 88%,
-        #c9cdc6 97%,
-        #6f7770 100%
-      );
-    box-shadow:
-      inset 0 0 0 0.5px #fffb,
-      inset 0 0 calc(var(--w) * 0.008) #1c241f99,
-      0 0 0 0.5px #3b443e;
-  }
-
-  /* Botones laterales: volumen a la izquierda y encendido a la derecha. */
-  .marco::before,
-  .marco::after,
-  .canto::before,
-  .canto::after {
-    content: "";
-    position: absolute;
-    left: calc(var(--w) * -0.0105);
-    width: calc(var(--w) * 0.013);
-    border-radius: 1px;
-    background: linear-gradient(90deg, #5d655e, #c2c7c0 45%, #6b736c);
-    box-shadow:
-      inset 0 1px 0 #fff9,
-      inset 0 -1px 0 #0006;
-  }
-
-  .marco::before {
-    left: auto;
-    right: calc(var(--w) * -0.0105);
-    top: 27%;
-    height: 12%;
-  }
-
-  .marco::after {
-    top: 17.5%;
-    height: 3.6%;
-  }
-
-  .canto::before {
-    top: 23.5%;
-    height: 7%;
-  }
-
-  .canto::after {
-    top: 32%;
-    height: 7%;
-  }
-
-  /* El grosor: se ve cuando el celular gira. */
-  .canto {
-    position: absolute;
-    inset: 0;
-    border-radius: calc(var(--w) * 0.165);
-    background: linear-gradient(90deg, #424a44, #8b938b 20% 80%, #3a423c);
-    transform: translateZ(calc(var(--w) * -0.05));
-  }
-
-  .bisel {
-    position: relative;
-    height: 100%;
-    padding: calc(var(--w) * 0.026);
-    border-radius: calc(var(--w) * 0.151);
-    background: #050706;
-    box-shadow:
-      inset 0 0 0 1px #000,
-      inset 0 0 calc(var(--w) * 0.013) 1px #4b554e;
-  }
-
-  /* `clip` y no `hidden`: con `hidden` el botón no se podría pegar al borde de la ventana. */
-  .pantalla {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    overflow: clip;
-    border-radius: calc(var(--w) * 0.126);
-    background: var(--fondo);
-  }
-
-  .barra {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex: none;
-    align-items: center;
-    justify-content: space-between;
-    height: calc(var(--w) * 0.118);
-    padding-inline: calc(var(--w) * 0.085);
-    color: #17211c;
-    background: var(--fondo);
-    font:
-      600 calc(var(--w) * 0.045) / 1 system-ui,
-      sans-serif;
-  }
-
-  .barra svg {
-    height: calc(var(--w) * 0.041);
-  }
-
-  /* La lente de la cámara. */
-  .barra::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: calc(var(--w) * 0.058);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle at 36% 32%,
-      #a9bbe0 0 5%,
-      #46587a 12%,
-      #131a26 30%,
-      #030404 60%
-    );
-    box-shadow: 0 0 0 0.5px #2a322d;
-    translate: -50% -50%;
   }
 
   .vista {
@@ -217,31 +57,6 @@ const captura = { musgo: capturaMusgo, nacar: capturaNacar, formon: capturaFormo
     min-height: 0;
     object-fit: cover;
     object-position: top;
-  }
-
-  .vidrio {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    border-radius: inherit;
-    background:
-      linear-gradient(114deg, #ffffff3d 0, #ffffff14 21%, #fff0 21.4%),
-      linear-gradient(294deg, #ffffff1f 0, #fff0 16%);
-    box-shadow: inset 0 0 0 1px #0003;
-    pointer-events: none;
-  }
-
-  /* Dos sombras: la de apoyo, corta y oscura, y la del cuerpo, larga y suave. */
-  .sombra {
-    position: absolute;
-    inset: 0;
-    border-radius: calc(var(--w) * 0.165);
-    box-shadow:
-      0 calc(var(--w) * 0.012) calc(var(--w) * 0.03) #0c1a1373,
-      calc(var(--w) * 0.05) calc(var(--w) * 0.09) calc(var(--w) * 0.16) calc(var(--w) * -0.03)
-        #0c1a1370,
-      calc(var(--w) * 0.07) calc(var(--w) * 0.13) calc(var(--w) * 0.2) calc(var(--w) * -0.06)
-        #0c1a1340;
   }
 
   /* Cubren el celular completo, con su marco: tocar cualquier parte responde. El borde transparente deja el

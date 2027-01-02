@@ -114,6 +114,8 @@ test("con el teclado, las flechas cambian de pestaña y el tabulador llega al bo
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: /^Abrir esta página de Formón/ })).toBeFocused();
   await page.keyboard.press("Tab");
+  await expect(page.locator(".ejemplos a:focus")).toHaveText("para mostrar lo que vende");
+  await page.keyboard.press("Tab");
   await expect(
     page.getByRole("link", { name: "Qué le resuelve al dueño de Formón" }),
   ).toBeFocused();
@@ -158,7 +160,7 @@ for (const [width, height] of [
   });
 }
 
-test("sin JavaScript se ven los tres con su enlace, y «La suya» también cambia", async ({
+test("sin JavaScript se ven los tres con su enlace y con su tipo de página", async ({
   browser,
   baseURL,
 }) => {
@@ -166,19 +168,10 @@ test("sin JavaScript se ven los tres con su enlace, y «La suya» también cambi
   await page.goto("/");
   await expect(page.locator(".ejemplos .abrir:visible")).toHaveCount(3);
   await expect(page.locator(".ejemplos .enlace:visible")).toHaveCount(3);
-  await page.locator("label[for=sale-nacar]").click();
-  await expect(page.locator(".mundo.nacar")).toBeVisible();
-  await expect(page.locator(".mundo.formon")).toBeHidden();
+  await page.locator(".ejemplos").getByRole("link", { name: "para mostrar lo que vende" }).click();
+  await expect(page).toHaveURL(/#pagina-catalogo$/);
+  await expect(page.locator("#pagina-catalogo h3")).toBeInViewport();
   await page.close();
-});
-
-test("en «La suya», las flechas cambian el negocio", async ({ page }) => {
-  await page.goto("/");
-  await page.locator("#sale-formon").focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.locator(".mundo.musgo")).toBeVisible();
-  await expect(page.getByText("¿Tienen cupo para el puente?")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Alejandro Rojas (SajoR)" })).toBeVisible();
 });
 
 test("con movimiento reducido nada se anima", async ({ page }) => {
@@ -207,15 +200,3 @@ test("después de arrastrar y soltar afuera, Enter abre la demo a la primera", a
   await page.getByRole("link", { name: /^Abrir esta página de Musgo/ }).press("Enter");
   await expect(page.getByRole("heading", { name: "Demo" })).toBeVisible();
 });
-
-for (const width of [360, 390]) {
-  test(`a ${width}, «La suya» no pasa de pantalla y media`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 844 });
-    await page.goto("/");
-    for (const lugar of ["formon", "musgo", "nacar"]) {
-      await page.locator(`label[for=sale-${lugar}]`).click();
-      const alto = (await page.locator(".suya").boundingBox())!.height;
-      expect(alto / 844).toBeLessThanOrEqual(1.5);
-    }
-  });
-}

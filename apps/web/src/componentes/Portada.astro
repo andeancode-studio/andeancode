@@ -1,13 +1,7 @@
 ---
 import Boton from "@andeancode/ui/Boton.svelte";
-import { whatsapp } from "../datos/contacto";
-import { secciones } from "../datos/secciones";
 import Montana from "../portada/Montana.astro";
 import Muro from "../portada/Muro.astro";
-
-// «Ver ejemplos». Si esa sección deja de publicarse, pasa a «Ver servicios».
-const siguiente =
-  secciones.find(({ id }) => id === "ejemplos") ?? secciones.find(({ id }) => id === "servicios")!;
 ---
 
 {/* Corre antes de pintar. `data-montana` esconde el SVG solo si el canvas lo va a reemplazar:
@@ -15,6 +9,8 @@ const siguiente =
 <script is:inline>
   (() => {
     const { dataset } = document.documentElement;
+    // «2027» acompaña la montaña solo en enero, hora de Colombia (D-039). Después se puede quitar.
+    if (Date.now() < Date.parse("2027-02-01T00:00:00-05:00")) dataset.enero = "";
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const [visita] = performance.getEntriesByType("navigation");
     dataset.montana = visita && visita.type === "back_forward" ? "lista" : "entra";
@@ -38,24 +34,24 @@ const siguiente =
         La hacemos con sus fotos, sus colores y su manera de atender. Sus clientes ven qué ofrece y
         pueden escribirle ahí mismo. Vivimos y trabajamos en el Oriente antioqueño.
       </p>
+      <p class="saludo sr-only">2027, año para estrenar página.</p>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
-        {whatsapp && (
-          <Boton papel="dorado" magnetico href={whatsapp}>
-            Escribir por WhatsApp
-          </Boton>
-        )}
-        <Boton
-          papel={whatsapp ? "texto" : "dorado"}
-          magnetico={!whatsapp}
-          href={`#${siguiente.id}`}
-        >
-          Ver {siguiente.nombre.toLowerCase()}
+        <Boton papel="dorado" magnetico href="#servicios">
+          Ver páginas y precios
+        </Boton>
+        <Boton papel="texto" href="#ejemplos">
+          Ver ejemplos
         </Boton>
       </div>
     </div>
     <div class="campo">
       <div class="montana">
         <Montana />
+        <svg class="enero" viewBox="0 -560 1000 560" aria-hidden="true">
+          <text x="411" y="-372">
+            2027
+          </text>
+        </svg>
       </div>
     </div>
   </div>
@@ -206,9 +202,45 @@ const siguiente =
     }
   }
 
-  :global([data-montana="entra"]) .montana :global(svg),
-  :global([data-montana="viva"]) .montana :global(svg) {
+  :global([data-montana="entra"]) .montana :global(.quieta),
+  :global([data-montana="viva"]) .montana :global(.quieta) {
     display: none;
+  }
+
+  /* Sale con el sol, entre las dos cumbres, en las medidas de la montaña. No ocupa lugar: cuando se va, nada se
+     mueve. Al bajar lo apaga portada.ts. */
+  .enero {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: var(--color-noche);
+    font-size: 66px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+
+  :global([data-enero]) .enero {
+    display: block;
+  }
+
+  :global(html:not([data-enero])) .saludo {
+    display: none;
+  }
+
+  :global([data-montana="entra"]) .enero text,
+  :global([data-montana="viva"]) .enero text {
+    animation: nace 900ms 2.5s var(--ease-suave) backwards;
+  }
+
+  @keyframes nace {
+    from {
+      opacity: 0;
+    }
   }
 
   :global([data-montana="viva"]) canvas {

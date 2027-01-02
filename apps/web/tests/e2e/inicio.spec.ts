@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
-const principal = "[data-magnetico]";
+const principal = ".portada [data-magnetico]";
 
 /** Cuánto está corrido el botón hacia la derecha, en píxeles. */
 const corrido = (page: Page) =>
@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("muestra la marca y lleva a los ejemplos con el teclado", async ({ page }) => {
+test("muestra la marca y lleva a los precios con el teclado", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("banner").getByRole("link", { name: "AndeanCode" })).toBeFocused();
@@ -23,11 +23,9 @@ test("muestra la marca y lleva a los ejemplos con el teclado", async ({ page }) 
     .locator("nav a:visible, button:visible")
     .count();
   for (let i = 0; i <= enlaces; i++) await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Ver ejemplos" })).toBeFocused();
+  await expect(page.getByRole("link", { name: "Ver páginas y precios" })).toBeFocused();
   await page.keyboard.press("Enter");
-  await expect(
-    page.getByRole("heading", { name: "Tres negocios, tres páginas distintas" }),
-  ).toBeInViewport();
+  await expect(page.getByRole("heading", { name: "¿Para qué quiere su página?" })).toBeInViewport();
 });
 
 for (const modo of ["light", "dark"] as const) {
@@ -44,7 +42,17 @@ for (const modo of ["light", "dark"] as const) {
       content: `svg, canvas, .marca, .barra { display: none !important }
         .cuadro img { visibility: hidden !important }
         .encabezado { position: absolute !important; background-image: none !important }
-        .origen label { background-image: none !important }`,
+        .subrayado { background-image: none !important }
+        /* Las pantallas de cada tipo son un dibujo. Lo escogido en la lista lleva su fondo en otra capa. */
+        .miniatura, .aparato, .filas::before { display: none !important }
+        .tipo { transition: none !important }
+        .tipo[aria-current] { background: rgb(15, 33, 25) !important }
+        #proceso .cabeza { z-index: 1; position: relative }
+        #proceso .nodo, #proceso button { display: none !important }
+        /* En el celular el proceso va sobre un degradado: se mide contra su parte más clara. */
+        @media (max-width: 59.99rem) {
+          #proceso { background: color-mix(in srgb, #466e54 72%, #0f2119) !important }
+        }`,
     });
     const { violations, incomplete } = await new AxeBuilder({ page }).analyze();
     expect(violations).toEqual([]);
@@ -110,7 +118,7 @@ test("con movimiento reducido el botón se queda quieto", async ({ page }) => {
 test("sin JavaScript el botón también lleva a su enlace", async ({ browser, baseURL }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, baseURL: baseURL! });
   await page.goto("/");
-  await page.getByRole("link", { name: "Ver ejemplos" }).click();
-  await expect(page).toHaveURL(/#ejemplos$/);
+  await page.getByRole("link", { name: "Ver páginas y precios" }).click();
+  await expect(page).toHaveURL(/#servicios$/);
   await page.close();
 });

@@ -1,0 +1,500 @@
+---
+// Para quien no sabe cuál página le sirve: dice qué negocio tiene y ve dos o tres, cada una con lo que logra. El
+// botón solo sale con JavaScript: sin él, los cuatro tipos ya están a la vista.
+import { escribir, medio } from "../datos/contacto";
+import { precios } from "../datos/precios";
+import { desde, tipos } from "../datos/servicios";
+import { lineas } from "../portada/lineas";
+import { comunes } from "./negocios";
+
+const curvas = (alto: number, paso: number, cuantas: number) =>
+  lineas({ cuantas, desde: -0.15, hasta: 1.15, alto, paso, ancho: 800, sube: 420, puntos: 36 });
+---
+
+<button type="button" class="buscar" aria-haspopup="dialog" data-buscador="abrir">
+  <svg class="fondo" viewBox="0 0 800 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d={curvas(290, 22, 7)} />
+  </svg>
+  <span class="duda">¿No sabe cuál le sirve?</span>
+  <span class="campo">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="M15.500 15.500L21 21" />
+    </svg>
+    Díganos qué negocio tiene
+  </span>
+</button>
+
+<dialog class="buscador fondo-noche" aria-label="Buscador de negocios" data-buscador="capa">
+  <svg class="fondo" viewBox="0 0 800 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d={curvas(660, 30, 11)} />
+  </svg>
+  <div class="contenido">
+    <button type="button" class="cerrar" data-buscador="cerrar">
+      Cerrar
+    </button>
+    <label for="negocio">Escriba qué negocio tiene y le decimos qué páginas le sirven.</label>
+    <div class="escrito">
+      <input
+        id="negocio"
+        type="text"
+        autocomplete="off"
+        autocapitalize="sentences"
+        spellcheck="false"
+        enterkeyhint="search"
+        maxlength="60"
+        placeholder="Mi negocio es…"
+      />
+      <button type="button" data-buscador="borrar" hidden>
+        Borrar
+      </button>
+    </div>
+    <div class="sugeridos" data-buscador="sugeridos">
+      <p>O toque uno parecido:</p>
+      <ul>
+        {comunes.map((nombre) => (
+          <li>
+            <button type="button" data-negocio={nombre}>
+              {nombre}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="respuesta" data-buscador="respuesta" hidden>
+      <h3 tabindex="-1" data-buscador="titulo"></h3>
+      <p class="pregunta" data-buscador="pregunta">
+        Mire qué logra con cada página, o escríbanos y le decimos.
+      </p>
+      <ul>
+        {tipos.map(({ id, nombre, logra }) => (
+          <li data-opcion={id} data-logra={logra}>
+            <a href={`#pagina-${id}`} data-abre={id}>
+              <strong>{logra}</strong>
+              <span>{nombre}</span>
+              <span class="vale">{desde(precios[id])}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="juntas" data-buscador="juntas">
+        Si necesita varias cosas, se las cotizamos juntas.
+      </p>
+      <p class="juntas" data-buscador="escribanos">
+        ¿Sigue con la duda?{" "}
+        <a href={escribir("Hola. No sé cuál página me sirve. Mi negocio es: ")}>
+          Pregúntenos por {medio}
+        </a>
+      </p>
+    </div>
+    <p class="sr-only" role="status" data-buscador="aviso"></p>
+  </div>
+</dialog>
+
+<style>
+  .fondo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--color-noche-curva);
+    stroke-width: 1.5;
+    pointer-events: none;
+  }
+
+  /* ---------- Cerrado ---------- */
+  .buscar {
+    position: relative;
+    display: grid;
+    gap: 0.625rem;
+    width: 100%;
+    padding: 1rem 1.25rem 1.25rem;
+    border-radius: 1.25rem;
+    overflow: clip;
+    color: var(--color-noche-tinta);
+    background: var(--color-noche);
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .buscar > :not(.fondo) {
+    position: relative;
+  }
+
+  .duda {
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .campo {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-boton);
+    color: var(--color-oro-letra);
+    background: var(--color-oro);
+    font-weight: 600;
+    line-height: 1.25;
+    transition: background-color var(--duracion-rapida);
+  }
+
+  .campo svg {
+    flex: none;
+    width: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-width: 2.5;
+  }
+
+  .buscar .fondo {
+    transition: translate var(--duracion-media) var(--ease-suave);
+  }
+
+  .buscar:active .campo {
+    background: var(--color-oro-fuerte);
+  }
+
+  .buscar:focus-visible {
+    outline: 3px solid var(--color-foco);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) {
+    .buscar:hover .campo {
+      background: var(--color-oro-fuerte);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .buscar:hover .fondo {
+      translate: 0 -0.5rem;
+    }
+  }
+
+  @media (scripting: none) {
+    .buscar {
+      display: none;
+    }
+  }
+
+  /* ---------- Abierto ---------- */
+  .buscador {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden auto;
+    overflow-anchor: none;
+    overscroll-behavior: contain;
+  }
+
+  .buscador::backdrop {
+    background: color-mix(in srgb, var(--color-noche) 70%, transparent);
+  }
+
+  .buscador > .fondo {
+    position: fixed;
+  }
+
+  .contenido {
+    position: relative;
+    display: grid;
+    align-content: start;
+    min-height: 100%;
+    padding: 0.125rem 1.25rem 2rem;
+  }
+
+  .cerrar,
+  .escrito button {
+    justify-self: start;
+    min-height: 2.75rem;
+    font-weight: 600;
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.3em;
+    cursor: pointer;
+  }
+
+  label {
+    margin-top: 0.75rem;
+    font-size: 1.625rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  /* Escrito a mano alzada sobre una línea dorada: se ve grande, como la respuesta que es. */
+  .escrito {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    border-bottom: 3px solid var(--color-oro);
+  }
+
+  .escrito:has(input:focus-visible) {
+    border-color: var(--color-amanecer);
+    box-shadow: 0 2px var(--color-amanecer);
+  }
+
+  input {
+    width: 100%;
+    min-height: 3.5rem;
+    border: 0;
+    outline: none;
+    color: var(--color-amanecer);
+    background: none;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  input::placeholder {
+    color: var(--color-noche-suave);
+    font-weight: 400;
+    opacity: 1;
+  }
+
+  .escrito:focus-within {
+    border-color: var(--color-amanecer);
+  }
+
+  .escrito:has(input:focus-visible) {
+    box-shadow: 0 3px 0 var(--color-amanecer);
+  }
+
+  .escrito button {
+    align-self: center;
+  }
+
+  :is(.cerrar, .escrito button, .juntas a, .sugeridos button, .respuesta li a):focus-visible {
+    outline: 3px solid var(--color-noche-tinta);
+    outline-offset: 2px;
+  }
+
+  .sugeridos {
+    margin-top: 1.25rem;
+  }
+
+  .sugeridos p,
+  .pregunta {
+    color: var(--color-noche-suave);
+  }
+
+  .sugeridos ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 0.625rem;
+  }
+
+  .sugeridos button {
+    min-height: 2.875rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--color-noche-suave);
+    border-radius: var(--radius-boton);
+    background: var(--color-noche);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--duracion-rapida);
+  }
+
+  .sugeridos button:active {
+    background: var(--color-noche-curva);
+  }
+
+  .respuesta {
+    margin-top: 1.25rem;
+  }
+
+  h3 {
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    outline: none;
+  }
+
+  .respuesta ul {
+    display: grid;
+    margin-top: 0.5rem;
+  }
+
+  .respuesta li {
+    border-bottom: 1px solid var(--color-noche-suave);
+  }
+
+  .respuesta li a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.125rem 1rem;
+    padding-block: 0.875rem;
+    line-height: 1.3;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .respuesta strong {
+    grid-column: 1 / -1;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-decoration: underline 1.5px var(--color-oro);
+    text-underline-offset: 0.25em;
+    text-wrap: balance;
+  }
+
+  .respuesta a span {
+    font-size: 0.9375rem;
+  }
+
+  .respuesta a .vale {
+    color: var(--color-oro);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .juntas {
+    margin-top: 1rem;
+    line-height: 1.4;
+  }
+
+  .juntas + .juntas {
+    margin-top: 0;
+  }
+
+  .juntas a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.3em;
+  }
+
+  @media (hover: hover) {
+    .sugeridos button:hover {
+      background: var(--color-noche-curva);
+    }
+
+    .respuesta li a:hover strong {
+      text-decoration-thickness: 3px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .buscador[open] {
+      animation: abre var(--duracion-media) var(--ease-suave);
+    }
+
+    .buscador[open] > .fondo {
+      animation: levanta var(--duracion-lenta) var(--ease-suave);
+    }
+
+    .respuesta:not([hidden]) li a {
+      animation: responde var(--duracion-media) var(--ease-suave) backwards;
+      animation-delay: calc(var(--orden, 0) * 60ms);
+    }
+  }
+
+  @keyframes abre {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+  }
+
+  @keyframes levanta {
+    from {
+      transform: translateY(12%) scaleY(0.5);
+      transform-origin: 50% 100%;
+    }
+  }
+
+  @keyframes responde {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .buscador {
+      inset: 9svh auto auto 50%;
+      width: 46rem;
+      height: 40rem;
+      max-height: 82svh;
+      border-radius: 1.25rem;
+      translate: -50%;
+    }
+
+    .buscador > .fondo {
+      position: absolute;
+    }
+
+    .contenido {
+      padding: 1rem 2.5rem 2.25rem;
+    }
+
+    label {
+      font-size: 2rem;
+    }
+
+    input {
+      font-size: 1.75rem;
+    }
+  }
+
+  @media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+    .buscador[open] {
+      animation-name: abre-centrado;
+    }
+  }
+
+  @keyframes abre-centrado {
+    from {
+      opacity: 0;
+      translate: -50% 2rem;
+    }
+  }
+
+  @media (max-width: 18em) {
+    label,
+    input {
+      font-size: 1.25rem;
+    }
+
+    .respuesta li a {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .buscar {
+      grid-template-columns: minmax(0, 1fr);
+      padding-inline: 0.75rem;
+    }
+
+    .campo {
+      padding-inline: 0.625rem;
+    }
+  }
+</style>
+
+<script>
+  import "./buscador";
+</script>

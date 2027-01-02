@@ -326,6 +326,7 @@ Decidido por los socios el 26 de diciembre de 2026. Reemplaza a D-010 y precisa 
   vigilancia permanente hasta que exista Vigía (P8); mientras tanto, la revisión es a mano.
 - **La página pública muestra rangos de precio, no cifras exactas**, porque cada trabajo es a la medida.
   Los rangos viven en la configuración privada del despliegue, nunca en este repositorio (D-011).
+  **Reemplazado por D-039:** ahora hay un solo «desde» por tipo de página. El resto de D-036 sigue vigente.
 
 ## D-037. Política de datos e indexación de la página (W6)
 
@@ -371,6 +372,8 @@ Decidido en el bloque W3 (Samuel) el 30 de diciembre de 2026. La D-037 está res
 - **El CSS va dentro de cada página** (`inlineStylesheets` en `astro.config.ts`). Con los ejemplos, la portada
   esperaba tres archivos más y tardaba 1,5 s en aparecer. Así tarda lo mismo que antes, cerca de 1 s.
 
+**Cambió en D-039:** «La suya sale de su negocio» se quitó y los tipos de página van antes que los ejemplos.
+
 **Cambios a lo que ya estaba aprobado:**
 
 1. **Textos.** Se reescribieron los de Ejemplos y los de «La suya sale de su negocio» para hablarle al dueño del
@@ -394,3 +397,65 @@ Decidido en el bloque W3 (Samuel) el 30 de diciembre de 2026. La D-037 está res
   negocio.
 - **Cada foto y cada letra quedan registradas** en `apps/web/CREDITOS.md`. Si la licencia pide nombrar al autor, el
   nombre se ve en la página.
+
+## D-039. Cuatro tipos de página con un precio «desde»
+
+Acordado por los dos socios el 1 de enero de 2027 y construido en el bloque W4 (Samuel). Precisa D-009 y
+D-011, y de D-036 reemplaza solo la regla de los rangos. Los cupos y los tiempos del mantenimiento siguen
+igual.
+
+**Precios:**
+
+- **Cada tipo de página muestra un solo precio «desde»**, no un rango. El precio exacto se da por escrito antes
+  de que el cliente pague.
+- **El precio incluye impuestos.** Por ahora la página no lo dice. Cuando haya una frase definida, va en `nota`,
+  en `apps/web/src/datos/servicios.ts`.
+- **Las cifras viven en la configuración privada del despliegue** (D-011), en variables `PUBLIC_PRECIO_*`. Nunca
+  en este repositorio, tampoco en pruebas, commits o PR. Si falta una o está mal escrita, eso sale sin precio y con
+  un texto natural.
+
+**Los cuatro tipos:**
+
+| Tipo | Qué hace | Límite |
+| --- | --- | --- |
+| Para que lo conozcan | Fotos, horario, mapa y botón para escribir o llamar | |
+| Para mostrar lo que vende | El cliente escoge y el pedido llega por mensaje | 20 productos |
+| Para recibir reservas o citas | El cliente escoge día u hora, la solicitud llega por mensaje y el negocio confirma si hay cupo | |
+| Para vender y cobrar en línea | El cliente paga en la página | 20 productos |
+
+- **La tienda incluye la cuenta de pagos y el panel** de productos y pedidos. La cuenta queda a nombre del negocio,
+  que paga la comisión de cada venta.
+- **El panel se puede sumar** a las páginas de catálogo y de reservas, con su propio «desde». Los ejemplos
+  (Formón, Musgo y Nácar) no lo traen, y la página lo dice.
+- **Reservas sin panel no marca los días ocupados:** el negocio confirma el cupo al contestar. Con panel, los días
+  ocupados salen tachados.
+- **Cobrar la cita o un abono al reservar se puede sumar a reservas, siempre con el panel.** Se cotiza, y el negocio
+  paga la comisión de cada pago. **Pendiente entre los dos socios: el precio.** Mientras tanto, la página lo ofrece
+  sin cifra.
+- **Catálogo no cobra en línea.** Quien lo necesite va al tipo de vender y cobrar en línea.
+
+**Condiciones:**
+
+- **Dominio:** el primer año va incluido y queda a nombre del cliente. Después, la renovación la paga el cliente.
+- **Alojamiento:** incluido mientras el uso sea normal. En tiendas y en páginas con panel lo paga el cliente desde
+  el comienzo. Si la página crece mucho, ese costo también lo paga el cliente.
+- **Copias de seguridad:** una diaria en tiendas y páginas con panel. En las demás van con el mantenimiento: una al
+  mes con Esencial y una a la semana con Prioritario. No incluyen restaurar rápido
+  ante una caída: eso es para quien paga mantenimiento. No se promete cuánto tarda una restauración.
+- **Pagos:** 50 % para empezar, 30 % al ver el avance y 20 % antes de publicar (D-009). El primer pago va antes de
+  mostrar el estilo.
+- **Tiempo:** de 2 a 4 semanas en páginas como las de los ejemplos (D-038). En tiendas y páginas con panel, la fecha
+  va en la propuesta.
+
+**En la página:**
+
+- **Los tipos y los precios van antes que los ejemplos**, y el botón principal de la portada lleva a ellos. La
+  sección se llama «Páginas y precios». Cambia el orden de D-038.
+- **Se quita «La suya sale de su negocio»** (D-038), con sus piezas y sus pruebas.
+- **En el celular, cada tipo abre una hoja** que cubre la pantalla. «Atrás» la cierra y la página queda donde
+  estaba. Lo mismo hacen el buscador y el menú (`apps/web/src/capas.ts`).
+- **El buscador responde con dos o tres tipos**, cada uno con lo que el dueño logra. Ninguno sale como el correcto.
+- **Las pantallas de celular de cada tipo son HTML con fotos reales**, sin imágenes generadas con IA ni negocios
+  inventados, y dicen «Así se vería».
+- **«2027» acompaña la montaña de la portada solo en enero.** Desaparece el 1 de febrero, hora de Colombia, sin
+  mover nada.
