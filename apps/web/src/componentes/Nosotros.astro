@@ -100,7 +100,7 @@ const enlace = escribir("Hola. Mi negocio es: ");
     overflow-wrap: anywhere;
   }
 
-  a {
+  p a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
@@ -108,7 +108,7 @@ const enlace = escribir("Hola. Mi negocio es: ");
     text-underline-offset: 0.25em;
   }
 
-  a:focus-visible {
+  p a:focus-visible {
     outline: 3px solid var(--color-foco);
   }
 
@@ -173,6 +173,11 @@ const enlace = escribir("Hola. Mi negocio es: ");
       max-width: 100%;
       padding: 0.625rem 0.75rem;
       font-size: 1.25rem;
+    }
+
+    .turno :global(.cuerpo) {
+      padding-inline: 0.5rem;
+      font-size: 1rem;
     }
   }
 </style>

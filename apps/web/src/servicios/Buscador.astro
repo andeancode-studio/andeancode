@@ -244,6 +244,11 @@ const curvas = (alto: number, paso: number, cuantas: number) =>
     border-bottom: 3px solid var(--color-oro);
   }
 
+  .escrito:has(input:focus-visible) {
+    border-color: var(--color-amanecer);
+    box-shadow: 0 2px var(--color-amanecer);
+  }
+
   input {
     width: 100%;
     min-height: 3.5rem;
@@ -477,6 +482,15 @@ const curvas = (alto: number, paso: number, cuantas: number) =>
 
     .respuesta li a {
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .buscar {
+      grid-template-columns: minmax(0, 1fr);
+      padding-inline: 0.75rem;
+    }
+
+    .campo {
+      padding-inline: 0.625rem;
     }
   }
 </style>

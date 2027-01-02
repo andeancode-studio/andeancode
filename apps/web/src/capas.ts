@@ -24,7 +24,9 @@ function alCerrar(dialogo: HTMLDialogElement) {
 
 /** El navegador devuelve el foco, pero no siempre: Safari no se lo da a lo que se toca, y «Atrás» lo puede perder. */
 function devolverFoco(dialogo: HTMLDialogElement) {
-  if (saliendo || document.activeElement !== document.body) return;
+  const foco = document.activeElement;
+  const perdido = !foco || foco === document.body || dialogo.contains(foco);
+  if (saliendo || !perdido) return;
   abridores.get(dialogo)?.focus({ preventScroll: true });
 }
 

@@ -332,6 +332,8 @@ const curvas = lineas({
     text-decoration: underline 1.5px;
     text-underline-offset: 0.3em;
     cursor: pointer;
+    /* Dos toques seguidos avanzan dos tarjetas: no agrandan la página. */
+    touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
 

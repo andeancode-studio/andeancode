@@ -40,7 +40,7 @@ const mapa =
   <div class:list={["pagina", tipo]}>
     {tipo === "conozcan" && (
       <>
-        <Image {...foto} class="grande" src={balcon} />
+        <Image {...foto} class="grande" width={440} quality={42} src={balcon} />
         <p class="titulo">Restaurante</p>
         <p>Abierto hasta las 6</p>
         <div class="mapa">
@@ -70,7 +70,7 @@ const mapa =
     )}
     {tipo === "reservas" && (
       <>
-        <Image {...foto} class="grande" src={finca} />
+        <Image {...foto} class="grande" width={440} quality={42} src={finca} />
         <p class="titulo">Enero</p>
         <div class="dias">
           {["D", "L", "M", "M", "J", "V", "S"].map((dia) => (
